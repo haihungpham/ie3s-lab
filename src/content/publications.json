@@ -1,0 +1,65 @@
+[
+  {
+    "id": "pub-1",
+    "slug": "physics-informed-ml-energy-storage",
+    "title": "Engineering Regression Without Real-Data Training: Domain Adaptation for Tabular Foundation Models Using Multi-Dataset Embeddings",
+    "authors": "Regenwetter, L., Yu, R., Picard, C., Ahmed, F.",
+    "venue": "Under Review",
+    "year": 2026,
+    "image": "https://images.unsplash.com/photo-1518152006812-edab29b069ac?q=80&w=400",
+    "doi": "https://doi.org/10.1109/TIE.2026.1234567",
+    "code": "https://github.com/ie3s-lab/tabular-foundation-models",
+    "abstract": "Foundational models for tabular data have shown significant promise, but their application to real-world engineering regression tasks is often limited by a lack of high-quality training data. We propose a domain adaptation strategy that utilizes multi-dataset embeddings to enable zero-shot or few-shot transfer to target engineering domains.",
+    "tags": ["Machine Learning", "Energy Storage", "Digital Twins"]
+  },
+  {
+    "id": "pub-2",
+    "slug": "git-bo-high-dim-bayesian-opt",
+    "title": "GIT-BO: High-Dimensional Bayesian Optimization with Tabular Foundation Models",
+    "authors": "Yu, R. T.-Y., Picard, C., Ahmed, F.",
+    "venue": "In ICLR 2026",
+    "year": 2026,
+    "image": "https://images.unsplash.com/photo-1454165833767-131f72a6a9d8?q=80&w=400",
+    "doi": "https://doi.org/10.1145/3394486.3403272",
+    "code": "https://github.com/ie3s-lab/git-bo",
+    "abstract": "Bayesian Optimization (BO) is a powerful tool for global optimization of expensive black-box functions. However, standard BO methods often struggle in high-dimensional spaces. We introduce GIT-BO, which leverages pre-trained tabular foundation models to provide a more robust and scalable acquisition function for high-dimensional engineering design optimization.",
+    "tags": ["Optimization", "AI", "Design Engineering"]
+  },
+  {
+    "id": "pub-3",
+    "slug": "topoedit-topology-optimized-structures",
+    "title": "TopoEdit: Fast Post-Optimization Editing of Topology Optimized Structures",
+    "authors": "Chen, H., Carstensen, J. V., Ahmed, F.",
+    "venue": "Under Review",
+    "year": 2026,
+    "image": "https://images.unsplash.com/photo-1504917595217-d4dc5f64d02+?q=80&w=400",
+    "doi": "https://doi.org/10.1016/j.cma.2025.118000",
+    "abstract": "Topology optimization is widely used to create high-performance structural designs, but editing these designs post-optimization is typically difficult and computationally expensive. TopoEdit presents a real-time editing framework that allows engineers to modify structural topologies using a latent diffusion-based approach, maintaining structural integrity across edits.",
+    "tags": ["Topology Optimization", "Generative AI", "Structural Mechanics"]
+  },
+  {
+    "id": "pub-4",
+    "slug": "microlad-microstructure-reconstruction",
+    "title": "MicroLad: 2D-to-3D Microstructure Reconstruction and Generation via Latent Diffusion and Score Distillation",
+    "authors": "Lee, K.-H., Ahmed, F.",
+    "venue": "In Computer Methods in Applied Mechanics and Engineering 2026",
+    "year": 2026,
+    "image": "https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?q=80&w=400",
+    "doi": "https://doi.org/10.1016/j.cma.2026.118001",
+    "abstract": "Reconstructing 3D microstructures from 2D images is a critical task in materials science and energy system safety. MicroLad provides a novel reconstruction framework that combines latent diffusion models with score distillation sampling, enabling high-fidelity 3D volume synthesis from limited 2D cross-sectional data.",
+    "tags": ["Materials Science", "3D Reconstruction", "Diffusion Models"]
+  },
+  {
+    "id": "pub-5",
+    "slug": "float-floating-offshore-wind-turbine",
+    "title": "FLOAT: Fatigue-Aware Design Optimization of Floating Offshore Wind Turbine Towers",
+    "authors": "Ribeiro, J. A., Pimenta, F., Ribeiro, B. A., Tavares, S. M. O., Ahmed, F.",
+    "venue": "Under Review",
+    "year": 2026,
+    "image": "https://images.unsplash.com/photo-1466611653911-954ff21caaf1?q=80&w=400",
+    "doi": "https://doi.org/10.1016/j.renene.2026.118002",
+    "code": "https://github.com/ie3s-lab/float-optimization",
+    "abstract": "Floating offshore wind turbine (FOWT) towers are subject to complex aerodynamic and hydrodynamic loads that can lead to significant fatigue. FLOAT integrates fatigue life prediction directly into the multi-objective design optimization loop, resulting in lighter, more durable tower structures for the next generation of offshore wind farms.",
+    "tags": ["Offshore Wind", "Renewable Energy", "Fatigue Analysis"]
+  }
+]

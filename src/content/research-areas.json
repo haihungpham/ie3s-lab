@@ -1,0 +1,20 @@
+[
+  {
+    "id": "area-1",
+    "title": "Materials & Multiphysics",
+    "description": "Fundamental modeling where thermal, fluid, structural, and electrochemical phenomena interact across disparate scales.",
+    "icon": "Layers"
+  },
+  {
+    "id": "area-2",
+    "title": "Process & Systems",
+    "description": "Translating component-level physics into large-scale engineering models for system-wide performance and reliability.",
+    "icon": "Activity"
+  },
+  {
+    "id": "area-3",
+    "title": "Physical AI Digital Twins",
+    "description": "Physics AI digital twins that evolve from design tools into adaptive operational intelligence platforms.",
+    "icon": "Binary"
+  }
+]

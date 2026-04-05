@@ -1,0 +1,49 @@
+[
+  { "subject": "person-1", "predicate": "leads_lab", "object": "ie3s-lab" },
+  { "subject": "person-2", "predicate": "oversees_strategy", "object": "area-1" },
+  { "subject": "person-3", "predicate": "oversees_innovation", "object": "area-2" },
+
+  { "subject": "project-1", "predicate": "principal_investigator", "object": "person-1" },
+  { "subject": "project-1", "predicate": "researched_by", "object": "person-4" },
+  { "subject": "project-1", "predicate": "researched_by", "object": "person-5" },
+  { "subject": "project-1", "predicate": "belongs_to", "object": "area-1" },
+  { "subject": "project-1", "predicate": "belongs_to", "object": "area-3" },
+  { "subject": "project-1", "predicate": "partnered_with", "object": "VinFast" },
+  { "subject": "project-1", "predicate": "partnered_with", "object": "ABB" },
+
+  { "subject": "project-2", "predicate": "principal_investigator", "object": "person-1" },
+  { "subject": "project-2", "predicate": "researched_by", "object": "person-4" },
+  { "subject": "project-2", "predicate": "belongs_to", "object": "area-2" },
+  { "subject": "project-2", "predicate": "partnered_with", "object": "Siemens" },
+
+  { "subject": "project-3", "predicate": "researched_by", "object": "person-7" },
+  { "subject": "project-3", "predicate": "belongs_to", "object": "area-1" },
+  { "subject": "project-3", "predicate": "partnered_with", "object": "Enel X" },
+
+  { "subject": "project-4", "predicate": "principal_investigator", "object": "person-3" },
+  { "subject": "project-4", "predicate": "belongs_to", "object": "area-2" },
+  { "subject": "project-4", "predicate": "partnered_with", "object": "GE Healthcare" },
+
+  { "subject": "project-5", "predicate": "researched_by", "object": "person-6" },
+  { "subject": "project-5", "predicate": "belongs_to", "object": "area-1" },
+  { "subject": "project-5", "predicate": "partnered_with", "object": "Power Ledger" },
+
+  { "subject": "project-6", "predicate": "principal_investigator", "object": "person-1" },
+  { "subject": "project-6", "predicate": "belongs_to", "object": "area-3" },
+  { "subject": "project-6", "predicate": "partnered_with", "object": "Honeywell" },
+
+  { "subject": "project-7", "predicate": "researched_by", "object": "person-8" },
+  { "subject": "project-7", "predicate": "belongs_to", "object": "area-1" },
+  { "subject": "project-7", "predicate": "partnered_with", "object": "VinBus" },
+
+  { "subject": "project-8", "predicate": "researched_by", "object": "person-10" },
+  { "subject": "project-8", "predicate": "belongs_to", "object": "area-2" },
+  { "subject": "project-8", "predicate": "partnered_with", "object": "Kaspersky Lab" },
+
+  { "subject": "area-1", "predicate": "subclass_of", "object": "Energy Systems" },
+  { "subject": "area-2", "predicate": "subclass_of", "object": "Infrastructure" },
+  { "subject": "area-3", "predicate": "subclass_of", "object": "Digital Twins" },
+
+  { "subject": "person-9", "predicate": "collaborates_on", "object": "project-1" },
+  { "subject": "person-8", "predicate": "collaborates_on", "object": "project-7" }
+]

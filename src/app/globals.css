@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Inter", system-ui, sans-serif;
+  --font-mono: "Fira Code", monospace;
+
+  /* Supabase-inspired color palette applied to Lab branding */
+  --color-brand: #001D3D;
+  --color-brand-light: #003566;
+  --color-brand-muted: #001d3d10;
+  
+  --color-surface-base: #FFFFFF;
+  --color-surface-subtle: #F8FAFC;
+  --color-surface-card: #FFFFFF;
+
+  --color-border-subtle: #E2E8F0;
+  --color-border-strong: #CBD5E1;
+  
+  --color-text-title: #0f172a;
+  --color-text-body: #334155;
+  --color-text-muted: #64748b;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+}
+
+@layer base {
+  body {
+    @apply text-text-body antialiased;
+    background-color: #fcfcfc;
+    font-size: 16px;
+    line-height: 1.6;
+    font-feature-settings: "ss01", "ss02", "cv01", "cv02";
+  }
+  
+  h1, h2, h3, h4 {
+    @apply font-display text-text-title tracking-tight font-extrabold;
+    line-height: 1.1;
+  }
+}
+
+@layer components {
+  /* High-Performance, Static UI Components */
+  
+  .glass-nav {
+    @apply bg-surface-base/80 backdrop-blur-md border-b border-border-subtle;
+  }
+
+  /* Supabase Button Style */
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-4 py-2 bg-brand text-white text-sm font-bold rounded-md border border-brand transition-all hover:bg-brand-light active:scale-[0.98];
+  }
+  
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-4 py-2 bg-white text-brand text-sm font-bold rounded-md border border-border-subtle hover:bg-zinc-50 hover:border-border-strong transition-all active:scale-[0.98];
+  }
+
+  /* Bento Grid System */
+  .bento-grid {
+    @apply grid gap-4 grid-cols-1 md:grid-cols-3 md:grid-rows-2;
+  }
+  
+  .bento-card {
+    @apply bg-surface-card border border-border-subtle rounded-lg p-6 flex flex-col justify-between hover:border-border-strong transition-all shadow-sm hover:shadow-md;
+  }
+
+  /* Technical Information Card */
+  .tech-card {
+    @apply border border-border-subtle rounded-md bg-white overflow-hidden hover:border-brand/30 transition-all;
+  }
+  
+  .tech-tag {
+    @apply inline-flex items-center px-2 py-0.5 bg-zinc-100 text-zinc-500 text-[10px] font-mono rounded-sm border border-border-subtle;
+  }
+
+  .container-technical {
+    @apply max-w-full mx-auto px-6 md:px-10;
+  }
+
+  /* Architectural Frame Layout */
+  .site-container {
+    @apply max-w-[1400px] mx-auto bg-white min-h-screen relative;
+    box-shadow: 0 0 50px rgba(0,0,0,0.02);
+    border-left: 1px solid var(--color-border-subtle);
+    border-right: 1px solid var(--color-border-subtle);
+  }
+
+  .dot-bg {
+    @apply fixed inset-0 pointer-events-none opacity-50;
+    background-image: radial-gradient(#e5e5e5 0.8px, transparent 0.8px);
+    background-size: 32px 32px;
+    z-index: -1;
+  }
+
+  .section-divider {
+    @apply border-t border-border-subtle;
+  }
+}
+
+/* Custom Typography Utilities */
+.text-mono {
+  font-family: var(--font-mono);
+}
+
+.text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-br from-brand to-brand-light;
+}
