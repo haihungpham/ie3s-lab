@@ -15,7 +15,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
       {/* Top: Image Area with Overlays */}
       <div className="relative aspect-video overflow-hidden border-b border-border-subtle grayscale group-hover:grayscale-0 transition-all duration-1000">
         <Image 
-          src={project.image}
+          src={project.coverImage}
           alt={project.title}
           fill
           className="object-cover group-hover:scale-105 transition-transform duration-1000"
@@ -37,31 +37,37 @@ export default function ProjectCard({ project }: ProjectCardProps) {
       </div>
 
       {/* Content Area */}
-      <div className="p-8 flex flex-col flex-grow">
-        {/* Legacy Metadata Row */}
-        <div className="flex justify-between items-center text-[10.5px] font-mono text-zinc-400 font-bold uppercase tracking-[0.2em] mb-4">
-           <span>{project.year}</span>
-           <span>#PROJECT-{project.id.split('-').pop()?.toUpperCase()}</span>
-        </div>
-
+      <div className="p-6 flex flex-col flex-grow">
         {/* Title */}
         <h3 className="text-[22px] font-black text-brand leading-[1.2] mb-4 group-hover:text-black transition-colors">
           {project.title}
         </h3>
 
         {/* Summary */}
-        <p className="text-zinc-400 text-[15px] font-medium leading-relaxed italic mb-8">
+        <p className="text-zinc-400 text-[15px] font-medium leading-relaxed mb-6 line-clamp-2">
           {project.summary}
         </p>
 
         {/* Technical Metadata */}
-        <div className="mt-auto space-y-6">
+        <div className="mt-auto space-y-5">
            <div className="w-full h-px bg-zinc-100" />
            
-           {/* Lead */}
-           <div>
-              <h4 className="text-[10px] font-mono font-black text-brand uppercase tracking-widest mb-1.5">LEAD</h4>
-              <p className="text-[14px] text-zinc-500 font-medium">{project.lead}</p>
+           {/* Lead & Funding */}
+           <div className="grid grid-cols-2 gap-4">
+              <div>
+                 <h4 className="text-[10px] font-mono font-black text-brand uppercase tracking-widest mb-1.5">LEAD</h4>
+                 <div className="flex flex-col gap-0.5">
+                   {project.lead.name.split(',').map((name, i) => (
+                     <p key={i} className="text-[14px] text-zinc-500 font-medium leading-tight">{name.trim()}</p>
+                   ))}
+                 </div>
+              </div>
+              {project.metadata?.funding && (
+                <div>
+                   <h4 className="text-[10px] font-mono font-black text-brand uppercase tracking-widest mb-1.5">FUNDING</h4>
+                   <p className="text-[14px] text-zinc-500 font-medium">{project.metadata.funding}</p>
+                </div>
+              )}
            </div>
 
            {/* Partners */}
@@ -83,3 +89,4 @@ export default function ProjectCard({ project }: ProjectCardProps) {
     </Link>
   );
 }
+

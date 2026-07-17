@@ -126,7 +126,7 @@ export default function NewsList({ items, authors }: NewsListProps) {
 function NoResults() {
   return (
     <div className="py-32 text-center border-b border-border-subtle w-full">
-      <p className="text-zinc-400 font-mono text-xs uppercase tracking-widest italic">No matching research logs found</p>
+      <p className="text-zinc-400 font-mono text-xs uppercase tracking-widest ">No matching research logs found</p>
     </div>
   );
 }

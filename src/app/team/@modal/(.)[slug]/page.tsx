@@ -45,7 +45,7 @@ export default async function TeamMemberModal({ params }: { params: Promise<{ sl
                   Joined {new Date(person.join_date).toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}
                 </span>
               </div>
-              <h2 className="text-4xl md:text-5xl font-display font-black text-brand italic tracking-tighter leading-none lowercase">
+              <h2 className="text-4xl md:text-5xl font-display font-black text-brand tracking-tighter leading-none lowercase">
                 {person.name.toLowerCase()}
               </h2>
               <p className="text-xl font-bold text-zinc-400 tracking-tighter lowercase">
@@ -56,13 +56,13 @@ export default async function TeamMemberModal({ params }: { params: Promise<{ sl
             {/* Bio */}
             <div className="space-y-4">
               <h3 className="text-[9px] font-mono font-bold uppercase tracking-[0.4em] text-zinc-300">Technical Profile</h3>
-              <p className="text-text-body text-base md:text-lg font-medium leading-relaxed italic border-l-2 border-brand/10 pl-6">
+              <p className="text-text-body text-base md:text-lg font-medium leading-relaxed border-l-2 border-brand/10 pl-6">
                 {person.bio}
               </p>
             </div>
 
             {/* Structured Info */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 py-8 border-y border-border-subtle">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 py-8 border-y border-border-subtle">
               <div className="space-y-2">
                 <h4 className="text-[9px] font-mono font-bold uppercase tracking-[0.4em] text-zinc-300">Digital Identity</h4>
                 <p className="text-sm font-bold text-brand font-mono truncate">{person.email}</p>
@@ -71,6 +71,23 @@ export default async function TeamMemberModal({ params }: { params: Promise<{ sl
                 <h4 className="text-[9px] font-mono font-bold uppercase tracking-[0.4em] text-zinc-300">Institutional Affiliation</h4>
                 <p className="text-sm text-zinc-400 font-bold uppercase tracking-widest">{person.affiliation || 'VinUniversity'}</p>
               </div>
+              {person.collaborator_type ? (
+                <div className="space-y-2">
+                  <h4 className="text-[9px] font-mono font-bold uppercase tracking-[0.4em] text-zinc-300">Collaborator Type</h4>
+                  <p className="text-sm text-zinc-400 font-bold uppercase tracking-widest">{person.collaborator_type}</p>
+                </div>
+              ) : (
+                <div className="space-y-2">
+                  <h4 className="text-[9px] font-mono font-bold uppercase tracking-[0.4em] text-zinc-300">Classification</h4>
+                  <p className="text-sm text-zinc-400 font-bold uppercase tracking-widest">{person.category}</p>
+                </div>
+              )}
+              {person.education && (
+                <div className="space-y-2">
+                  <h4 className="text-[9px] font-mono font-bold uppercase tracking-[0.4em] text-zinc-300">Education</h4>
+                  <p className="text-sm text-zinc-600 font-bold">{person.education}</p>
+                </div>
+              )}
             </div>
 
             {/* Associated Projects */}
@@ -86,7 +103,7 @@ export default async function TeamMemberModal({ params }: { params: Promise<{ sl
                     >
                       <div className="space-y-1">
                         <span className="text-[8px] font-mono font-bold text-zinc-300 uppercase tracking-widest">Project #{project.id}</span>
-                        <h4 className="text-sm font-bold text-brand group-hover:underline italic tracking-tight">{project.title}</h4>
+                        <h4 className="text-sm font-bold text-brand group-hover:underline tracking-tight">{project.title}</h4>
                       </div>
                       <span className="text-[10px] font-mono font-black text-brand opacity-0 group-hover:opacity-100 transition-opacity">Launch →</span>
                     </Link>

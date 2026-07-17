@@ -1,7 +1,7 @@
 {
-  "name": "I-PSD Lab",
-  "fullName": "Intelligence for Physical and Simulation-driven Design",
-  "vision": "Advancing simulation-driven engineering through physical intelligence.",
+  "name": "I-E3S Lab",
+  "fullName": "Intelligence for Energy Efficiency and Environmental Sustainability",
+  "vision": "Advancing energy efficiency and environmental sustainability through intelligent system.",
   "mission": "Our mission is to develop advanced engineering solutions that integrate energy efficiency with environmental intelligence, creating a living engineering knowledge system.",
   "socials": {
     "linkedin": "https://linkedin.com/company/ie3s-lab",
@@ -9,7 +9,7 @@
     "github": "https://github.com/ie3s-lab"
   },
   "contact": {
-    "email": "contact@ie3s-lab.edu",
+    "email": "hung.ph@vinuni.edu.vn",
     "phone": "+84 (24) 1234 5678",
     "address": "VinUni Center for Environmental Intelligence, Hanoi, Vietnam"
   }

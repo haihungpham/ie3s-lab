@@ -1,7 +1,10 @@
 export interface Relationship {
   subject: string;
-  predicate: "leads" | "worksOn" | "belongsTo" | "mentions" | "collaboratesWith" | "authors";
+  subjectType?: string;
+  predicate: string;
   object: string;
+  objectType?: string;
+  context?: string;
 }
 
 export interface ResearchArea {

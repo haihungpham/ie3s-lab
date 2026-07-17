@@ -8,7 +8,7 @@ export default async function ConnectPage() {
     <div className="bg-white min-h-screen">
       <section className="bg-brand pt-32 pb-24 text-white">
         <div className="container-wide px-6">
-          <h1 className="text-4xl md:text-6xl font-outfit font-extrabold italic mb-10">Connect</h1>
+          <h1 className="text-4xl md:text-6xl font-outfit font-extrabold mb-10">Connect</h1>
           <p className="text-xl text-zinc-400 max-w-3xl leading-relaxed">
             Have a question? Interested in a pilot program? Get in touch with our team through the 
             channels below or visit us in Hanoi.
@@ -24,7 +24,7 @@ export default async function ConnectPage() {
                  <div className="space-y-16">
                     <div>
                        <h3 className="text-xs font-bold uppercase tracking-widest text-zinc-400 mb-6">Inquiries</h3>
-                       <Link href={`mailto:${site.contact.email}`} className="text-3xl md:text-4xl font-outfit font-bold text-brand italic hover:text-brand-light transition-colors break-words">
+                       <Link href={`mailto:${site.contact.email}`} className="text-3xl md:text-4xl font-outfit font-bold text-brand hover:text-brand-light transition-colors break-words">
                           {site.contact.email}
                        </Link>
                     </div>
@@ -48,7 +48,7 @@ export default async function ConnectPage() {
               </div>
 
               <div className="bg-zinc-50 p-12 md:p-24 border border-zinc-100 flex flex-col justify-center text-center group">
-                 <h3 className="text-2xl font-outfit font-black italic text-brand mb-10 uppercase tracking-widest leading-tight">Visit the Living Engineering Sandbox</h3>
+                 <h3 className="text-2xl font-outfit font-black text-brand mb-10 uppercase tracking-widest leading-tight">Visit the Living Engineering Sandbox</h3>
                  <p className="text-zinc-500 mb-12 leading-relaxed text-lg">
                     We welcome industry partners and potential collaborators for site visits and lab tours.
                  </p>
@@ -61,7 +61,7 @@ export default async function ConnectPage() {
       {/* Map visualization placeholder */}
       <section className="h-[400px] bg-zinc-100 relative grayscale border-t border-zinc-100">
          <div className="absolute inset-0 flex items-center justify-center opacity-20">
-            <span className="text-[100px] font-black italic text-zinc-300 uppercase tracking-tighter select-none">HANOI ▪ VIETNAM</span>
+            <span className="text-[100px] font-black text-zinc-300 uppercase tracking-tighter select-none">HANOI ▪ VIETNAM</span>
          </div>
       </section>
     </div>

@@ -63,10 +63,10 @@ export default function NewsCard({ item, author }: NewsCardProps) {
                </div>
              )}
           </div>
-          <h3 className="text-[18px] font-bold text-brand italic leading-snug tracking-tight mb-4 group-hover:text-black transition-colors">
+          <h3 className="text-[18px] font-bold text-brand leading-snug tracking-tight mb-4 group-hover:text-black transition-colors">
             {item.title}
           </h3>
-          <p className="text-zinc-500 text-sm font-medium leading-relaxed line-clamp-3 italic">
+          <p className="text-zinc-500 text-sm font-medium leading-relaxed line-clamp-3 ">
             {item.summary}
           </p>
         </div>

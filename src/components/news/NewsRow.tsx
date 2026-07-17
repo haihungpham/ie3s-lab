@@ -28,7 +28,7 @@ export default function NewsRow({ item, author }: NewsRowProps) {
     >
       {/* Left: Title */}
       <div className="flex-grow min-w-0 pr-8">
-        <h3 className="text-[18px] font-bold text-brand group-hover:text-black transition-colors truncate italic tracking-tight">
+        <h3 className="text-[18px] font-bold text-brand group-hover:text-black transition-colors truncate tracking-tight">
           {item.title}
         </h3>
       </div>

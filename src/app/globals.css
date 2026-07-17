@@ -1,25 +1,33 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", system-ui, sans-serif;
-  --font-display: "Inter", system-ui, sans-serif;
-  --font-mono: "Fira Code", monospace;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-fira), monospace;
 
-  /* Supabase-inspired color palette applied to Lab branding */
-  --color-brand: #001D3D;
-  --color-brand-light: #003566;
-  --color-brand-muted: #001d3d10;
-  
+  /* IE3S Lab Brand Colors — extracted from official logo */
+  /* Primary: Dark Navy (logo dark bg & text) */
+  --color-brand: #081A29;
+  --color-brand-light: #113350;
+  --color-brand-muted: #081A2910;
+
+  /* Accent: Teal/Emerald (logo mark color) */
+  --color-accent: #40BA8D;
+  --color-accent-light: #5EC8A0;
+  --color-accent-dark: #2E9C72;
+  --color-accent-muted: #40BA8D15;
+
   --color-surface-base: #FFFFFF;
-  --color-surface-subtle: #F8FAFC;
+  --color-surface-subtle: #EFF2F4;
   --color-surface-card: #FFFFFF;
+  --color-surface-dark: #081A29;
 
-  --color-border-subtle: #E2E8F0;
-  --color-border-strong: #CBD5E1;
-  
-  --color-text-title: #0f172a;
-  --color-text-body: #334155;
-  --color-text-muted: #64748b;
+  --color-border-subtle: #DDE4E8;
+  --color-border-strong: #BCC8D0;
+
+  --color-text-title: #081A29;
+  --color-text-body: #233845;
+  --color-text-muted: #5A707E;
 
   --radius-sm: 4px;
   --radius-md: 8px;
@@ -29,13 +37,16 @@
 @layer base {
   body {
     @apply text-text-body antialiased;
-    background-color: #fcfcfc;
+    background-color: #F8FAFB;
     font-size: 16px;
     line-height: 1.6;
     font-feature-settings: "ss01", "ss02", "cv01", "cv02";
   }
-  
-  h1, h2, h3, h4 {
+
+  h1,
+  h2,
+  h3,
+  h4 {
     @apply font-display text-text-title tracking-tight font-extrabold;
     line-height: 1.1;
   }
@@ -43,36 +54,42 @@
 
 @layer components {
   /* High-Performance, Static UI Components */
-  
+
   .glass-nav {
-    @apply bg-surface-base/80 backdrop-blur-md border-b border-border-subtle;
+    @apply bg-surface-base/90 backdrop-blur-md border-b border-border-subtle;
   }
 
-  /* Supabase Button Style */
+  /* Primary CTA — Teal accent button */
   .btn-primary {
-    @apply inline-flex items-center justify-center px-4 py-2 bg-brand text-white text-sm font-bold rounded-md border border-brand transition-all hover:bg-brand-light active:scale-[0.98];
+    @apply inline-flex items-center justify-center px-4 py-2 bg-accent text-white text-sm font-bold rounded-md border border-accent transition-all hover:bg-accent-dark active:scale-[0.98];
   }
-  
+
+  /* Secondary — Navy outlined button */
   .btn-secondary {
-    @apply inline-flex items-center justify-center px-4 py-2 bg-white text-brand text-sm font-bold rounded-md border border-border-subtle hover:bg-zinc-50 hover:border-border-strong transition-all active:scale-[0.98];
+    @apply inline-flex items-center justify-center px-4 py-2 bg-white text-brand text-sm font-bold rounded-md border border-border-subtle hover:bg-surface-subtle hover:border-border-strong transition-all active:scale-[0.98];
+  }
+
+  /* Navy filled button */
+  .btn-navy {
+    @apply inline-flex items-center justify-center px-4 py-2 bg-brand text-white text-sm font-bold rounded-md border border-brand transition-all hover:bg-brand-light active:scale-[0.98];
   }
 
   /* Bento Grid System */
   .bento-grid {
     @apply grid gap-4 grid-cols-1 md:grid-cols-3 md:grid-rows-2;
   }
-  
+
   .bento-card {
-    @apply bg-surface-card border border-border-subtle rounded-lg p-6 flex flex-col justify-between hover:border-border-strong transition-all shadow-sm hover:shadow-md;
+    @apply bg-surface-card border border-border-subtle rounded-lg p-6 flex flex-col justify-between hover:border-accent/40 transition-all shadow-sm hover:shadow-md;
   }
 
   /* Technical Information Card */
   .tech-card {
-    @apply border border-border-subtle rounded-md bg-white overflow-hidden hover:border-brand/30 transition-all;
+    @apply border border-border-subtle rounded-md bg-white overflow-hidden hover:border-accent/40 transition-all;
   }
-  
+
   .tech-tag {
-    @apply inline-flex items-center px-2 py-0.5 bg-zinc-100 text-zinc-500 text-[10px] font-mono rounded-sm border border-border-subtle;
+    @apply inline-flex items-center px-2 py-0.5 bg-accent-muted text-accent-dark text-[10px] font-mono rounded-sm border border-accent/20;
   }
 
   .container-technical {
@@ -81,15 +98,15 @@
 
   /* Architectural Frame Layout */
   .site-container {
-    @apply max-w-[1400px] mx-auto bg-white min-h-screen relative;
-    box-shadow: 0 0 50px rgba(0,0,0,0.02);
+    @apply max-w-[1500px] mx-auto bg-white min-h-screen relative;
+    box-shadow: 0 0 50px rgba(12, 24, 40, 0.04);
     border-left: 1px solid var(--color-border-subtle);
     border-right: 1px solid var(--color-border-subtle);
   }
 
   .dot-bg {
-    @apply fixed inset-0 pointer-events-none opacity-50;
-    background-image: radial-gradient(#e5e5e5 0.8px, transparent 0.8px);
+    @apply fixed inset-0 pointer-events-none opacity-40;
+    background-image: radial-gradient(#40BA8D20 0.8px, transparent 0.8px);
     background-size: 32px 32px;
     z-index: -1;
   }
@@ -99,11 +116,26 @@
   }
 }
 
-/* Custom Typography Utilities */
-.text-mono {
-  font-family: var(--font-mono);
-}
+@layer utilities {
 
-.text-gradient {
-  @apply bg-clip-text text-transparent bg-gradient-to-br from-brand to-brand-light;
+  /* Custom Typography Utilities */
+  .text-mono {
+    font-family: var(--font-mono);
+  }
+
+  /* Teal→Navy gradient text */
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #40BA8D 0%, #081A29 100%);
+  }
+
+  /* Accent glow effect for interactive elements */
+  .accent-glow {
+    box-shadow: 0 0 0 0 #40BA8D40;
+    transition: box-shadow 0.3s ease;
+  }
+
+  .accent-glow:hover {
+    box-shadow: 0 0 20px 4px #40BA8D25;
+  }
 }

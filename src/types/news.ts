@@ -9,4 +9,6 @@ export interface NewsItem {
   tags: string[];
   category?: string;
   authorId?: string;
+  approach_image?: string;
+  results_image?: string;
 }

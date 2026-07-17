@@ -1,5 +1,7 @@
 import fs from 'fs/promises';
+import fsSync from 'fs';
 import path from 'path';
+import matter from 'gray-matter';
 import { Person } from '../types/person';
 import { Project } from '../types/project';
 import { NewsItem } from '../types/news';
@@ -34,7 +36,40 @@ export async function getProjects(): Promise<Project[]> {
 }
 
 export async function getNews(): Promise<NewsItem[]> {
-  return readJson<NewsItem[]>('news.json');
+  const newsDir = path.join(CONTENT_PATH, 'news');
+  let files: string[] = [];
+  try {
+    files = await fs.readdir(newsDir);
+  } catch (error) {
+    // If directory doesn't exist yet
+    return [];
+  }
+  
+  const mdxFiles = files.filter(f => f.endsWith('.mdx'));
+  const newsItems: NewsItem[] = [];
+
+  for (const file of mdxFiles) {
+    const filePath = path.join(newsDir, file);
+    const fileContent = await fs.readFile(filePath, 'utf8');
+    const { data, content } = matter(fileContent);
+    
+    newsItems.push({
+      id: data.id,
+      title: data.title,
+      summary: data.summary,
+      date: data.date,
+      slug: file.replace(/\.mdx$/, ''),
+      image: data.image,
+      authorId: data.authorId,
+      category: data.category,
+      tags: data.tags || [],
+      approach_image: data.approach_image,
+      results_image: data.results_image,
+      content: content.trim()
+    });
+  }
+
+  return newsItems.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 }
 
 export async function getResearchAreas(): Promise<ResearchArea[]> {
@@ -42,7 +77,8 @@ export async function getResearchAreas(): Promise<ResearchArea[]> {
 }
 
 export async function getOntology(): Promise<Relationship[]> {
-  return readJson<Relationship[]>('ontology.json');
+  const data = await readJson<{ graph: Relationship[] }>('ontology.json');
+  return data.graph || [];
 }
 
 export async function getPublications(): Promise<Publication[]> {

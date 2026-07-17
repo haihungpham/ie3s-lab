@@ -1,122 +1,665 @@
 [
   {
     "id": "project-1",
-    "name": "BESS Digital Twin",
-    "title": "BESS Digital Twin",
-    "lead": "Nguyen Minh Anh (RA)",
-    "category": "BATTERY SYSTEMS",
-    "summary": "High-fidelity digital twin platform for Battery Energy Storage Systems using real-time telemetry and hybrid AI.",
-    "description": "Integrating physics-based models with deep learning to provide granular visibility into battery health, degradation, and thermal management.",
-    "slug": "bess-digital-twin",
-    "status": "Ongoing",
-    "year": 2025,
-    "tags": ["Battery Systems", "Digital Twin", "AI"],
-    "image": "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=800&h=600&auto=format&fit=crop",
-    "partners": ["VinFast", "ABB"]
+    "title": "Hybrid Physics–AI Digital Twin for BESS",
+    "shortTitle": "BESS Digital Twin",
+    "status": "ongoing",
+    "year": "2025",
+    "activeSince": "2025",
+    "duration": "18 Months",
+    "trl": 3,
+    "category": "Battery Systems",
+    "tags": [
+      "Battery Systems",
+      "Digital Twin",
+      "AI",
+      "Storage",
+      "Sensors",
+      "Virtual Sensing",
+      "Physics-AI",
+      "Thermal Safety",
+      "Energy Systems",
+      "Cloud-Edge Deployment"
+    ],
+    "summary": "Vietnam’s first Hybrid Physics–AI Digital Twin platform for Battery Energy Storage Systems, integrating electrochemical aging models, CFD-derived thermal prediction, and AI diagnostics to improve safety, battery lifetime, and renewable-energy deployment.",
+    "technicalNarrative": "This project integrates electrochemical degradation models, electro-thermal CFD, reduced-order thermal prediction, DeepONet/PINN virtual sensing, and cloud-edge telemetry deployment to create a scalable manufacturer-agnostic digital twin platform for BESS monitoring, predictive maintenance, and operational optimization under tropical conditions.",
+    "heroImage": "/images/projects/bess-digital-twin/hero.png",
+    "coverImage": "/images/projects/bess-digital-twin/cover.png",
+    "lead": {
+      "name": "Pham Hai Hung",
+      "role": "Executive PI"
+    },
+    "team": [
+      {
+        "name": "Ahmad Hajjar",
+        "role": "Scientific PI",
+        "avatar": "/images/people/ahmad-hajjar.png"
+      },
+      {
+        "name": "Pham Hai Hung",
+        "role": "Executive PI",
+        "avatar": "/images/people/pham-hai-hung.png"
+      },
+      {
+        "name": "Vo Duy Thanh",
+        "role": "Research Member",
+        "avatar": "/images/people/vo-duy-thanh.png"
+      },
+      {
+        "name": "Nguyen Dinh Phong",
+        "role": "Research Member",
+        "avatar": "/images/people/nguyen-dinh-phong.png"
+      },
+      {
+        "name": "Nguyen Tran Nhat Minh",
+        "role": "Research Member",
+        "avatar": "/images/people/nguyen-tran-nhat-minh.png"
+      },
+      {
+        "name": "Le Duy Dung",
+        "role": "Collaborator",
+        "avatar": "/images/people/le-duy-dung.png"
+      }
+    ],
+    "problem": "Battery Energy Storage Systems in Vietnam require early detection of degradation, thermal runaway risks, uneven module aging, and operational anomalies, particularly under tropical climate conditions, renewable intermittency, and EV charging stress.",
+    "solution": "The project develops a hybrid physics–AI digital twin platform that combines real-time BESS telemetry, electrochemical aging models, electro-thermal CFD, reduced-order thermal prediction, virtual sensing, and uncertainty-aware anomaly detection to improve battery health monitoring, thermal safety, and deployment readiness.",
+    "challengeLabels": [
+      {
+        "text": "Thermal Runaway Risk",
+        "color": "orange"
+      },
+      {
+        "text": "Battery Degradation",
+        "color": "red"
+      },
+      {
+        "text": "Uneven Module Aging",
+        "color": "amber"
+      },
+      {
+        "text": "Tropical Climate Stress",
+        "color": "blue"
+      }
+    ],
+    "solutionNodes": [
+      "Physics-AI Hybrid Models",
+      "Real-time Telemetry",
+      "Predictive Analytics",
+      "Digital Twin Platform"
+    ],
+    "objectives": [
+      "Develop hybrid physics–AI digital twin for BESS under tropical operating conditions",
+      "Establish manufacturer-agnostic BESS–EVCS design basis and operational datasets",
+      "Integrate telemetry with electrochemical degradation, thermal, and safety models",
+      "Build reduced-order and physics-informed AI predictive models for SoH/RUL and temperature",
+      "Provide early anomaly warning and thermal safety diagnostics",
+      "Deploy cloud-edge digital twin platform for real-time operational support"
+    ],
+    "methodology": [
+      "Electrochemical aging and degradation modeling",
+      "Multiphysics modeling",
+      "Physics-informed neural networks (PINN)",
+      "AI-based virtual sensing",
+      "Real-time telemetry ingestion",
+      "Physics-guided anomaly detection",
+      "Uncertainty quantification",
+      "Cloud-edge deployment architecture"
+    ],
+    "outputs": [
+      {
+        "label": "Thermal prediction and safety model",
+        "status": "ongoing"
+      },
+      {
+        "label": "Battery SoH/RUL predictive engine",
+        "status": "ongoing"
+      },
+      {
+        "label": "BESS ontology and telemetry schema",
+        "status": "ongoing"
+      },
+      {
+        "label": "Hybrid physics–AI digital twin prototype",
+        "status": "ongoing"
+      },
+      {
+        "label": "Technical report and scientific publication",
+        "status": "ongoing"
+      }
+    ],
+    "partners": [
+      "Volterra",
+      "VinFast",
+      "CMIT"
+    ],
+    "links": {
+      "dataset": "",
+      "publication": "",
+      "demo": "",
+      "github": "",
+      "projectPage": "https://cmit.vinuni.edu.vn/project/multiferroic-materials-for-next-generation-spintronic-applications/"
+    },
+    "gallery": [
+      "/images/projects/bess-digital-twin/diagram-architecture.png",
+      "/images/projects/bess-digital-twin/system-architecture.png",
+      "/images/projects/bess-digital-twin/dashboard-preview.png",
+      "/images/projects/bess-digital-twin/validation-framework.png"
+    ],
+    "metadata": {
+      "funding": "CMIT",
+      "researchAreaIds": [
+        "battery-systems",
+        "digital-twins",
+        "ai-engineering",
+        "energy-systems"
+      ],
+      "techStack": [
+        "Physics-based Modeling",
+        "Electrochemical Modeling",
+        "CFD",
+        "Reduced-Order Modeling",
+        "DeepONet",
+        "PINN",
+        "Telemetry",
+        "Virtual Sensing",
+        "Cloud-Edge Deployment"
+      ]
+    },
+    "featured": true,
+    "order": 1,
+    "slug": "bess-digital-twin"
   },
   {
     "id": "project-2",
-    "name": "Urban Microgrid 2.0",
-    "title": "Urban Microgrid 2.0",
-    "lead": "Le Trung Kien (PhD)",
-    "category": "SMART CITIES",
-    "summary": "Next-generation microgrid control systems for sustainable urban resilience.",
-    "description": "Developing a robust, decentralized control logic for urban microgrids.",
-    "slug": "urban-microgrid-2.0",
-    "status": "Ongoing",
-    "year": 2024,
-    "tags": ["Microgrids", "Smart Cities", "Sustainability"],
-    "image": "https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?q=80&w=800&h=600&auto=format&fit=crop",
-    "partners": ["Siemens", "Vinhomes"]
+    "title": "Integrated Optimization of BESS–Server Thermal Management",
+    "shortTitle": "BESS–Server Cooling DT",
+    "status": "planned",
+    "year": "2026",
+    "activeSince": "2026",
+    "duration": "36 Months",
+    "trl": 4,
+    "category": "Energy Systems",
+    "tags": [
+      "BESS",
+      "Data Center",
+      "Server Cooling",
+      "Digital Twin",
+      "AI",
+      "Optimization",
+      "Liquid Cooling",
+      "Thermal Management",
+      "Forecasting",
+      "Energy Efficiency"
+    ],
+    "summary": "A joint SK Innovation–VinUniversity project to develop AI-enabled, forecast-driven thermal and energy management methods for integrated BESS and server cooling systems.",
+    "technicalNarrative": "The project combines experimental testing, CFD analysis, physics-based modeling, AI forecasting, BESS scheduling, and digital twin technologies to jointly optimize server cooling and BESS operation under dynamic IT, cooling, electrical, and ambient loads.",
+    "heroImage": "/images/projects/bess-server-DT/hero.png",
+    "coverImage": "/images/projects/bess-server-DT/cover.png",
+    "lead": {
+      "name": "Ahmad Hajjar, Pham Hai Hung",
+      "role": "Scientific PI, Executive PI"
+    },
+    "team": [
+      {
+        "name": "VinUniversity CEI Team",
+        "role": "Research Lead",
+        "avatar": "/images/team/vinuni-cei.png"
+      },
+      {
+        "name": "SK Innovation Team",
+        "role": "Industrial Partner",
+        "avatar": "/images/team/sk-innovation.png"
+      }
+    ],
+    "problem": "Server cooling and BESS thermal control are often designed and operated separately, causing suboptimal energy use, limited operational flexibility, and higher reliability risks under dynamic electrical, thermal, and ambient conditions.",
+    "solution": "Develop an integrated physics–AI digital twin framework that coordinates BESS operation and server cooling using AI-based load forecasting, CFD-supported thermal modeling, forecast-driven optimization, and real-time telemetry.",
+    "challengeLabels": [
+      {
+        "text": "Dynamic IT & Cooling Loads",
+        "color": "accent"
+      },
+      {
+        "text": "Suboptimal Energy Use",
+        "color": "amber"
+      },
+      {
+        "text": "Thermal Complexity",
+        "color": "orange"
+      },
+      {
+        "text": "Reliability Risks",
+        "color": "red"
+      }
+    ],
+    "solutionNodes": [
+      "AI Forecasting & Optimization",
+      "CFD & Physics Modeling",
+      "BESS Operation Optimization",
+      "Real-time Telemetry"
+    ],
+    "objectives": [
+      "Coordinate BESS and server cooling using AI and digital twin technologies",
+      "Develop forecast-driven models for server cooling and BESS thermal-energy management",
+      "Design and validate cooling systems through experiments and CFD analyses",
+      "Build AI-based load forecasting and BESS scheduling algorithms",
+      "Develop a digital twin prototype for integrated cooling and energy management",
+      "Prepare integrated testbed design packages for validation and scale-up"
+    ],
+    "methodology": [
+      "CFD-based thermal analysis",
+      "AI-based cooling load prediction",
+      "IT-load and cooling-load forecasting",
+      "BESS scheduling optimization",
+      "Physics-based thermal modeling",
+      "Digital twin platform development",
+      "Liquid cooling lab-scale testing",
+      "Real-time data integration",
+      "System-level validation"
+    ],
+    "outputs": [
+      {
+        "label": "Validated AI-based thermal and cooling energy prediction models",
+        "status": "planned"
+      },
+      {
+        "label": "Integrated BESS–server thermal sizing and scheduling methodology",
+        "status": "planned"
+      },
+      {
+        "label": "Laboratory-scale digital twin prototype",
+        "status": "planned"
+      },
+      {
+        "label": "Testbed design package including sensors, data architecture, and BOM",
+        "status": "planned"
+      },
+      {
+        "label": "Year-1 technical report and Year-2 implementation roadmap",
+        "status": "planned"
+      }
+    ],
+    "partners": [
+      "SK Innovation",
+      "DMS",
+      "CEI"
+    ],
+    "links": {
+      "dataset": "",
+      "publication": "",
+      "demo": "",
+      "github": "",
+      "projectPage": "https://research.vinuni.edu.vn/vinuni-and-sk-innovation-establish-joint-research-collaboration-on-energy-systems-and-digital-infrastructure/"
+    },
+    "gallery": [
+      "/images/projects/bess-server-DT/roadmap.png",
+      "/images/projects/bess-server-DT/system-architecture.png",
+      "/images/projects/bess-server-DT/testbed-design.png",
+      "/images/projects/bess-server-DT/digital-twin-platform.png"
+    ],
+    "metadata": {
+      "funding": "SK Innovation",
+      "researchAreaIds": [
+        "battery-systems",
+        "data-center-cooling",
+        "digital-twins",
+        "ai-engineering",
+        "energy-systems"
+      ],
+      "techStack": [
+        "CFD",
+        "AI Forecasting",
+        "Physics-based Modeling",
+        "Digital Twin",
+        "Optimization",
+        "Liquid Cooling",
+        "BESS Scheduling",
+        "Telemetry",
+        "Cloud-Edge Architecture"
+      ]
+    },
+    "featured": true,
+    "order": 2,
+    "slug": "bess-server-DT"
   },
   {
-    "id": "project-3",
-    "name": "Hydrogen-to-Grid (H2G)",
-    "title": "Hydrogen-to-Grid Integration",
-    "lead": "Pham Hoang Nam (RA)",
-    "category": "GREEN ENERGY",
-    "summary": "Converting excess offshore wind energy into green hydrogen storage for long-term seasonal grid stability.",
-    "description": "This project explores the conversion of variable wind loads into electrolytic hydrogen.",
-    "slug": "h2g-integration",
-    "status": "Ongoing",
-    "year": 2026,
-    "tags": ["Green Hydrogen", "Offshore Wind", "Storage"],
-    "image": "https://images.unsplash.com/photo-1532601224476-15c79f2f7a51?q=80&w=800&h=600&auto=format&fit=crop",
-    "partners": ["Enel X", "BP Energy"]
+    "id": "project-ai-hvac-control",
+    "title": "An Advanced AI-enabled HVAC Control System: Towards Greener and Healthier Indoor Facilities in Vietnam",
+    "shortTitle": "AI-enabled HVAC Control",
+    "status": "ongoing",
+    "year": "2024",
+    "activeSince": "2024",
+    "duration": "TBD",
+    "trl": 4,
+    "category": "Smart Buildings",
+    "tags": [
+      "HVAC",
+      "Indoor Air Quality",
+      "AI Control",
+      "Smart Buildings",
+      "Energy Efficiency",
+      "CFD",
+      "PINN",
+      "LiDAR",
+      "Reinforcement Learning",
+      "Environmental Intelligence"
+    ],
+    "summary": "V-IndoorSMART is an AI-driven HVAC management platform for greener and healthier indoor facilities in Vietnam, integrating 3D indoor modeling, airflow simulation, environmental sensing, and real-time control to improve energy efficiency, occupant comfort, and pollutant control.",
+    "technicalNarrative": "The project develops an AI-enabled HVAC control framework by combining mobile LiDAR-based 3D indoor space modeling, CFD and physics-informed neural networks for airflow and heat-transfer prediction, continuous indoor air-quality sensing, and reinforcement-learning-based HVAC control. The system is validated in controlled laboratory settings and real-world indoor facilities to assess energy conservation and air-quality performance.",
+    "heroImage": "/images/projects/ai-hvac-control/hero.png",
+    "coverImage": "/images/projects/ai-hvac-control/cover.png",
+    "lead": {
+      "name": "Le Duy Dung",
+      "role": "Principal Investigator"
+    },
+    "team": [
+      {
+        "name": "Le Duy Dung",
+        "role": "Principal Investigator",
+        "avatar": "/images/team/le-duy-dung.png"
+      },
+      {
+        "name": "Pham Hai Hung",
+        "role": "Executive PI",
+        "avatar": "/images/people/pham-hai-hung.png"
+      },
+      {
+        "name": "Vu Van Hieu",
+        "role": "Research Assistant",
+        "avatar": "/images/people/vu-van-hieu.png"
+      },
+      {
+        "name": "Nguyen Tran Nhat Minh",
+        "role": "Undergraduate Research Assistant",
+        "avatar": "/images/people/nguyen-tran-nhat-minh.png"
+      }
+    ],
+    "problem": "HVAC systems are essential for indoor comfort and air quality but consume significant energy, especially in multi-user facilities where occupancy, thermal load, airflow distribution, and pollutant levels vary dynamically.",
+    "solution": "The project develops V-IndoorSMART, an AI-based HVAC management system that integrates real-time sensing, 3D indoor modeling, airflow and heat-transfer simulation, and reinforcement learning to dynamically adjust HVAC settings for energy saving, thermal comfort, and indoor air-quality control.",
+    "challengeLabels": [
+      {
+        "text": "High HVAC Energy Demand",
+        "color": "orange"
+      },
+      {
+        "text": "Indoor Air Quality Control",
+        "color": "green"
+      },
+      {
+        "text": "Dynamic Occupancy",
+        "color": "blue"
+      },
+      {
+        "text": "Complex Airflow Behavior",
+        "color": "amber"
+      }
+    ],
+    "solutionNodes": [
+      "Mobile LiDAR 3D Modeling",
+      "CFD/PINN Airflow Prediction",
+      "Indoor Environmental Sensing",
+      "AI-based HVAC Optimization"
+    ],
+    "objectives": [
+      "Create detailed 3D models of multi-user indoor spaces using mobile LiDAR sensor technology",
+      "Model airflow and heat transfer using CFD and physics-informed neural networks",
+      "Deploy sensors to continuously monitor indoor air-quality parameters including temperature, humidity, and particulate matter",
+      "Develop an AI-based HVAC management system that dynamically adjusts HVAC settings using real-time measurement data",
+      "Evaluate the V-IndoorSMART framework in controlled and real-world indoor environments",
+      "Improve energy conservation while maintaining occupant comfort and indoor air quality"
+    ],
+    "methodology": [
+      "Mobile LiDAR-based indoor spatial mapping",
+      "3D indoor geometry reconstruction",
+      "Computational fluid dynamics modeling",
+      "Physics-informed neural network modeling",
+      "Indoor environmental sensor deployment",
+      "Centralized data repository development",
+      "User-interface development",
+      "Reinforcement learning formulation for HVAC control",
+      "Iterative AI model training and validation",
+      "Lab-scale and onsite system evaluation"
+    ],
+    "outputs": [
+      {
+        "label": "Indoor sensing and data infrastructure",
+        "status": "ongoing"
+      },
+      {
+        "label": "3D indoor space modeling workflow",
+        "status": "ongoing"
+      },
+      {
+        "label": "CFD/PINN airflow and heat-transfer model",
+        "status": "ongoing"
+      },
+      {
+        "label": "AI-based HVAC management system",
+        "status": "ongoing"
+      },
+      {
+        "label": "V-IndoorSMART validation report",
+        "status": "ongoing"
+      }
+    ],
+    "workPackages": [
+      {
+        "wp": "WP1",
+        "title": "Establishment of Instruments, Data Infrastructure, and Software",
+        "description": "Purchase and install sensors, establish a centralized data repository, and develop a user-friendly interface."
+      },
+      {
+        "wp": "WP2",
+        "title": "Implementation of 3D Indoor Space Modeling",
+        "description": "Develop tools using mobile LiDAR, create CFD models, and establish API connections between simulation software, 3D modeling tools, and the virtual platform."
+      },
+      {
+        "wp": "WP3",
+        "title": "Design of AI-based HVAC Management System",
+        "description": "Quantify objectives, formulate the reinforcement learning control problem, and iteratively train the AI model."
+      },
+      {
+        "wp": "WP4",
+        "title": "Validation of the Whole System",
+        "description": "Evaluate the system in controlled laboratory settings and actual operational indoor environments."
+      }
+    ],
+    "partners": [
+      "CEI",
+      "CECS"
+    ],
+    "links": {
+      "dataset": "",
+      "publication": "",
+      "demo": "",
+      "github": "",
+      "projectPage": "https://cei.vinuni.edu.vn/project/an-advanced-ai-enabled-hvac-control-system-towards-greener-and-healthier-indoor-facilities-in-vietnam/"
+    },
+    "gallery": [
+      "/images/projects/ai-hvac-control/diagram-architecture.png",
+      "/images/projects/ai-hvac-control/lidar-indoor-modeling.png",
+      "/images/projects/ai-hvac-control/hvac-control-framework.png",
+      "/images/projects/ai-hvac-control/dashboard-preview.png"
+    ],
+    "metadata": {
+      "funding": "CEI ENVISION Grant Program",
+      "researchAreaIds": [
+        "smart-buildings",
+        "indoor-air-quality",
+        "ai-engineering",
+        "energy-efficiency",
+        "environmental-intelligence"
+      ],
+      "techStack": [
+        "Mobile LiDAR",
+        "3D Indoor Modeling",
+        "CFD",
+        "Physics-Informed Neural Networks",
+        "Indoor Environmental Sensors",
+        "Reinforcement Learning",
+        "Real-time HVAC Control",
+        "Data Repository",
+        "API Integration",
+        "Virtual Platform"
+      ]
+    },
+    "featured": true,
+    "order": 2,
+    "slug": "ai-enabled-hvac-control"
   },
   {
-    "id": "project-4",
-    "name": "AI-Driven Urban Air Quality Forecasting",
-    "title": "AI-Driven Urban Air Quality Forecasting",
-    "lead": "Nguyen Minh Anh (RA)",
-    "category": "ENVIRONMENTAL",
-    "summary": "Integrating multi-modal sensor networks with satellite imagery to provide street-level pollution predictions.",
-    "description": "Advanced predictive modeling for urban ambient air quality.",
-    "slug": "urban-air-quality-ai",
-    "status": "Ongoing",
-    "year": 2025,
-    "tags": ["AI", "Environment", "Sensors"],
-    "image": "https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?q=80&w=800&h=600&auto=format&fit=crop",
-    "partners": ["VinUni CEI", "HUST"]
-  },
-  {
-    "id": "project-5",
-    "name": "Critical Healthcare Microgrids",
-    "title": "Critical Healthcare Microgrids",
-    "lead": "Tran Thu Ha (PhD)",
-    "category": "HEALTHCARE",
-    "summary": "AI-driven power priority systems for healthcare facilities in disaster-prone coastal regions.",
-    "description": "Implementing resilient sensing and switching architectures.",
-    "slug": "healthcare-microgrids",
-    "status": "Active",
-    "year": 2023,
-    "tags": ["Healthcare", "Resilience", "Infrastructure"],
-    "image": "https://images.unsplash.com/photo-1516549655169-df83a0774514?q=80&w=800&h=600&auto=format&fit=crop",
-    "partners": ["GE Healthcare", "USAID"]
-  },
-  {
-    "id": "project-6",
-    "name": "P2P Solar Exchange Platform",
-    "title": "P2P Solar Exchange Platform",
-    "lead": "Vu Quang Huy (RA)",
-    "category": "RENEWABLES",
-    "summary": "Blockchain-enabled peer-to-peer energy exchange platform for residential solar cooperatives.",
-    "description": "A decentralized ledger system that facilitates the automated trading of excess solar capacity.",
-    "slug": "p2p-solar-exchange",
-    "status": "Ongoing",
-    "year": 2025,
-    "tags": ["Blockchain", "Solar Energy", "P2P"],
-    "image": "https://images.unsplash.com/photo-1513694203531-185a04652ad4?q=80&w=800&h=600&auto=format&fit=crop",
-    "partners": ["Power Ledger", "SunPower"]
-  },
-  {
-    "id": "project-7",
-    "name": "Intelligent HVAC Optimization",
-    "title": "Intelligent HVAC Optimization",
-    "lead": "Nguyen Minh Anh (RA)",
-    "category": "BUILDING TECH",
-    "summary": "Optimizing building thermal management using occupancy predictive modeling and weather forecasting.",
-    "description": "Utilizing deep reinforcement learning to adjust HVAC setpoints.",
-    "slug": "hvac-ai-optimization",
-    "status": "Ongoing",
-    "year": 2025,
-    "tags": ["HVAC", "Machine Learning", "Smart Buildings"],
-    "image": "https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=800&h=600&auto=format&fit=crop",
-    "partners": ["Honeywell", "BrainsBox AI"]
-  },
-  {
-    "id": "project-8",
-    "name": "Electric Bus V2G Hub",
-    "title": "Electric Bus V2G Hub",
-    "lead": "Le Trung Kien (PhD)",
-    "category": "MOBILITY",
-    "summary": "Smart charging optimization for public transportation hubs and electric bus terminals.",
-    "description": "Developing bidirectional charging strategies.",
-    "slug": "v2g-bus-fleets",
-    "status": "Active",
-    "year": 2024,
-    "tags": ["Electric Vehicles", "V2G", "Transportation"],
-    "image": "https://images.unsplash.com/photo-1534067783941-51c9c23ea336?q=80&w=800&h=600&auto=format&fit=crop",
-    "partners": ["VinBus", "Proterra"]
+    "id": "project-recycled-teng-energy-harvesting",
+    "title": "High-Performance Triboelectric Nanogenerator Based on Recycled Materials for Mechanical Energy Harvesting",
+    "shortTitle": "Recycled-Material TENG",
+    "status": "ongoing",
+    "year": "2024",
+    "activeSince": "2024",
+    "duration": "TBD",
+    "trl": 3,
+    "category": "Energy Harvesting",
+    "tags": [
+      "Triboelectric Nanogenerator",
+      "Mechanical Energy Harvesting",
+      "Recycled Materials",
+      "Graphene Oxide",
+      "PDMS",
+      "Sustainable Materials",
+      "Wearable Energy",
+      "Self-powered Devices",
+      "Circular Economy",
+      "Environmental Intelligence"
+    ],
+    "summary": "This project develops a high-performance triboelectric nanogenerator based on recycled-material-derived graphene oxide and PDMS for mechanical energy harvesting, targeting sustainable, reliable, and environmentally friendly self-powered electronic applications.",
+    "technicalNarrative": "The project designs and validates a GO/PDMS-based triboelectric nanogenerator using graphene oxide synthesized from graphite recovered from spent batteries through a cathodic fast plasma solution method. By modifying PDMS with recycled graphene oxide, the device aims to enhance charge density, output voltage, flexibility, and long-term stability while reducing waste and enabling mechanical energy harvesting from human motion and other artificial motion sources.",
+    "heroImage": "/images/projects/recycled-teng-energy-harvesting/hero.png",
+    "coverImage": "/images/projects/recycled-teng-energy-harvesting/cover.png",
+    "lead": {
+      "name": "Ahmad Hajjar",
+      "role": "Principal Investigator"
+    },
+    "team": [
+      {
+        "name": "Ahmad Hajjar",
+        "role": "Scientific PI",
+        "avatar": "/images/people/ahmad-hajjar.png"
+      }
+    ],
+    "problem": "Mechanical energy from human motion and artificial vibration sources is widely available but often wasted. Conventional small electronic and wearable devices still require external power sources, while material sustainability and device stability remain key barriers for practical energy-harvesting systems.",
+    "solution": "The project develops a membrane-based GO/PDMS triboelectric nanogenerator using graphene oxide derived from recycled battery graphite. The device converts mechanical motion such as walking, running, tapping, and jumping into electricity to power LEDs, charge capacitors, and support small electronic devices.",
+    "challengeLabels": [
+      {
+        "text": "Low Mechanical Energy Utilization",
+        "color": "orange"
+      },
+      {
+        "text": "Material Sustainability",
+        "color": "green"
+      },
+      {
+        "text": "Charge Density Stability",
+        "color": "blue"
+      },
+      {
+        "text": "Wearable Device Power Demand",
+        "color": "amber"
+      }
+    ],
+    "solutionNodes": [
+      "Recycled Graphite-derived Graphene Oxide",
+      "GO/PDMS Triboelectric Layer",
+      "Membrane-based TENG Device",
+      "Mechanical Energy Harvesting"
+    ],
+    "objectives": [
+      "Design a high-performance triboelectric nanogenerator using long-term stable anionic materials",
+      "Synthesize graphene oxide from graphite recovered from spent batteries",
+      "Modify PDMS using recycled graphene oxide to improve charge density and triboelectric output",
+      "Fabricate and characterize a GO/PDMS-based TENG device",
+      "Demonstrate mechanical energy harvesting from motions such as walking, running, tapping, and jumping",
+      "Evaluate pilot deployment potential for powering LEDs, charging capacitors, and driving small electronic devices"
+    ],
+    "methodology": [
+      "Recycled graphite recovery from spent batteries",
+      "Graphene oxide synthesis by cathodic fast plasma solution method",
+      "GO/PDMS composite material preparation",
+      "Triboelectric layer fabrication",
+      "Membrane-based TENG device design",
+      "Electrical output characterization",
+      "Mechanical motion energy-harvesting tests",
+      "Pilot deployment assessment"
+    ],
+    "outputs": [
+      {
+        "label": "Recycled graphene oxide synthesis protocol",
+        "status": "ongoing"
+      },
+      {
+        "label": "GO/PDMS triboelectric material formulation",
+        "status": "ongoing"
+      },
+      {
+        "label": "Membrane-based TENG prototype",
+        "status": "ongoing"
+      },
+      {
+        "label": "Mechanical energy-harvesting performance dataset",
+        "status": "ongoing"
+      },
+      {
+        "label": "Pilot deployment validation report",
+        "status": "planned"
+      }
+    ],
+    "workPackages": [
+      {
+        "wp": "Phase 1",
+        "title": "Fabrication of Materials and TENG Device",
+        "description": "Synthesize graphene oxide from recycled graphite, prepare GO/PDMS composite materials, fabricate the triboelectric layer, and assemble the membrane-based TENG device."
+      },
+      {
+        "wp": "Phase 2",
+        "title": "Pilot Deployment",
+        "description": "Validate the TENG under representative mechanical motions and assess its ability to power LEDs, charge commercial capacitors, and support small electronic devices."
+      }
+    ],
+    "partners": [
+      "Center for Environmental Intelligence, VinUniversity"
+    ],
+    "links": {
+      "dataset": "",
+      "publication": "",
+      "demo": "",
+      "github": "",
+      "projectPage": "https://cei.vinuni.edu.vn/project/high-performance-triboelectric-nanogenerator-based-on-recycled-materials-for-mechanical-energy-harvesting/"
+    },
+    "gallery": [
+      "/images/projects/recycled-teng-energy-harvesting/material-synthesis.png",
+      "/images/projects/recycled-teng-energy-harvesting/device-architecture.png",
+      "/images/projects/recycled-teng-energy-harvesting/mechanical-harvesting.png",
+      "/images/projects/recycled-teng-energy-harvesting/pilot-deployment.png"
+    ],
+    "metadata": {
+      "funding": "CEI ENVISION Grant Program",
+      "researchAreaIds": [
+        "energy-harvesting",
+        "sustainable-materials",
+        "smart-devices",
+        "circular-economy",
+        "environmental-intelligence"
+      ],
+      "techStack": [
+        "Triboelectric Nanogenerator",
+        "Graphene Oxide",
+        "PDMS",
+        "Recycled Battery Graphite",
+        "Cathodic Fast Plasma Solution Method",
+        "Composite Materials",
+        "Membrane Device Fabrication",
+        "Electrical Characterization",
+        "Wearable Energy Harvesting"
+      ]
+    },
+    "featured": true,
+    "order": 3,
+    "slug": "recycled-material-teng-energy-harvesting"
   }
 ]

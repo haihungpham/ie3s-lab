@@ -63,7 +63,7 @@ export default function ProjectGrid({ initialProjects }: ProjectGridProps) {
           ))
         ) : (
           <div className="py-24 text-center border-2 border-dashed border-zinc-100 rounded-lg">
-             <p className="text-zinc-400 font-mono text-sm tracking-widest uppercase italic">No technical case studies found for this domain.</p>
+             <p className="text-zinc-400 font-mono text-sm tracking-widest uppercase ">No technical case studies found for this domain.</p>
           </div>
         )}
       </div>
@@ -71,7 +71,7 @@ export default function ProjectGrid({ initialProjects }: ProjectGridProps) {
       {/* Expansion Call-out (If more than 6 exist) */}
       {initialProjects.length > 6 && (
         <div className="pt-12 text-center">
-            <p className="text-[10px] font-mono font-bold text-zinc-300 uppercase tracking-widest italic">
+            <p className="text-[10px] font-mono font-bold text-zinc-300 uppercase tracking-widest ">
               Indexing active... More technical payloads available in the laboratory archive.
             </p>
         </div>

@@ -9,12 +9,13 @@ export default async function NewsPage() {
     <div className="bg-surface-base min-h-screen">
       {/* Centered Hero - Simplified for Banding */}
       <section className="pt-32 pb-24 border-b border-border-subtle bg-surface-subtle overflow-hidden relative">
+        <div className="absolute inset-0 opacity-[0.03] pointer-events-none" style={{ backgroundImage: 'radial-gradient(#40BA8D 1px, transparent 1px)', backgroundSize: '24px 24px' }} />
         <div className="container-technical text-center relative z-10">
            <h1 className="text-4xl md:text-7xl font-display font-black text-brand mb-10 tracking-tighter">
-             Research <span className="text-zinc-200 italic font-light">log.</span>
+             Research <span className="text-accent font-black">log.</span>
            </h1>
-           <p className="text-lg md:text-xl text-zinc-400 max-w-2xl mx-auto font-medium leading-relaxed italic tracking-tight">
-             Automated chronicle of <span className="text-brand font-bold underline decoration-brand/20">laboratory breakthroughs</span>, academic achievements, and industrial milestones.
+           <p className="text-lg md:text-xl text-text-muted max-w-2xl mx-auto font-medium leading-relaxed tracking-tight">
+             Automated chronicle of <span className="text-accent-dark font-bold">laboratory breakthroughs</span>, academic achievements, and industrial milestones.
            </p>
         </div>
       </section>

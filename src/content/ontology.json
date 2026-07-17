@@ -1,49 +1,57 @@
-[
-  { "subject": "person-1", "predicate": "leads_lab", "object": "ie3s-lab" },
-  { "subject": "person-2", "predicate": "oversees_strategy", "object": "area-1" },
-  { "subject": "person-3", "predicate": "oversees_innovation", "object": "area-2" },
-
-  { "subject": "project-1", "predicate": "principal_investigator", "object": "person-1" },
-  { "subject": "project-1", "predicate": "researched_by", "object": "person-4" },
-  { "subject": "project-1", "predicate": "researched_by", "object": "person-5" },
-  { "subject": "project-1", "predicate": "belongs_to", "object": "area-1" },
-  { "subject": "project-1", "predicate": "belongs_to", "object": "area-3" },
-  { "subject": "project-1", "predicate": "partnered_with", "object": "VinFast" },
-  { "subject": "project-1", "predicate": "partnered_with", "object": "ABB" },
-
-  { "subject": "project-2", "predicate": "principal_investigator", "object": "person-1" },
-  { "subject": "project-2", "predicate": "researched_by", "object": "person-4" },
-  { "subject": "project-2", "predicate": "belongs_to", "object": "area-2" },
-  { "subject": "project-2", "predicate": "partnered_with", "object": "Siemens" },
-
-  { "subject": "project-3", "predicate": "researched_by", "object": "person-7" },
-  { "subject": "project-3", "predicate": "belongs_to", "object": "area-1" },
-  { "subject": "project-3", "predicate": "partnered_with", "object": "Enel X" },
-
-  { "subject": "project-4", "predicate": "principal_investigator", "object": "person-3" },
-  { "subject": "project-4", "predicate": "belongs_to", "object": "area-2" },
-  { "subject": "project-4", "predicate": "partnered_with", "object": "GE Healthcare" },
-
-  { "subject": "project-5", "predicate": "researched_by", "object": "person-6" },
-  { "subject": "project-5", "predicate": "belongs_to", "object": "area-1" },
-  { "subject": "project-5", "predicate": "partnered_with", "object": "Power Ledger" },
-
-  { "subject": "project-6", "predicate": "principal_investigator", "object": "person-1" },
-  { "subject": "project-6", "predicate": "belongs_to", "object": "area-3" },
-  { "subject": "project-6", "predicate": "partnered_with", "object": "Honeywell" },
-
-  { "subject": "project-7", "predicate": "researched_by", "object": "person-8" },
-  { "subject": "project-7", "predicate": "belongs_to", "object": "area-1" },
-  { "subject": "project-7", "predicate": "partnered_with", "object": "VinBus" },
-
-  { "subject": "project-8", "predicate": "researched_by", "object": "person-10" },
-  { "subject": "project-8", "predicate": "belongs_to", "object": "area-2" },
-  { "subject": "project-8", "predicate": "partnered_with", "object": "Kaspersky Lab" },
-
-  { "subject": "area-1", "predicate": "subclass_of", "object": "Energy Systems" },
-  { "subject": "area-2", "predicate": "subclass_of", "object": "Infrastructure" },
-  { "subject": "area-3", "predicate": "subclass_of", "object": "Digital Twins" },
-
-  { "subject": "person-9", "predicate": "collaborates_on", "object": "project-1" },
-  { "subject": "person-8", "predicate": "collaborates_on", "object": "project-7" }
-]
+{
+  "schema": {
+    "description": "Semantic backbone for the I-E3S Lab LLM Agent. Defines the rules and vocabulary for traversing lab knowledge.",
+    "entities": [
+      { "type": "Person", "description": "Lab leadership, researchers, and collaborators." },
+      { "type": "Project", "description": "Engineering projects, digital twin developments, and research initiatives." },
+      { "type": "Publication", "description": "Academic papers, technical reports, and datasets." },
+      { "type": "ResearchArea", "description": "Core technical domains of the lab (e.g., Battery Systems, Digital Twins)." },
+      { "type": "Partner", "description": "Industrial or academic collaborating organizations." },
+      { "type": "Laboratory", "description": "The root organization (I-E3S Lab)." }
+    ],
+    "relations": [
+      { "predicate": "leads", "source": "Person", "target": "Laboratory", "description": "Indicates directorship or executive leadership." },
+      { "predicate": "principal_investigator_of", "source": "Person", "target": "Project", "description": "Indicates the lead researcher on a project." },
+      { "predicate": "researches", "source": "Person", "target": "Project", "description": "Indicates a team member working on a project." },
+      { "predicate": "belongs_to_area", "source": "Project", "target": "ResearchArea", "description": "Categorizes a project." },
+      { "predicate": "partnered_with", "source": "Project", "target": "Partner", "description": "Links an industrial/academic partner to a project." },
+      { "predicate": "collaborates_on", "source": "Person", "target": "Project", "description": "External collaborator contribution." },
+      { "predicate": "authored_by", "source": "Publication", "target": "Person", "description": "Authorship link." },
+      { "predicate": "related_to", "source": "Publication", "target": "Project", "description": "Links research output to its source project." }
+    ]
+  },
+  "graph": [
+    { "subject": "person-1", "subjectType": "Person", "predicate": "leads", "object": "ie3s-lab", "objectType": "Laboratory", "context": "Ahmad Hajjar (Scientific PI)" },
+    { "subject": "person-2", "subjectType": "Person", "predicate": "leads", "object": "ie3s-lab", "objectType": "Laboratory", "context": "Pham Hai Hung (Executive PI)" },
+    
+    { "subject": "person-2", "subjectType": "Person", "predicate": "principal_investigator_of", "object": "project-1", "objectType": "Project" },
+    { "subject": "person-1", "subjectType": "Person", "predicate": "researches", "object": "project-1", "objectType": "Project" },
+    { "subject": "person-4", "subjectType": "Person", "predicate": "researches", "object": "project-1", "objectType": "Project" },
+    { "subject": "person-5", "subjectType": "Person", "predicate": "researches", "object": "project-1", "objectType": "Project" },
+    { "subject": "person-10", "subjectType": "Person", "predicate": "researches", "object": "project-1", "objectType": "Project" },
+    { "subject": "person-11", "subjectType": "Person", "predicate": "researches", "object": "project-1", "objectType": "Project" },
+    { "subject": "person-12", "subjectType": "Person", "predicate": "collaborates_on", "object": "project-1", "objectType": "Project" },
+    { "subject": "person-13", "subjectType": "Person", "predicate": "collaborates_on", "object": "project-1", "objectType": "Project" },
+    
+    { "subject": "person-2", "subjectType": "Person", "predicate": "principal_investigator_of", "object": "project-2", "objectType": "Project" },
+    { "subject": "person-3", "subjectType": "Person", "predicate": "researches", "object": "project-2", "objectType": "Project" },
+    { "subject": "person-7", "subjectType": "Person", "predicate": "researches", "object": "project-2", "objectType": "Project" },
+    { "subject": "person-9", "subjectType": "Person", "predicate": "researches", "object": "project-2", "objectType": "Project" },
+    { "subject": "person-14", "subjectType": "Person", "predicate": "collaborates_on", "object": "project-2", "objectType": "Project" },
+    
+    { "subject": "project-1", "subjectType": "Project", "predicate": "belongs_to_area", "object": "area-battery-systems", "objectType": "ResearchArea" },
+    { "subject": "project-1", "subjectType": "Project", "predicate": "belongs_to_area", "object": "area-digital-twins", "objectType": "ResearchArea" },
+    
+    { "subject": "project-2", "subjectType": "Project", "predicate": "belongs_to_area", "object": "area-energy-systems", "objectType": "ResearchArea" },
+    { "subject": "project-2", "subjectType": "Project", "predicate": "belongs_to_area", "object": "area-digital-twins", "objectType": "ResearchArea" },
+    
+    { "subject": "project-1", "subjectType": "Project", "predicate": "partnered_with", "object": "partner-vinfast", "objectType": "Partner" },
+    { "subject": "project-1", "subjectType": "Project", "predicate": "partnered_with", "object": "partner-cmit", "objectType": "Partner" },
+    { "subject": "project-2", "subjectType": "Project", "predicate": "partnered_with", "object": "partner-sk-innovation", "objectType": "Partner" },
+    
+    { "subject": "person-8", "subjectType": "Person", "predicate": "collaborates_on", "object": "project-1", "objectType": "Project" },
+    
+    { "subject": "pub-1", "subjectType": "Publication", "predicate": "related_to", "object": "project-1", "objectType": "Project" },
+    { "subject": "pub-2", "subjectType": "Publication", "predicate": "related_to", "object": "project-2", "objectType": "Project" }
+  ]
+}

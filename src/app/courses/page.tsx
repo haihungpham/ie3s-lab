@@ -40,15 +40,20 @@ export default async function CoursesPage() {
 
   return (
     <div className="bg-surface-base min-h-screen">
-      <section className="pt-32 pb-24 border-b border-border-subtle bg-surface-subtle overflow-hidden">
-        <div className="container-technical text-center">
-          <h1 className="text-4xl md:text-7xl font-display font-black text-brand mb-10 tracking-tighter">Academic <span className="text-zinc-200 italic font-light">curriculum.</span></h1>
-          <p className="text-lg md:text-xl text-zinc-400 max-w-2xl mx-auto font-medium leading-relaxed italic tracking-tight">
-             Bridging academic frontier with <span className="text-brand font-bold underline decoration-brand/20">professional training</span> in energy systems.
+      {/* Page Hero */}
+      <section className="pt-32 pb-24 border-b border-border-subtle bg-surface-subtle overflow-hidden relative">
+        <div className="absolute inset-0 opacity-[0.03] pointer-events-none" style={{ backgroundImage: 'radial-gradient(#40BA8D 1px, transparent 1px)', backgroundSize: '24px 24px' }} />
+        <div className="container-technical text-center relative z-10">
+          <h1 className="text-4xl md:text-7xl font-display font-black text-brand mb-10 tracking-tighter">
+            Academic <span className="text-accent font-black">curriculum.</span>
+          </h1>
+          <p className="text-lg md:text-xl text-text-muted max-w-2xl mx-auto font-medium leading-relaxed tracking-tight">
+            Bridging academic frontier with <span className="text-accent-dark font-bold">professional training</span> in energy systems.
           </p>
         </div>
       </section>
 
+      {/* Course Grid */}
       <section className="py-24">
         <div className="container-technical">
           <div className="grid grid-cols-1 gap-6">
@@ -62,36 +67,36 @@ export default async function CoursesPage() {
       {/* Seminar Matrix */}
       <section className="py-24 bg-surface-subtle border-t border-border-subtle overflow-hidden">
         <div className="container-technical">
-           <div className="grid grid-cols-1 md:grid-cols-2 gap-24 items-center">
-              <div>
-                 <h3 className="text-[11px] font-mono font-bold uppercase tracking-[0.4em] text-zinc-300 mb-12">Knowledge Series</h3>
-                 <h4 className="text-4xl font-display italic text-brand mb-10 leading-tight">Engineering Intelligence Seminar.</h4>
-                 <p className="text-text-body text-xl font-medium leading-relaxed mb-12">
-                    Join us every Friday at 4:30 PM for our internal sandbox briefings where researchers and global 
-                    experts present current methodologies and findings.
-                 </p>
-                 <Link href="mailto:contact@ie3s.edu?subject=Seminar Invitation" className="btn-primary !px-12">Apply for Briefing Access</Link>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-24 items-center">
+            <div>
+              <h3 className="text-[11px] font-mono font-bold uppercase tracking-[0.4em] text-text-muted mb-12">Knowledge Series</h3>
+              <h4 className="text-4xl font-display text-brand mb-10 leading-tight">Engineering Intelligence Seminar.</h4>
+              <p className="text-text-body text-xl font-medium leading-relaxed mb-12">
+                Join us every Friday at 4:30 PM for our internal sandbox briefings where researchers and global
+                experts present current methodologies and findings.
+              </p>
+              <Link href="mailto:contact@ie3s.edu?subject=Seminar Invitation" className="btn-primary !px-12 accent-glow">Apply for Briefing Access</Link>
+            </div>
+            <div className="p-12 md:p-16 bg-white shadow-xl border border-border-subtle rounded-md">
+              <h5 className="text-[10px] font-mono font-bold uppercase tracking-widest text-text-muted mb-10 border-b border-border-subtle pb-4">Scheduled Speakers</h5>
+              <div className="space-y-12">
+                <div className="flex gap-8 items-start group">
+                  <span className="text-accent font-black text-2xl leading-none">03.04</span>
+                  <div className="space-y-2">
+                    <p className="font-bold text-brand text-xl group-hover:text-accent transition-colors leading-none">Prof. Elena Kostas (MIT)</p>
+                    <p className="text-[10px] text-text-muted font-mono font-bold uppercase tracking-widest">Quantum Energy Systems</p>
+                  </div>
+                </div>
+                <div className="flex gap-8 items-start group">
+                  <span className="text-accent/25 font-black text-2xl leading-none">10.04</span>
+                  <div className="space-y-2">
+                    <p className="font-bold text-text-muted text-xl leading-none">Marco Rossi (Enel X)</p>
+                    <p className="text-[10px] text-text-muted font-mono font-bold uppercase tracking-widest">V2G Grid Integration</p>
+                  </div>
+                </div>
               </div>
-              <div className="p-12 md:p-16 bg-white shadow-xl border border-border-subtle rounded-md">
-                 <h5 className="text-[10px] font-mono font-bold uppercase tracking-widest text-zinc-300 mb-10 border-b border-border-subtle pb-4">Scheduled Speakers</h5>
-                 <div className="space-y-12">
-                    <div className="flex gap-8 items-start group">
-                       <span className="text-brand font-black italic text-2xl leading-none">03.04</span>
-                       <div className="space-y-2">
-                          <p className="font-bold text-brand italic text-xl group-hover:underline leading-none">Prof. Elena Kostas (MIT)</p>
-                          <p className="text-[10px] text-zinc-400 font-mono font-bold uppercase tracking-widest">Quantum Energy Systems</p>
-                       </div>
-                    </div>
-                    <div className="flex gap-8 items-start group">
-                       <span className="text-zinc-200 font-black italic text-2xl leading-none">10.04</span>
-                       <div className="space-y-2">
-                          <p className="font-bold text-zinc-400 italic text-xl leading-none">Marco Rossi (Enel X)</p>
-                          <p className="text-[10px] text-zinc-300 font-mono font-bold uppercase tracking-widest">V2G Grid Integration</p>
-                       </div>
-                    </div>
-                 </div>
-              </div>
-           </div>
+            </div>
+          </div>
         </div>
       </section>
     </div>

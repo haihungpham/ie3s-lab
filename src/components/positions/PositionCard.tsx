@@ -31,7 +31,7 @@ export default function PositionCard({ pos }: { pos: Position }) {
 
       {/* Right: Info */}
       <div className="flex flex-col flex-grow gap-1">
-        <h2 className="text-[18.5px] font-bold text-brand leading-snug tracking-tight italic uppercase group-hover:underline decoration-brand/20">
+        <h2 className="text-[18.5px] font-bold text-brand leading-snug tracking-tight uppercase group-hover:underline decoration-brand/20">
           {pos.title}
         </h2>
         
@@ -39,7 +39,7 @@ export default function PositionCard({ pos }: { pos: Position }) {
           {pos.type}
         </p>
         
-        <p className="text-[13.5px] text-text-muted italic font-light">
+        <p className="text-[13.5px] text-text-muted font-light">
           Deadline: {pos.deadline}
         </p>
 
@@ -72,7 +72,7 @@ export default function PositionCard({ pos }: { pos: Position }) {
           <div className="mt-4 p-5 bg-brand/5 border-l-2 border-brand rounded-r-md animate-in fade-in slide-in-from-top-2 duration-300 space-y-4">
              <div>
                 <h4 className="text-[10px] font-mono font-black uppercase tracking_widest text-brand mb-2">objective.</h4>
-                <p className="text-[15.5px] text-brand/80 font-medium leading-relaxed italic">
+                <p className="text-[15.5px] text-brand/80 font-medium leading-relaxed ">
                   &quot;{pos.summary}&quot;
                 </p>
              </div>

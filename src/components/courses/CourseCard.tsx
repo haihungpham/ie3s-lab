@@ -37,7 +37,7 @@ export default function CourseCard({ course }: { course: Course }) {
 
       {/* Right: Info */}
       <div className="flex flex-col flex-grow gap-1">
-        <h2 className="text-[18.5px] font-bold text-brand leading-snug tracking-tight italic uppercase group-hover:underline decoration-brand/20">
+        <h2 className="text-[18.5px] font-bold text-brand leading-snug tracking-tight uppercase group-hover:underline decoration-brand/20">
           {course.title}
         </h2>
         
@@ -45,7 +45,7 @@ export default function CourseCard({ course }: { course: Course }) {
           Lead Instructor: {course.instructor}
         </p>
         
-        <p className="text-[13.5px] text-text-muted italic font-light">
+        <p className="text-[13.5px] text-text-muted font-light">
           {course.semester} ▪ {course.level}
         </p>
 
@@ -100,7 +100,7 @@ export default function CourseCard({ course }: { course: Course }) {
         {activeTab === 'about' && (
           <div className="mt-4 p-5 bg-brand/5 border-l-2 border-brand rounded-r-md animate-in fade-in slide-in-from-top-2 duration-300">
              <h4 className="text-[10px] font-mono font-black uppercase tracking-widest text-brand mb-2">about.</h4>
-             <p className="text-[15.5px] text-brand/80 font-medium leading-relaxed italic">
+             <p className="text-[15.5px] text-brand/80 font-medium leading-relaxed ">
                &quot;{course.description}&quot;
              </p>
           </div>
@@ -111,7 +111,7 @@ export default function CourseCard({ course }: { course: Course }) {
              <h4 className="text-[10px] font-mono font-black uppercase tracking-widest text-brand mb-4">outcome.</h4>
              <ul className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {course.outcomes.map((outcome, i) => (
-                   <li key={i} className="flex gap-3 text-[12px] text-brand/70 font-bold uppercase tracking-widest border-l border-brand/20 pl-4 py-0.5 italic">
+                   <li key={i} className="flex gap-3 text-[12px] text-brand/70 font-bold uppercase tracking-widest border-l border-brand/20 pl-4 py-0.5 ">
                       {outcome}
                    </li>
                 ))}

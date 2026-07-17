@@ -7,13 +7,14 @@ export default async function AboutPage() {
 
   return (
     <div className="bg-surface-base min-h-screen">
-      <section className="pt-32 pb-24 border-b border-border-subtle bg-surface-subtle overflow-hidden">
-        <div className="container-technical text-center">
+      <section className="pt-32 pb-24 border-b border-border-subtle bg-surface-subtle overflow-hidden relative">
+        <div className="absolute inset-0 opacity-[0.03] pointer-events-none" style={{ backgroundImage: 'radial-gradient(#40BA8D 1px, transparent 1px)', backgroundSize: '24px 24px' }} />
+        <div className="container-technical text-center relative z-10">
           <h1 className="text-4xl md:text-7xl font-display text-brand mb-10 tracking-tighter">
-            <span className="font-bold">Our</span> <span className="text-zinc-200 italic font-light">mission.</span>
+            <span className="font-black">Our</span> <span className="text-accent font-black">mission.</span>
           </h1>
-          <p className="text-lg md:text-xl text-zinc-400 max-w-2xl mx-auto font-medium leading-relaxed italic tracking-tight">
-            "{site.mission.split(' ').slice(0, 10).join(' ')} <span className="text-brand font-bold underline decoration-brand/20">resilient intelligent systems.</span>"
+          <p className="text-lg md:text-xl text-text-muted max-w-2xl mx-auto font-medium leading-relaxed tracking-tight">
+            &ldquo;{site.mission.split(' ').slice(0, 10).join(' ')} <span className="text-accent-dark font-bold">resilient intelligent systems.</span>&rdquo;
           </p>
         </div>
       </section>
@@ -32,7 +33,7 @@ export default async function AboutPage() {
                   Our "Living Engineering Sandbox" philosophy treats real-world infrastructure not as static assets, but as dynamic, 
                   breathing organisms that can be sensed, modeled, and optimized in real-time.
                 </p>
-                <div className="border-l-4 border-brand pl-8 py-2 font-bold italic text-brand text-3xl tracking-tighter leading-snug">
+                <div className="border-l-4 border-accent pl-8 py-2 font-bold text-brand text-3xl tracking-tighter leading-snug">
                   "We build bridge systems between the digital and the physical world."
                 </div>
               </div>
@@ -52,8 +53,8 @@ export default async function AboutPage() {
       <section className="py-24 bg-surface-subtle border-y border-border-subtle">
         <div className="container-technical">
           <div className="text-center mb-24 max-w-2xl mx-auto space-y-6">
-            <h2 className="text-[11px] font-mono font-bold uppercase tracking-[0.4em] text-zinc-300">Capability Matrix</h2>
-            <h3 className="text-4xl font-display italic">Engineering the Future.</h3>
+            <h2 className="text-[11px] font-mono font-bold uppercase tracking-[0.4em] text-text-muted">Capability Matrix</h2>
+            <h3 className="text-4xl font-display ">Engineering the Future.</h3>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -65,7 +66,7 @@ export default async function AboutPage() {
               <div key={i} className="tech-card p-12 bg-white flex flex-col justify-between h-[360px]">
                  <span className="text-8xl font-black text-zinc-50 mb-10 block group-hover:text-brand transition-colors">0{i+1}</span>
                  <div className="space-y-6">
-                    <h4 className="text-2xl font-bold text-brand italic tracking-tight leading-tight">{cap.title}</h4>
+                    <h4 className="text-2xl font-bold text-brand tracking-tight leading-tight">{cap.title}</h4>
                     <p className="text-text-muted text-base font-medium leading-relaxed">{cap.desc}</p>
                  </div>
               </div>
@@ -81,7 +82,7 @@ export default async function AboutPage() {
                <Image src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1000&auto=format&fit=crop" alt="Lab Map" fill className="object-cover" />
             </div>
             <div className="relative z-10 space-y-16">
-              <h3 className="text-4xl md:text-7xl font-display font-black italic tracking-tighter leading-none">Find us at VinUni.</h3>
+              <h3 className="text-4xl md:text-7xl font-display font-black tracking-tighter leading-none">Find us at VinUni.</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-24 border-t border-white/10 pt-16">
                  <div className="space-y-8">
                     <h4 className="text-[10px] font-mono font-bold uppercase tracking-widest text-white/40">Physical Location</h4>

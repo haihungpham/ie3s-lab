@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Image from "next/image";
 import PositionCard from "@/components/positions/PositionCard";
 
 export default async function PositionsPage() {
@@ -36,10 +35,13 @@ export default async function PositionsPage() {
   return (
     <div className="bg-surface-base min-h-screen">
       <section className="pt-32 pb-24 border-b border-border-subtle bg-surface-subtle overflow-hidden relative">
+        <div className="absolute inset-0 opacity-[0.03] pointer-events-none" style={{ backgroundImage: 'radial-gradient(#40BA8D 1px, transparent 1px)', backgroundSize: '24px 24px' }} />
         <div className="container-technical relative z-10 text-center">
-          <h1 className="text-4xl md:text-7xl font-display font-black text-brand mb-10 tracking-tighter">Open <span className="text-zinc-200 italic font-light">positions.</span></h1>
-          <p className="text-lg md:text-xl text-zinc-400 max-w-2xl mx-auto font-medium leading-relaxed italic tracking-tight">
-             Join a team that values <span className="text-brand font-bold underline decoration-brand/20">intellectual rigor</span>, <span className="text-brand font-bold underline decoration-brand/20">industrial impact</span>, and <span className="text-brand font-bold underline decoration-brand/20">academic freedom</span>.
+          <h1 className="text-4xl md:text-7xl font-display font-black text-brand mb-10 tracking-tighter">
+            Open <span className="text-accent font-black">positions.</span>
+          </h1>
+          <p className="text-lg md:text-xl text-text-muted max-w-2xl mx-auto font-medium leading-relaxed tracking-tight">
+             Join a team that values <span className="text-accent-dark font-bold">intellectual rigor</span>, <span className="text-accent-dark font-bold">industrial impact</span>, and <span className="text-accent-dark font-bold">academic freedom</span>.
           </p>
         </div>
       </section>
@@ -54,20 +56,17 @@ export default async function PositionsPage() {
         </div>
       </section>
       
-      {/* Internship - High Density Box */}
       <section className="py-24 border-t border-border-subtle bg-surface-base">
          <div className="container-technical">
-            <div className="bg-zinc-900 p-12 md:p-32 rounded-lg text-center relative overflow-hidden group">
-               <div className="absolute inset-0 opacity-10 grayscale group-hover:scale-110 transition-transform duration-[4000ms] pointer-events-none">
-                  <Image src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=800" alt="Students" fill className="object-cover" />
-               </div>
+            <div className="bg-brand p-12 md:p-32 rounded-lg text-center relative overflow-hidden">
+               <div className="absolute inset-0 opacity-[0.04] pointer-events-none" style={{ backgroundImage: 'radial-gradient(#40BA8D 1px, transparent 1px)', backgroundSize: '28px 28px' }} />
                <div className="relative z-10 space-y-12">
-                  <h3 className="text-4xl md:text-7xl font-display font-black text-white italic tracking-tighter uppercase leading-none">Sandbox Internships.</h3>
-                  <p className="text-zinc-400 max-w-3xl mx-auto text-2xl font-medium leading-relaxed italic">
-                    Are you a motivated student looking for hands-on experience in 
+                  <h3 className="text-4xl md:text-7xl font-display font-black text-white tracking-tighter uppercase leading-none">Sandbox Internships.</h3>
+                  <p className="text-white/50 max-w-3xl mx-auto text-2xl font-medium leading-relaxed">
+                    Are you a motivated student looking for hands-on experience in
                     digital twinning and energy engineering? We hire year-round.
                   </p>
-                  <Link href="mailto:contact@ie3s.edu?subject=Internship Inquiry" className="text-[11px] font-mono font-black uppercase tracking-widest text-white border-b-2 border-white pb-2 hover:text-zinc-300 transition-all">Submit General Prospectus</Link>
+                  <Link href="mailto:contact@ie3s.edu?subject=Internship Inquiry" className="inline-flex items-center gap-2 text-[11px] font-mono font-black uppercase tracking-widest text-accent border-b-2 border-accent pb-2 hover:text-accent-light transition-all">Submit General Prospectus →</Link>
                </div>
             </div>
          </div>

@@ -6,13 +6,14 @@ export default async function PublicationsPage() {
   
   return (
     <div className="bg-surface-base min-h-screen">
-      <section className="pt-32 pb-24 border-b border-border-subtle bg-surface-subtle overflow-hidden">
-        <div className="container-technical text-center">
+      <section className="pt-32 pb-24 border-b border-border-subtle bg-surface-subtle overflow-hidden relative">
+        <div className="absolute inset-0 opacity-[0.03] pointer-events-none" style={{ backgroundImage: 'radial-gradient(#40BA8D 1px, transparent 1px)', backgroundSize: '24px 24px' }} />
+        <div className="container-technical text-center relative z-10">
            <h1 className="text-4xl md:text-7xl font-display font-black text-brand mb-10 tracking-tighter">
-             Research <span className="text-zinc-200 italic font-light">publications.</span>
+             Research <span className="text-accent font-black">publications.</span>
            </h1>
-           <p className="text-lg md:text-xl text-zinc-400 max-w-2xl mx-auto font-medium leading-relaxed italic tracking-tight">
-             Open-access repository of our <span className="text-brand font-bold underline decoration-brand/20">theoretical breakthroughs</span> and <span className="text-brand font-bold underline decoration-brand/20">industrial implementations</span>.
+           <p className="text-lg md:text-xl text-text-muted max-w-2xl mx-auto font-medium leading-relaxed tracking-tight">
+             Open-access repository of our <span className="text-accent-dark font-bold">theoretical breakthroughs</span> and <span className="text-accent-dark font-bold">industrial implementations</span>.
            </p>
         </div>
       </section>

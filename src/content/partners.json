@@ -2,37 +2,37 @@
   {
     "id": "vinfast",
     "name": "VinFast",
-    "logo": "https://vinfastauto.com/themes/custom/vinfast_v2/logo.png",
+    "logo": "/Images/Partners/vinfast.png",
     "website": "https://vinfastauto.com"
   },
   {
     "id": "apl",
     "name": "APL",
-    "logo": "https://images.unsplash.com/photo-1599305090598-fe179d501c27?q=80&w=128&h=128&auto=format&fit=crop",
+    "logo": "/Images/Partners/apl.png",
     "website": "https://apl.com"
   },
   {
     "id": "kier",
     "name": "KIER",
-    "logo": "https://images.unsplash.com/photo-1599305090598-fe179d501c27?q=80&w=128&h=128&auto=format&fit=crop",
+    "logo": "/Images/Partners/kier.png",
     "website": "https://kier.re.kr"
   },
   {
     "id": "cei",
     "name": "VinUniversity CEI",
-    "logo": "https://vinuni.edu.vn/wp-content/uploads/2021/04/Logo-VinUni-Center-for-Environmental-Intelligence.png",
+    "logo": "/Images/Partners/cei.png",
     "website": "https://vinuni.edu.vn"
   },
   {
     "id": "dmslab",
     "name": "DMS Lab",
-    "logo": "https://images.unsplash.com/photo-1599305090598-fe179d501c27?q=80&w=128&h=128&auto=format&fit=crop",
+    "logo": "/Images/Partners/dms.png",
     "website": "https://dms-lab.com"
   },
   {
     "id": "siemens",
     "name": "Siemens",
-    "logo": "https://images.unsplash.com/photo-1599305090598-fe179d501c27?q=80&w=128&h=128&auto=format&fit=crop",
+    "logo": "/Images/Partners/siemens.png",
     "website": "https://siemens.com"
   }
 ]
