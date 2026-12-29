@@ -1,5 +1,5 @@
-import Image from 'next/image';
 import Link from 'next/link';
+import Thumbnail from '@/components/ui/Thumbnail';
 
 interface Course {
   id: string;
@@ -8,7 +8,7 @@ interface Course {
   instructor: string;
   description: string;
   semester: string;
-  image: string;
+  image?: string;
   outcomes: string[];
   syllabusUrl: string;
 }
@@ -18,9 +18,7 @@ export default function CourseCard({ course }: { course: Course }) {
 
   return (
     <article className="group grid gap-x-8 gap-y-5 py-8 sm:grid-cols-[10rem_1fr] lg:grid-cols-[10rem_1fr_16rem]">
-      <div className="relative aspect-video overflow-hidden rounded-md bg-surface-subtle sm:aspect-square sm:self-start">
-        <Image src={course.image} alt="" fill sizes="(max-width: 640px) 100vw, 160px" className="photo" />
-      </div>
+      <Thumbnail src={course.image} />
       <div>
         <h2 className="text-h3">{course.title}</h2>
         <p className="mt-1 text-small text-text-muted">{course.level}, {course.semester}</p>

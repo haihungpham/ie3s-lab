@@ -14,7 +14,6 @@ export default async function PositionsPage() {
       deadline: "May 15, 2026",
       summary: "Develop state-of-the-art battery health monitoring systems using hybrid ML architectures within our BESS Sandbox.",
       requirements: ["Strong background in Controls or ML", "Knowledge of Electrochemical modeling", "Excellent coding skills (Python/PyTorch)"],
-      image: "https://images.unsplash.com/photo-1581093458791-9f3c3250bb8b?q=80&w=400"
     },
     {
       id: "pos-2",
@@ -23,7 +22,6 @@ export default async function PositionsPage() {
       deadline: "Open",
       summary: "Support the development of high-fidelity 3D urban visualizations and telemetry integration for resilience monitoring.",
       requirements: ["Experience with GIS or Game Engines", "Node.js/React proficiency", "Interest in Smart Cities"],
-      image: "https://images.unsplash.com/photo-1449156006000-dc20689b9409?q=80&w=400"
     },
     {
       id: "pos-3",

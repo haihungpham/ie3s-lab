@@ -1,5 +1,5 @@
-import Image from 'next/image';
 import Link from 'next/link';
+import Thumbnail from '@/components/ui/Thumbnail';
 
 interface Position {
   id: string;
@@ -8,15 +8,13 @@ interface Position {
   deadline: string;
   summary: string;
   requirements: string[];
-  image: string;
+  image?: string;
 }
 
 export default function PositionCard({ pos }: { pos: Position }) {
   return (
     <article className="group grid gap-x-8 gap-y-5 py-8 sm:grid-cols-[10rem_1fr] lg:grid-cols-[10rem_1fr_16rem]">
-      <div className="relative aspect-video overflow-hidden rounded-md bg-surface-subtle sm:aspect-square sm:self-start">
-        <Image src={pos.image} alt="" fill sizes="(max-width: 640px) 100vw, 160px" className="photo" />
-      </div>
+      <Thumbnail src={pos.image} />
       <div>
         <h2 className="text-h3">{pos.title}</h2>
         <p className="mt-1 text-small text-text-muted">{pos.type}. Deadline: {pos.deadline}</p>

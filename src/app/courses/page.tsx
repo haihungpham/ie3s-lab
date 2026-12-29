@@ -24,7 +24,6 @@ export default async function CoursesPage() {
       instructor: "Dr. Alex Rivera & James Wilson",
       description: "Graduate-level seminar on physics-informed neural networks and real-time telemetry systems.",
       semester: "Spring 2026",
-      image: "https://images.unsplash.com/photo-1558494949-ef0109121c94?q=80&w=400",
       outcomes: ["Master PINN architectures", "Implement real-time data pipelines", "Design infrastructure digital twins"],
       syllabusUrl: "#"
     },
