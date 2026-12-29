@@ -26,9 +26,6 @@ export default function Navbar() {
             VinUni · Center for Environmental Intelligence
           </span>
           <div className="flex items-center space-x-7">
-            <Link href="/virtual-lab" className="text-[12px] font-medium tracking-widest text-white/40 hover:text-accent transition-colors">
-              Virtual Lab
-            </Link>
             <Link href="/portal" className="text-[12px] font-medium tracking-widest text-white/40 hover:text-accent transition-colors">
               Portal
             </Link>

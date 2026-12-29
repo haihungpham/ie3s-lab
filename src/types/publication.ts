@@ -1,5 +1,7 @@
 export interface Publication {
   id: string;
+  /** Drafts stay in the content files but are not shown on the site. */
+  draft?: boolean;
   slug: string;
   title: string;
   authors: string;

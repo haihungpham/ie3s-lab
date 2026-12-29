@@ -1,6 +1,7 @@
 [
   {
     "id": "pub-1",
+    "draft": true,
     "slug": "physics-informed-ml-energy-storage",
     "title": "Engineering Regression Without Real-Data Training: Domain Adaptation for Tabular Foundation Models Using Multi-Dataset Embeddings",
     "authors": "Regenwetter, L., Yu, R., Picard, C., Ahmed, F.",
@@ -14,6 +15,7 @@
   },
   {
     "id": "pub-2",
+    "draft": true,
     "slug": "git-bo-high-dim-bayesian-opt",
     "title": "GIT-BO: High-Dimensional Bayesian Optimization with Tabular Foundation Models",
     "authors": "Yu, R. T.-Y., Picard, C., Ahmed, F.",
@@ -27,6 +29,7 @@
   },
   {
     "id": "pub-3",
+    "draft": true,
     "slug": "topoedit-topology-optimized-structures",
     "title": "TopoEdit: Fast Post-Optimization Editing of Topology Optimized Structures",
     "authors": "Chen, H., Carstensen, J. V., Ahmed, F.",
@@ -39,6 +42,7 @@
   },
   {
     "id": "pub-4",
+    "draft": true,
     "slug": "microlad-microstructure-reconstruction",
     "title": "MicroLad: 2D-to-3D Microstructure Reconstruction and Generation via Latent Diffusion and Score Distillation",
     "authors": "Lee, K.-H., Ahmed, F.",
@@ -51,6 +55,7 @@
   },
   {
     "id": "pub-5",
+    "draft": true,
     "slug": "float-floating-offshore-wind-turbine",
     "title": "FLOAT: Fatigue-Aware Design Optimization of Floating Offshore Wind Turbine Towers",
     "authors": "Ribeiro, J. A., Pimenta, F., Ribeiro, B. A., Tavares, S. M. O., Ahmed, F.",

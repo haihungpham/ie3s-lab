@@ -1,7 +1,9 @@
 import Link from "next/link";
+import { getSiteConfig } from "@/lib/data";
 import PositionCard from "@/components/positions/PositionCard";
 
 export default async function PositionsPage() {
+  const site = await getSiteConfig();
   const positions = [
     {
       id: "pos-1",
@@ -66,7 +68,7 @@ export default async function PositionsPage() {
                     Are you a motivated student looking for hands-on experience in
                     digital twinning and energy engineering? We hire year-round.
                   </p>
-                  <Link href="mailto:contact@ie3s.edu?subject=Internship Inquiry" className="inline-flex items-center gap-2 text-[11px] font-mono font-black uppercase tracking-widest text-accent border-b-2 border-accent pb-2 hover:text-accent-light transition-all">Submit General Prospectus →</Link>
+                  <Link href={`mailto:${site.contact.email}?subject=Internship%20Inquiry`} className="inline-flex items-center gap-2 text-[11px] font-mono font-black uppercase tracking-widest text-accent border-b-2 border-accent pb-2 hover:text-accent-light transition-all">Submit General Prospectus →</Link>
                </div>
             </div>
          </div>

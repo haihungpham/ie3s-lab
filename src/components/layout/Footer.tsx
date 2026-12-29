@@ -54,9 +54,7 @@ export default function Footer() {
             <h3 className="text-xs font-mono font-black text-zinc-400 uppercase tracking-widest mb-6">Education</h3>
             <ul className="space-y-3 text-xs text-text-muted font-medium">
               <li><Link href="/courses" className="hover:text-accent transition-colors">Courses</Link></li>
-              <li><Link href="/seminars" className="hover:text-accent transition-colors">Training</Link></li>
               <li><Link href="/positions" className="hover:text-accent transition-colors">Openings</Link></li>
-              <li><Link href="/resources" className="hover:text-accent transition-colors">Resources</Link></li>
             </ul>
           </div>
 
@@ -64,7 +62,7 @@ export default function Footer() {
             <h3 className="text-xs font-mono font-black text-zinc-400 uppercase tracking-widest mb-6">Connect</h3>
             <ul className="space-y-3 text-xs text-text-muted font-medium">
               <li><Link href="/get-involved" className="hover:text-accent transition-colors">Collaborate</Link></li>
-              <li><Link href="/contact" className="hover:text-accent transition-colors">Contact</Link></li>
+              <li><Link href="/connect" className="hover:text-accent transition-colors">Contact</Link></li>
               <li><Link href="/portal" className="text-accent hover:text-accent-dark transition-colors font-bold">Portal</Link></li>
             </ul>
           </div>
