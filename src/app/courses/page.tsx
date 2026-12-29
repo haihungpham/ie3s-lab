@@ -1,7 +1,9 @@
 import Link from "next/link";
+import { getSiteConfig } from "@/lib/data";
 import CourseCard from "@/components/courses/CourseCard";
 
 export default async function CoursesPage() {
+  const site = await getSiteConfig();
   const courses = [
     {
       id: "course-1",
@@ -75,7 +77,7 @@ export default async function CoursesPage() {
                 Join us every Friday at 4:30 PM for our internal sandbox briefings where researchers and global
                 experts present current methodologies and findings.
               </p>
-              <Link href="mailto:contact@ie3s.edu?subject=Seminar Invitation" className="btn-primary !px-12 accent-glow">Apply for Briefing Access</Link>
+              <Link href={`mailto:${site.contact.email}?subject=Seminar%20Invitation`} className="btn-primary !px-12 accent-glow">Apply for Briefing Access</Link>
             </div>
             <div className="p-12 md:p-16 bg-white shadow-xl border border-border-subtle rounded-md">
               <h5 className="text-[10px] font-mono font-bold uppercase tracking-widest text-text-muted mb-10 border-b border-border-subtle pb-4">Scheduled Speakers</h5>

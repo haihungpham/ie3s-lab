@@ -306,7 +306,13 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
                   {project.team.map((member, i) => (
                     <div key={i} className="flex items-center gap-5 group">
                       <div className="relative w-12 h-12 overflow-hidden bg-white rounded-lg border border-border-subtle grayscale group-hover:grayscale-0 transition-all shadow-sm">
-                        <Image src={member.avatar} alt={member.name} fill className="object-cover" />
+                        {member.avatar ? (
+                          <Image src={member.avatar} alt={member.name} fill className="object-cover" />
+                        ) : (
+                          <span className="absolute inset-0 flex items-center justify-center text-sm font-black text-brand" aria-hidden="true">
+                            {member.name.split(' ').map(n => n[0]).join('').slice(0, 2)}
+                          </span>
+                        )}
                       </div>
                       <div>
                         <h4 className="text-[14px] font-bold text-brand leading-tight group-hover:underline">{member.name}</h4>

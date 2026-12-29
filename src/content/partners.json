@@ -2,37 +2,37 @@
   {
     "id": "vinfast",
     "name": "VinFast",
-    "logo": "/Images/Partners/vinfast.png",
+    "logo": "/images/partners/vinfast.png",
     "website": "https://vinfastauto.com"
   },
   {
     "id": "apl",
     "name": "APL",
-    "logo": "/Images/Partners/apl.png",
+    "logo": "/images/partners/apl.png",
     "website": "https://apl.com"
   },
   {
     "id": "kier",
     "name": "KIER",
-    "logo": "/Images/Partners/kier.png",
+    "logo": "/images/partners/kier.png",
     "website": "https://kier.re.kr"
   },
   {
     "id": "cei",
     "name": "VinUniversity CEI",
-    "logo": "/Images/Partners/cei.png",
+    "logo": "/images/partners/cei.png",
     "website": "https://vinuni.edu.vn"
   },
   {
     "id": "dmslab",
     "name": "DMS Lab",
-    "logo": "/Images/Partners/dms.png",
+    "logo": "/images/partners/dms.png",
     "website": "https://dms-lab.com"
   },
   {
     "id": "siemens",
     "name": "Siemens",
-    "logo": "/Images/Partners/siemens.png",
+    "logo": "/images/partners/siemens.png",
     "website": "https://siemens.com"
   }
 ]

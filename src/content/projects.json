@@ -203,12 +203,12 @@
       {
         "name": "VinUniversity CEI Team",
         "role": "Research Lead",
-        "avatar": "/images/team/vinuni-cei.png"
+        "avatar": "/images/partners/cei.png"
       },
       {
         "name": "SK Innovation Team",
         "role": "Industrial Partner",
-        "avatar": "/images/team/sk-innovation.png"
+        "avatar": ""
       }
     ],
     "problem": "Server cooling and BESS thermal control are often designed and operated separately, causing suboptimal energy use, limited operational flexibility, and higher reliability risks under dynamic electrical, thermal, and ambient conditions.",
@@ -345,8 +345,8 @@
   ],
   "summary": "V-IndoorCARE is an AI-enabled indoor environmental management platform integrating 3D modeling, real-time sensing, airflow simulation, virtual sensing, and intelligent HVAC control to improve energy efficiency, thermal comfort, and indoor air quality.",
   "technicalNarrative": "The project combines mobile LiDAR-based 3D reconstruction, indoor environmental sensing, CFD and physics-informed AI for spatial condition prediction, and reinforcement learning for HVAC optimization. The integrated system is validated in laboratory and operational indoor environments.",
-  "heroImage": "/images/projects/v-indoorcare/hero.png",
-  "coverImage": "/images/projects/v-indoorcare/cover.png",
+  "heroImage": "/images/projects/ai-hvac-control/cover.png",
+  "coverImage": "/images/projects/ai-hvac-control/cover.png",
   "lead": {
   "name": "Le Duy Dung",
   "role": "Principal Investigator"
@@ -355,7 +355,7 @@
   {
   "name": "Le Duy Dung",
   "role": "Principal Investigator",
-  "avatar": "/images/team/le-duy-dung.png"
+  "avatar": "/images/people/le-duy-dung.png"
   },
   {
   "name": "Pham Hai Hung",
@@ -505,7 +505,7 @@
   "featured": true,
   "order": 2,
   "slug": "v-indoorcare"
-  }
+  },
 
   {
     "id": "project-recycled-teng-energy-harvesting",

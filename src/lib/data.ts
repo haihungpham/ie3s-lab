@@ -52,6 +52,7 @@ export async function getNews(): Promise<NewsItem[]> {
     const filePath = path.join(newsDir, file);
     const fileContent = await fs.readFile(filePath, 'utf8');
     const { data, content } = matter(fileContent);
+    if (data.draft) continue;
     
     newsItems.push({
       id: data.id,
@@ -82,7 +83,8 @@ export async function getOntology(): Promise<Relationship[]> {
 }
 
 export async function getPublications(): Promise<Publication[]> {
-  return readJson<Publication[]>('publications.json');
+  const publications = await readJson<Publication[]>('publications.json');
+  return publications.filter(p => !p.draft);
 }
 
 export async function getPartners(): Promise<Partner[]> {

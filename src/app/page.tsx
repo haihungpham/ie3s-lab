@@ -126,7 +126,7 @@ export default async function Home() {
             <Link href="/get-involved" className="btn-primary !bg-accent !border-accent !text-white !px-12 !py-5 shadow-2xl accent-glow transition-transform hover:scale-[1.01] active:scale-95">
               Join the Hub
             </Link>
-            <Link href="/contact" className="btn-secondary !bg-white/5 !text-white !border-white/20 hover:!bg-white/10 !px-12 !py-5 transition-transform hover:scale-[1.01] active:scale-95">
+            <Link href="/connect" className="btn-secondary !bg-white/5 !text-white !border-white/20 hover:!bg-white/10 !px-12 !py-5 transition-transform hover:scale-[1.01] active:scale-95">
               Contact Us
             </Link>
           </div>

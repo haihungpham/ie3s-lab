@@ -21,6 +21,9 @@ export default async function PublicationsPage() {
       <section className="py-24">
         <div className="container-technical">
           <div className="flex flex-col gap-8">
+            {publications.length === 0 && (
+              <p className="py-16 text-center text-text-muted font-medium">Our publication list is being updated. Please check back soon.</p>
+            )}
             {publications.map(pub => (
               <PublicationCard key={pub.id} pub={pub} />
             ))}

@@ -1,6 +1,10 @@
 import Link from "next/link";
+import InquiryForm from "@/components/forms/InquiryForm";
+import { getSiteConfig } from "@/lib/data";
 
 export default async function GetInvolvedPage() {
+  const site = await getSiteConfig();
+
   return (
     <div className="bg-surface-base min-h-screen">
       <section className="pt-32 pb-24 border-b border-border-subtle bg-surface-subtle overflow-hidden relative">
@@ -39,7 +43,7 @@ export default async function GetInvolvedPage() {
                       title: "Connect",
                       desc: "Talks, visits, general inquiries.",
                       cta: "Contact Us",
-                      link: "/contact"
+                      link: "/connect"
                     }
                   ].map((item, i) => (
                     <div key={i} className="group space-y-4">
@@ -61,32 +65,7 @@ export default async function GetInvolvedPage() {
               <h2 className="text-4xl font-display font-bold text-brand mb-6">Direct Access.</h2>
               <p className="text-text-muted text-sm font-medium mb-12 leading-relaxed">Submit a Letter of Interest to the CEI team for an initial consultation or position application.</p>
 
-              <form className="space-y-8">
-                <div className="space-y-2">
-                  <label className="text-[9px] font-mono font-black uppercase tracking-widest text-text-muted block">Identifier</label>
-                  <input type="text" className="w-full bg-white border border-border-subtle px-6 py-4 text-sm focus:border-accent outline-none transition-colors rounded-sm" placeholder="Full Name..." />
-                </div>
-                <div className="space-y-2">
-                  <label className="text-[9px] font-mono font-black uppercase tracking-widest text-text-muted block">Digital Address</label>
-                  <input type="email" className="w-full bg-white border border-border-subtle px-6 py-4 text-sm focus:border-accent outline-none transition-colors rounded-sm" placeholder="Email..." />
-                </div>
-                <div className="space-y-2">
-                  <label className="text-[9px] font-mono font-black uppercase tracking-widest text-text-muted block">Vector of Interest</label>
-                  <select className="w-full bg-white border border-border-subtle px-6 py-4 text-sm focus:border-accent outline-none transition-colors rounded-sm">
-                    <option>PhD/Master's Program</option>
-                    <option>Research Assistant (Project Officer)</option>
-                    <option>UROP (Undergraduate Research)</option>
-                    <option>Affiliate Program (Industry)</option>
-                    <option>Sponsored Research</option>
-                    <option>International Collaboration</option>
-                  </select>
-                </div>
-                <div className="space-y-2">
-                  <label className="text-[9px] font-mono font-black uppercase tracking-widest text-text-muted block">Manifest (Letter of Interest)</label>
-                  <textarea rows={4} className="w-full bg-white border border-border-subtle px-6 py-4 text-sm focus:border-accent outline-none transition-colors rounded-sm" placeholder="Describe your interest or link to CV..."></textarea>
-                </div>
-                <button type="button" className="btn-primary w-full !py-5 shadow-xl shadow-brand/10">Submit Interest Inquiry</button>
-              </form>
+              <InquiryForm recipient={site.contact.email} />
             </div>
           </div>
         </div>
