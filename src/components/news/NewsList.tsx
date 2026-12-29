@@ -30,103 +30,45 @@ export default function NewsList({ items, authors }: NewsListProps) {
     });
   }, [items, activeCategory, searchQuery]);
 
+  const authorOf = (item: NewsItem) => authors.find(a => a.id === item.authorId);
+
   return (
-    <div className="w-full min-h-[600px]">
-      {/* Search & Filter Header - Minimalist */}
-      <div className="flex flex-col lg:flex-row justify-between items-center pb-12 gap-6 bg-transparent">
-        {/* Category Pills */}
-        <div className="flex flex-wrap gap-2 justify-center lg:justify-start">
+    <div>
+      <div className="mb-8 flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
+        <div className="flex flex-wrap gap-2">
           {categories.map(cat => (
-            <button
-              key={cat}
-              onClick={() => setActiveCategory(cat)}
-              className={`px-4 py-1.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-widest transition-all ${
-                activeCategory === cat
-                ? 'bg-brand text-white shadow-md shadow-brand/10 scale-105'
-                : 'bg-white text-zinc-400 border border-border-subtle hover:border-brand/40 hover:text-brand'
-              }`}
-            >
+            <button key={cat} type="button" onClick={() => setActiveCategory(cat)} aria-pressed={activeCategory === cat} className="filter-button">
               {cat}
             </button>
           ))}
         </div>
 
-        {/* Search & View Toggle Group */}
-        <div className="flex items-center gap-4 w-full lg:w-auto">
-          {/* Search Input */}
-          <div className="relative flex-grow lg:w-72 group">
-            <input
-              type="text"
-              placeholder="Search research log..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-white border border-border-subtle rounded-md py-2.5 pl-10 pr-4 text-xs font-mono text-zinc-500 placeholder-zinc-300 focus:outline-none focus:ring-1 focus:ring-brand/20 focus:border-brand transition-all"
-            />
-            <svg className="absolute left-3 top-3 w-4 h-4 text-zinc-300 group-focus-within:text-brand transition-colors" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          </div>
-
-          {/* View Toggle (Contextual Single Icon) */}
-          <button 
-            onClick={() => setViewMode(viewMode === 'list' ? 'grid' : 'list')}
-            className="flex items-center justify-center w-10 h-10 bg-surface-subtle border border-border-subtle rounded-md text-zinc-500 hover:text-brand hover:border-brand/40 transition-all group/toggle"
-            title={viewMode === 'list' ? 'Switch to Grid Gallery' : 'Switch to List Ledger'}
-          >
-             {viewMode === 'list' ? (
-               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="group-hover/toggle:scale-110 transition-transform"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-             ) : (
-               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="group-hover/toggle:scale-110 transition-transform"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
-             )}
+        <div className="flex gap-2">
+          <input
+            type="search"
+            aria-label="Search news"
+            placeholder="Search news"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            className="min-h-11 min-w-0 flex-grow rounded-md border border-border-strong bg-white px-4 text-base text-brand placeholder:text-text-muted lg:w-64"
+          />
+          <button type="button" onClick={() => setViewMode(viewMode === 'list' ? 'grid' : 'list')} className="filter-button shrink-0">
+            {viewMode === 'list' ? 'Show pictures' : 'Show as list'}
           </button>
         </div>
       </div>
 
-      {/* List Container - Conditional Rendering */}
-      {viewMode === 'list' ? (
-        <div className="flex flex-col border-t border-border-subtle animate-in fade-in duration-500">
-          {filteredItems.length > 0 ? (
-            filteredItems.map(item => (
-              <NewsRow 
-                key={item.id} 
-                item={{
-                  id: item.id,
-                  title: item.title,
-                  slug: item.slug,
-                  date: item.date,
-                  category: item.category || 'General',
-                  authorId: item.authorId
-                }} 
-                author={authors.find(a => a.id === item.authorId)}
-              />
-            ))
-          ) : (
-            <NoResults />
-          )}
+      {filteredItems.length === 0 ? (
+        <p className="border-t border-border-subtle py-12 text-text-muted">No news matches your search.</p>
+      ) : viewMode === 'list' ? (
+        <div className="divide-y divide-border-subtle border-y border-border-subtle">
+          {filteredItems.map(item => <NewsRow key={item.id} item={item} author={authorOf(item)} />)}
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 animate-in fade-in zoom-in-95 duration-500">
-          {filteredItems.length > 0 ? (
-            filteredItems.map(item => (
-              <NewsCard 
-                key={item.id} 
-                item={item as any} 
-                author={authors.find(a => a.id === item.authorId)}
-              />
-            ))
-          ) : (
-            <div className="col-span-full">
-              <NoResults />
-            </div>
-          )}
+        <div className="grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+          {filteredItems.map(item => <NewsCard key={item.id} item={item} author={authorOf(item)} />)}
         </div>
       )}
-    </div>
-  );
-}
-
-function NoResults() {
-  return (
-    <div className="py-32 text-center border-b border-border-subtle w-full">
-      <p className="text-zinc-400 font-mono text-xs uppercase tracking-widest ">No matching research logs found</p>
     </div>
   );
 }

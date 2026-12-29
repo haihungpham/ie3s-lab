@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { getSiteConfig } from "@/lib/data";
 import PositionCard from "@/components/positions/PositionCard";
+import CallToAction from "@/components/ui/CallToAction";
+import PageHeader from "@/components/ui/PageHeader";
 
 export default async function PositionsPage() {
   const site = await getSiteConfig();
@@ -35,44 +37,27 @@ export default async function PositionsPage() {
   ];
 
   return (
-    <div className="bg-surface-base min-h-screen">
-      <section className="pt-32 pb-24 border-b border-border-subtle bg-surface-subtle overflow-hidden relative">
-        <div className="absolute inset-0 opacity-[0.03] pointer-events-none" style={{ backgroundImage: 'radial-gradient(#40BA8D 1px, transparent 1px)', backgroundSize: '24px 24px' }} />
-        <div className="container-technical relative z-10 text-center">
-          <h1 className="text-4xl md:text-7xl font-display font-black text-brand mb-10 tracking-tighter">
-            Open <span className="text-accent font-black">positions.</span>
-          </h1>
-          <p className="text-lg md:text-xl text-text-muted max-w-2xl mx-auto font-medium leading-relaxed tracking-tight">
-             Join a team that values <span className="text-accent-dark font-bold">intellectual rigor</span>, <span className="text-accent-dark font-bold">industrial impact</span>, and <span className="text-accent-dark font-bold">academic freedom</span>.
-          </p>
-        </div>
-      </section>
+    <>
+      <PageHeader title="Open positions">
+        Join a team that values intellectual rigor, industrial impact, and academic freedom.
+      </PageHeader>
 
-      <section className="py-24">
-        <div className="container-technical">
-          <div className="grid grid-cols-1 gap-6">
+      <section className="py-12 md:py-16">
+        <div className="container-page">
+          <div className="divide-y divide-border-subtle border-y border-border-subtle">
             {positions.map(pos => (
               <PositionCard key={pos.id} pos={pos} />
             ))}
           </div>
         </div>
       </section>
-      
-      <section className="py-24 border-t border-border-subtle bg-surface-base">
-         <div className="container-technical">
-            <div className="bg-brand p-12 md:p-32 rounded-lg text-center relative overflow-hidden">
-               <div className="absolute inset-0 opacity-[0.04] pointer-events-none" style={{ backgroundImage: 'radial-gradient(#40BA8D 1px, transparent 1px)', backgroundSize: '28px 28px' }} />
-               <div className="relative z-10 space-y-12">
-                  <h3 className="text-4xl md:text-7xl font-display font-black text-white tracking-tighter uppercase leading-none">Sandbox Internships.</h3>
-                  <p className="text-white/50 max-w-3xl mx-auto text-2xl font-medium leading-relaxed">
-                    Are you a motivated student looking for hands-on experience in
-                    digital twinning and energy engineering? We hire year-round.
-                  </p>
-                  <Link href={`mailto:${site.contact.email}?subject=Internship%20Inquiry`} className="inline-flex items-center gap-2 text-[11px] font-mono font-black uppercase tracking-widest text-accent border-b-2 border-accent pb-2 hover:text-accent-light transition-all">Submit General Prospectus →</Link>
-               </div>
-            </div>
-         </div>
-      </section>
-    </div>
+
+      <CallToAction
+        title="Sandbox internships"
+        text="Are you a motivated student looking for hands-on experience in digital twinning and energy engineering? We hire year-round."
+      >
+        <Link href={`mailto:${site.contact.email}?subject=Internship%20Inquiry`} className="btn-light">Email us about internships</Link>
+      </CallToAction>
+    </>
   );
 }

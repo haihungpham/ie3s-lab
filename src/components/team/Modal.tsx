@@ -3,7 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useRef, ReactNode } from 'react';
 
-export default function Modal({ children }: { children: ReactNode }) {
+export default function Modal({ label, children }: { label: string; children: ReactNode }) {
   const overlay = useRef<HTMLDivElement>(null);
   const wrapper = useRef<HTMLDivElement>(null);
   const router = useRouter();
@@ -34,26 +34,20 @@ export default function Modal({ children }: { children: ReactNode }) {
   }, [onKeyDown]);
 
   return (
-    <div
-      ref={overlay}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/80 backdrop-blur-sm animate-in fade-in duration-300 px-6 overflow-y-auto"
-      onClick={onClick}
-    >
-      <div
-        ref={wrapper}
-        className="relative w-full max-w-5xl my-12 animate-in zoom-in-95 duration-300"
-      >
-        <button
-          onClick={onDismiss}
-          className="absolute -top-12 right-0 md:-right-12 text-white/50 hover:text-white transition-colors p-2 z-50 group"
-          aria-label="Close modal"
-        >
-          <span className="text-[10px] font-mono font-bold uppercase tracking-widest mr-2 opacity-0 group-hover:opacity-100 transition-all">Close</span>
-          <svg className="w-6 h-6 inline-block" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-        <div className="bg-white border border-border-subtle shadow-2xl rounded-sm overflow-hidden">
+    <div ref={overlay} className="fixed inset-0 z-[60] overflow-y-auto bg-brand/80 px-4 sm:px-6" onClick={onClick}>
+      <div ref={wrapper} className="flex min-h-full items-center justify-center py-8">
+        <div role="dialog" aria-modal="true" aria-label={label} className="relative w-full max-w-4xl overflow-hidden rounded-md bg-white">
+          <button
+            type="button"
+            autoFocus
+            onClick={onDismiss}
+            className="absolute right-3 top-3 z-10 flex size-11 items-center justify-center rounded-md bg-white text-brand hover:bg-surface-subtle"
+            aria-label="Close"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
           {children}
         </div>
       </div>

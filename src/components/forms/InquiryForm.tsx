@@ -11,8 +11,8 @@ const INTERESTS = [
   "International Collaboration",
 ];
 
-const labelClass = "text-[9px] font-mono font-black uppercase tracking-widest text-text-muted block";
-const fieldClass = "w-full bg-white border border-border-subtle px-6 py-4 text-sm focus:border-accent outline-none transition-colors rounded-sm";
+const labelClass = "block text-small font-semibold text-brand";
+const fieldClass = "min-h-12 w-full rounded-md border border-border-strong bg-white px-4 py-2.5 text-base text-brand";
 
 /** Opens the visitor's email app with the inquiry filled in, so no mail service is needed. */
 export default function InquiryForm({ recipient }: { recipient: string }) {
@@ -29,27 +29,27 @@ export default function InquiryForm({ recipient }: { recipient: string }) {
   };
 
   return (
-    <form className="space-y-8" onSubmit={handleSubmit}>
+    <form className="space-y-6" onSubmit={handleSubmit}>
       <div className="space-y-2">
-        <label htmlFor="inquiry-name" className={labelClass}>Identifier</label>
-        <input id="inquiry-name" name="name" type="text" required autoComplete="name" className={fieldClass} placeholder="Full Name..." />
+        <label htmlFor="inquiry-name" className={labelClass}>Full name</label>
+        <input id="inquiry-name" name="name" type="text" required autoComplete="name" className={fieldClass} />
       </div>
       <div className="space-y-2">
-        <label htmlFor="inquiry-email" className={labelClass}>Digital Address</label>
-        <input id="inquiry-email" name="email" type="email" required autoComplete="email" className={fieldClass} placeholder="Email..." />
+        <label htmlFor="inquiry-email" className={labelClass}>Email</label>
+        <input id="inquiry-email" name="email" type="email" required autoComplete="email" className={fieldClass} />
       </div>
       <div className="space-y-2">
-        <label htmlFor="inquiry-interest" className={labelClass}>Vector of Interest</label>
+        <label htmlFor="inquiry-interest" className={labelClass}>What are you interested in?</label>
         <select id="inquiry-interest" name="interest" className={fieldClass}>
           {INTERESTS.map(interest => <option key={interest}>{interest}</option>)}
         </select>
       </div>
       <div className="space-y-2">
-        <label htmlFor="inquiry-message" className={labelClass}>Manifest (Letter of Interest)</label>
-        <textarea id="inquiry-message" name="message" required rows={4} maxLength={1500} className={fieldClass} placeholder="Describe your interest or link to CV..."></textarea>
+        <label htmlFor="inquiry-message" className={labelClass}>Letter of interest</label>
+        <textarea id="inquiry-message" name="message" required rows={6} maxLength={1500} className={fieldClass} placeholder="Describe your interest or link to your CV"></textarea>
       </div>
-      <button type="submit" className="btn-primary w-full !py-5 shadow-xl shadow-brand/10">Submit Interest Inquiry</button>
-      <p role="status" className="text-sm text-text-muted">
+      <button type="submit" className="btn-primary">Write the email</button>
+      <p role="status" className="text-small text-text-muted">
         {opened
           ? <>Your email app should now be open with the inquiry filled in. Press send there to finish. If nothing opened, write to <a className="underline" href={`mailto:${recipient}`}>{recipient}</a>.</>
           : "This opens your email app with the inquiry filled in."}
