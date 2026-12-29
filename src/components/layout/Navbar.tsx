@@ -1,125 +1,86 @@
 "use client";
 
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import LogoMark from '@/components/ui/LogoMark';
 import { useState } from 'react';
 
+const NAV_LINKS = [
+  { name: "About", href: "/about" },
+  { name: "Team", href: "/team" },
+  { name: "Projects", href: "/projects" },
+  { name: "Publications", href: "/publications" },
+  { name: "News", href: "/news" },
+  { name: "Courses", href: "/courses" },
+  { name: "Positions", href: "/positions" },
+  { name: "Portal", href: "/portal" },
+];
+
 export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-
-  const navLinks = [
-    { name: "About", href: "/about" },
-    { name: "Team", href: "/team" },
-    { name: "Projects", href: "/projects" },
-    { name: "Publications", href: "/publications" },
-    { name: "News", href: "/news" },
-    { name: "Courses", href: "/courses" },
-    { name: "Positions", href: "/positions" },
-  ];
+  const pathname = usePathname();
+  const closeMenu = () => setIsMobileMenuOpen(false);
+  const currentPage = (href: string) => (pathname === href || pathname.startsWith(`${href}/`) ? 'page' : undefined);
 
   return (
-    <div className="sticky top-0 z-50">
-      {/* Top Utility Bar — dark navy brand background */}
-      <div className="bg-brand border-b border-white/10 py-2">
-        <div className="container-technical flex items-center justify-between">
-          <span className="text-[10px] font-bold text-white/40 uppercase tracking-[0.2em] hidden sm:inline-block">
-            VinUni · Center for Environmental Intelligence
-          </span>
-          <div className="flex items-center space-x-7">
-            <Link href="/portal" className="text-[12px] font-medium tracking-widest text-white/40 hover:text-accent transition-colors">
-              Portal
+    <header className="sticky top-0 z-50 border-b border-border-subtle bg-white">
+      <div className="container-page flex h-16 items-center justify-between gap-6">
+        <Link href="/" className="flex shrink-0 items-center gap-3" aria-label="IE3S Lab home" onClick={closeMenu}>
+          <LogoMark className="size-9 rounded-sm" />
+          <span className="text-h3 font-semibold tracking-tight text-brand">I&#8209;E³S Lab</span>
+        </Link>
+
+        <nav aria-label="Main" className="hidden items-center gap-1 lg:flex xl:gap-2">
+          {NAV_LINKS.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              aria-current={currentPage(link.href)}
+              className="rounded-md px-2.5 py-2 text-small font-medium text-text-body transition-colors hover:bg-surface-subtle hover:text-brand aria-[current=page]:text-accent-dark aria-[current=page]:underline aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8"
+            >
+              {link.name}
             </Link>
-            <Link href="/get-involved" className="text-[12px] font-bold tracking-widest text-accent hover:text-accent-light transition-colors">
-              Connect ↗
-            </Link>
-          </div>
-        </div>
+          ))}
+          <Link href="/get-involved" className="btn-primary ml-2 whitespace-nowrap !min-h-10 !px-4 !py-2">
+            Get involved
+          </Link>
+        </nav>
+
+        <button
+          className="-mr-2.5 flex size-11 items-center justify-center text-brand lg:hidden"
+          aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={isMobileMenuOpen}
+          aria-controls="mobile-menu"
+          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+            <path d={isMobileMenuOpen ? "M18 6 6 18M6 6l12 12" : "M4 6h16M4 12h16M4 18h16"} />
+          </svg>
+        </button>
       </div>
 
-      {/* Main Navigation — white background with subtle border */}
-      <nav className="glass-nav py-3 relative">
-        <div className="container-technical flex items-center justify-between">
-
-          {/* Logo: mark + wordmark */}
-          <Link href="/" className="flex items-center gap-3 group" aria-label="IE3S Lab Home" onClick={() => setIsMobileMenuOpen(false)}>
-            <div className="w-8 h-10 flex-shrink-0 group-hover:scale-105 transition-transform duration-300">
-              <LogoMark className="w-full h-full" />
-            </div>
-            <div>
-              <p className="text-[15px] font-black tracking-tight leading-none text-brand">
-                I&#8209;E<sup className="text-[0.55em] font-black align-super">3</sup>S LAB
-              </p>
-              <p className="text-[8.5px] text-text-muted font-mono tracking-[0.18em] leading-none mt-[5px] font-semibold uppercase">
-                VINUNI ▪ CEI ▪ CECS
-              </p>
-            </div>
-          </Link>
-
-          {/* Desktop nav links */}
-          <div className="hidden lg:flex items-center space-x-7">
-            {navLinks.map((link) => (
-              <Link
-                key={link.name}
-                href={link.href}
-                className="text-[15px] font-medium text-text-body hover:text-accent transition-colors tracking-tight"
-              >
-                {link.name}
-              </Link>
-            ))}
+      {isMobileMenuOpen && (
+        <nav
+          id="mobile-menu"
+          aria-label="Main"
+          className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-border-subtle bg-white px-5 pb-6 pt-2 shadow-lg sm:px-8 lg:hidden"
+        >
+          {NAV_LINKS.map((link) => (
             <Link
-              href="/get-involved"
-              className="btn-primary !px-5 !py-2 text-[13px] accent-glow"
+              key={link.href}
+              href={link.href}
+              aria-current={currentPage(link.href)}
+              className="block border-b border-border-subtle py-3 font-medium text-brand aria-[current=page]:text-accent-dark"
+              onClick={closeMenu}
             >
-              Get Involved
+              {link.name}
             </Link>
-          </div>
-
-          {/* Mobile hamburger */}
-          <button
-            className="lg:hidden p-2 text-text-muted hover:text-accent transition-colors"
-            aria-label="Open menu"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          >
-            {isMobileMenuOpen ? (
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <line x1="18" y1="6" x2="6" y2="18"></line>
-                <line x1="6" y1="6" x2="18" y2="18"></line>
-              </svg>
-            ) : (
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <line x1="4" x2="20" y1="6" y2="6" />
-                <line x1="4" x2="20" y1="12" y2="12" />
-                <line x1="4" x2="20" y1="18" y2="18" />
-              </svg>
-            )}
-          </button>
-        </div>
-
-        {/* Mobile Menu Dropdown */}
-        {isMobileMenuOpen && (
-          <div className="absolute top-full left-0 right-0 bg-white border-b border-border-subtle shadow-xl lg:hidden flex flex-col py-4 px-6 space-y-4">
-            {navLinks.map((link) => (
-              <Link
-                key={link.name}
-                href={link.href}
-                className="text-base font-bold text-brand hover:text-accent transition-colors py-2 border-b border-border-subtle/50"
-                onClick={() => setIsMobileMenuOpen(false)}
-              >
-                {link.name}
-              </Link>
-            ))}
-            <div className="pt-4">
-              <Link
-                href="/get-involved"
-                className="btn-primary w-full text-center py-3"
-                onClick={() => setIsMobileMenuOpen(false)}
-              >
-                Get Involved
-              </Link>
-            </div>
-          </div>
-        )}
-      </nav>
-    </div>
+          ))}
+          <Link href="/get-involved" className="btn-primary mt-5 w-full" onClick={closeMenu}>
+            Get involved
+          </Link>
+        </nav>
+      )}
+    </header>
   );
 }

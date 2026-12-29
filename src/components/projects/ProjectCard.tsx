@@ -8,85 +8,39 @@ interface ProjectCardProps {
 
 export default function ProjectCard({ project }: ProjectCardProps) {
   return (
-    <Link 
-      href={`/projects/${project.slug}`} 
-      className="tech-card group flex flex-col bg-white border border-border-subtle rounded-xl overflow-hidden hover:shadow-xl transition-all duration-500 h-full"
-    >
-      {/* Top: Image Area with Overlays */}
-      <div className="relative aspect-video overflow-hidden border-b border-border-subtle grayscale group-hover:grayscale-0 transition-all duration-1000">
-        <Image 
+    <Link href={`/projects/${project.slug}`} className="group flex h-full flex-col">
+      <div className="relative aspect-video overflow-hidden rounded-md bg-surface-subtle">
+        <Image
           src={project.coverImage}
-          alt={project.title}
+          alt=""
           fill
-          className="object-cover group-hover:scale-105 transition-transform duration-1000"
+          sizes="(max-width: 768px) 100vw, 620px"
+          className="photo"
         />
-        
-        {/* Category Pill (Top-Left) */}
-        <div className="absolute top-4 left-4">
-           <span className="px-3 py-1 bg-white/95 backdrop-blur-sm text-[10px] font-mono font-black text-black uppercase tracking-widest shadow-sm">
-             {project.category}
-           </span>
-        </div>
-
-        {/* Status Pill (Top-Right) */}
-        <div className="absolute top-4 right-4">
-           <span className="px-3 py-1 bg-brand text-white rounded-full text-[9px] font-black uppercase tracking-widest shadow-md">
-             {project.status.toUpperCase()}
-           </span>
-        </div>
       </div>
 
-      {/* Content Area */}
-      <div className="p-6 flex flex-col flex-grow">
-        {/* Title */}
-        <h3 className="text-[22px] font-black text-brand leading-[1.2] mb-4 group-hover:text-black transition-colors">
+      <div className="flex flex-grow flex-col pt-5">
+        <p className="text-meta text-text-muted">
+          {project.category}, <span className="font-medium text-accent-dark">{project.status}</span>
+        </p>
+        <h3 className="mt-1.5 text-h3 decoration-accent decoration-2 underline-offset-4 group-hover:underline">
           {project.title}
         </h3>
+        <p className="mt-3 line-clamp-3 text-small text-text-muted">{project.summary}</p>
 
-        {/* Summary */}
-        <p className="text-zinc-400 text-[15px] font-medium leading-relaxed mb-6 line-clamp-2">
-          {project.summary}
-        </p>
-
-        {/* Technical Metadata */}
-        <div className="mt-auto space-y-5">
-           <div className="w-full h-px bg-zinc-100" />
-           
-           {/* Lead & Funding */}
-           <div className="grid grid-cols-2 gap-4">
-              <div>
-                 <h4 className="text-[10px] font-mono font-black text-brand uppercase tracking-widest mb-1.5">LEAD</h4>
-                 <div className="flex flex-col gap-0.5">
-                   {project.lead.name.split(',').map((name, i) => (
-                     <p key={i} className="text-[14px] text-zinc-500 font-medium leading-tight">{name.trim()}</p>
-                   ))}
-                 </div>
-              </div>
-              {project.metadata?.funding && (
-                <div>
-                   <h4 className="text-[10px] font-mono font-black text-brand uppercase tracking-widest mb-1.5">FUNDING</h4>
-                   <p className="text-[14px] text-zinc-500 font-medium">{project.metadata.funding}</p>
-                </div>
-              )}
-           </div>
-
-           {/* Partners */}
-           <div>
-              <h4 className="text-[10px] font-mono font-black text-brand uppercase tracking-widest mb-2.5">PARTNERS</h4>
-              <div className="flex flex-wrap gap-2">
-                 {project.partners.map(partner => (
-                   <span 
-                     key={partner} 
-                     className="px-2.5 py-1 bg-zinc-50 border border-zinc-100 text-[10px] font-bold text-zinc-400 uppercase tracking-wider"
-                   >
-                     {partner}
-                   </span>
-                 ))}
-              </div>
-           </div>
-        </div>
+        <dl className="mt-5 grid grid-cols-[5.5rem_1fr] gap-y-1.5 border-t border-border-subtle pt-4 text-small">
+          <dt className="text-text-muted">Lead</dt>
+          <dd className="font-medium text-brand">{project.lead.name}</dd>
+          {project.metadata?.funding && (
+            <>
+              <dt className="text-text-muted">Funding</dt>
+              <dd className="font-medium text-brand">{project.metadata.funding}</dd>
+            </>
+          )}
+          <dt className="text-text-muted">Partners</dt>
+          <dd className="font-medium text-brand">{project.partners.join(', ')}</dd>
+        </dl>
       </div>
     </Link>
   );
 }
-

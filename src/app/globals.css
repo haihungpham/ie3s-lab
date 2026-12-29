@@ -1,141 +1,143 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: var(--font-inter), system-ui, sans-serif;
-  --font-display: var(--font-inter), system-ui, sans-serif;
-  --font-mono: var(--font-fira), monospace;
+  /* Be Vietnam Pro is drawn for Vietnamese, so names with full diacritics set correctly. */
+  --font-sans: var(--font-be-vietnam), system-ui, sans-serif;
+  --font-display: var(--font-be-vietnam), system-ui, sans-serif;
 
-  /* IE3S Lab Brand Colors — extracted from official logo */
-  /* Primary: Dark Navy (logo dark bg & text) */
+  /* Brand colours from the logo: navy and teal */
   --color-brand: #081A29;
   --color-brand-light: #113350;
-  --color-brand-muted: #081A2910;
 
-  /* Accent: Teal/Emerald (logo mark color) */
+  /* accent is for fills, lines and text on navy. accent-dark is for text and buttons on light. */
   --color-accent: #40BA8D;
-  --color-accent-light: #5EC8A0;
-  --color-accent-dark: #2E9C72;
-  --color-accent-muted: #40BA8D15;
+  --color-accent-light: #7FD6B4;
+  --color-accent-dark: #17714F;
+  --color-accent-muted: #E6F4EE;
 
   --color-surface-base: #FFFFFF;
-  --color-surface-subtle: #EFF2F4;
-  --color-surface-card: #FFFFFF;
-  --color-surface-dark: #081A29;
+  --color-surface-subtle: #F2F5F6;
 
-  --color-border-subtle: #DDE4E8;
-  --color-border-strong: #BCC8D0;
+  --color-border-subtle: #D9E1E5;
+  --color-border-strong: #A9B8C1;
 
   --color-text-title: #081A29;
-  --color-text-body: #233845;
-  --color-text-muted: #5A707E;
+  --color-text-body: #263B48;
+  --color-text-muted: #536875;
 
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
+  /* Type scale. Nothing on the site is set smaller than 14px. */
+  --text-meta: 0.875rem;
+  --text-meta--line-height: 1.5;
+  --text-small: 0.9375rem;
+  --text-small--line-height: 1.6;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.7;
+  --text-lead: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+  --text-lead--line-height: 1.6;
+  --text-h3: 1.25rem;
+  --text-h3--line-height: 1.35;
+  --text-h2: clamp(1.625rem, 1.35rem + 1.2vw, 2.25rem);
+  --text-h2--line-height: 1.2;
+  --text-h1: clamp(2.125rem, 1.6rem + 2.3vw, 3.375rem);
+  --text-h1--line-height: 1.12;
+  --text-hero: clamp(2.625rem, 1.7rem + 4vw, 4.75rem);
+  --text-hero--line-height: 1.06;
 }
 
 @layer base {
+  html {
+    scroll-padding-top: 6rem;
+  }
+
   body {
-    @apply text-text-body antialiased;
-    background-color: #F8FAFB;
-    font-size: 16px;
-    line-height: 1.6;
-    font-feature-settings: "ss01", "ss02", "cv01", "cv02";
+    @apply bg-surface-base text-text-body text-body antialiased;
   }
 
   h1,
   h2,
   h3,
   h4 {
-    @apply font-display text-text-title tracking-tight font-extrabold;
-    line-height: 1.1;
+    @apply text-text-title font-semibold;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  h1 {
+    letter-spacing: -0.03em;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  summary {
+    @apply outline-offset-2 focus-visible:outline-2 focus-visible:outline-accent-dark;
+  }
+
+  button,
+  summary {
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
 @layer components {
-  /* High-Performance, Static UI Components */
-
-  .glass-nav {
-    @apply bg-surface-base/90 backdrop-blur-md border-b border-border-subtle;
+  /* Page grid: one width and one gutter everywhere */
+  .container-page {
+    @apply mx-auto w-full max-w-[1280px] px-5 sm:px-8;
   }
 
-  /* Primary CTA — Teal accent button */
+  .section {
+    padding-block: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+  }
+
+  .btn-primary,
+  .btn-secondary,
+  .btn-light,
+  .btn-outline-light {
+    @apply inline-flex min-h-11 items-center justify-center rounded-md border px-5 py-2.5 text-small font-semibold transition-colors;
+  }
+
   .btn-primary {
-    @apply inline-flex items-center justify-center px-4 py-2 bg-accent text-white text-sm font-bold rounded-md border border-accent transition-all hover:bg-accent-dark active:scale-[0.98];
+    @apply border-accent-dark bg-accent-dark text-white hover:border-brand hover:bg-brand;
   }
 
-  /* Secondary — Navy outlined button */
   .btn-secondary {
-    @apply inline-flex items-center justify-center px-4 py-2 bg-white text-brand text-sm font-bold rounded-md border border-border-subtle hover:bg-surface-subtle hover:border-border-strong transition-all active:scale-[0.98];
+    @apply border-border-strong bg-white text-brand hover:border-brand;
   }
 
-  /* Navy filled button */
-  .btn-navy {
-    @apply inline-flex items-center justify-center px-4 py-2 bg-brand text-white text-sm font-bold rounded-md border border-brand transition-all hover:bg-brand-light active:scale-[0.98];
+  /* For use on navy and green bands */
+  .btn-light {
+    @apply border-white bg-white text-brand hover:border-accent-muted hover:bg-accent-muted;
   }
 
-  /* Bento Grid System */
-  .bento-grid {
-    @apply grid gap-4 grid-cols-1 md:grid-cols-3 md:grid-rows-2;
+  .btn-outline-light {
+    @apply border-white/50 text-white hover:border-white hover:bg-white/10;
   }
 
-  .bento-card {
-    @apply bg-surface-card border border-border-subtle rounded-lg p-6 flex flex-col justify-between hover:border-accent/40 transition-all shadow-sm hover:shadow-md;
+  .text-link {
+    @apply font-semibold text-accent-dark underline decoration-accent/50 underline-offset-4 hover:decoration-accent-dark;
   }
 
-  /* Technical Information Card */
-  .tech-card {
-    @apply border border-border-subtle rounded-md bg-white overflow-hidden hover:border-accent/40 transition-all;
+  .filter-button {
+    @apply min-h-11 rounded-md border border-border-subtle bg-white px-4 text-small font-medium text-text-body transition-colors hover:border-brand aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-white;
   }
 
-  .tech-tag {
-    @apply inline-flex items-center px-2 py-0.5 bg-accent-muted text-accent-dark text-[10px] font-mono rounded-sm border border-accent/20;
-  }
-
-  .container-technical {
-    @apply max-w-full mx-auto px-6 md:px-10;
-  }
-
-  /* Architectural Frame Layout */
-  .site-container {
-    @apply max-w-[1500px] mx-auto bg-white min-h-screen relative;
-    box-shadow: 0 0 50px rgba(12, 24, 40, 0.04);
-    border-left: 1px solid var(--color-border-subtle);
-    border-right: 1px solid var(--color-border-subtle);
-  }
-
-  .dot-bg {
-    @apply fixed inset-0 pointer-events-none opacity-40;
-    background-image: radial-gradient(#40BA8D20 0.8px, transparent 0.8px);
-    background-size: 32px 32px;
-    z-index: -1;
-  }
-
-  .section-divider {
-    @apply border-t border-border-subtle;
-  }
-}
-
-@layer utilities {
-
-  /* Custom Typography Utilities */
-  .text-mono {
-    font-family: var(--font-mono);
-  }
-
-  /* Teal→Navy gradient text */
-  .text-gradient {
-    @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(135deg, #40BA8D 0%, #081A29 100%);
-  }
-
-  /* Accent glow effect for interactive elements */
-  .accent-glow {
-    box-shadow: 0 0 0 0 #40BA8D40;
-    transition: box-shadow 0.3s ease;
-  }
-
-  .accent-glow:hover {
-    box-shadow: 0 0 20px 4px #40BA8D25;
+  /* How photos are shown across the site. Change it here to change it everywhere. */
+  .photo {
+    @apply object-cover;
   }
 }
