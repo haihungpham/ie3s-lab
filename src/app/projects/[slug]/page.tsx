@@ -190,7 +190,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
                   <li key={p} className="flex min-h-20 items-center justify-center rounded-md border border-border-subtle p-3 text-center">
                     {hasLogo ? (
                       <div className="relative h-12 w-full">
-                        <Image src={`/images/partners/${filename}`} alt={p} fill sizes="160px" className="object-contain grayscale" />
+                        <Image src={`/images/partners/${filename}`} alt={p} fill sizes="160px" className="object-contain" />
                       </div>
                     ) : (
                       <span className="text-small font-medium leading-snug text-brand">{p}</span>

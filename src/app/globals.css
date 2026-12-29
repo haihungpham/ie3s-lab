@@ -136,8 +136,8 @@
     @apply min-h-11 rounded-md border border-border-subtle bg-white px-4 text-small font-medium text-text-body transition-colors hover:border-brand aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-white;
   }
 
-  /* How photos are toned across the site. Change it here to change it everywhere. */
+  /* How photos are shown across the site. Change it here to change it everywhere. */
   .photo {
-    @apply object-cover grayscale transition duration-500 group-hover:grayscale-0 hover:grayscale-0;
+    @apply object-cover;
   }
 }

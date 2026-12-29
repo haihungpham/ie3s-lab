@@ -17,7 +17,7 @@ export default function PartnerCloud({ partners }: PartnerCloudProps) {
                 href={partner.website}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="relative block h-14 opacity-80 grayscale transition hover:opacity-100 hover:grayscale-0"
+                className="relative block h-14"
               >
                 <Image src={partner.logo} alt={partner.name} fill sizes="180px" className="object-contain" />
               </a>
