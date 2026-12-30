@@ -3,7 +3,7 @@ export interface Person {
   name: string;
   role: string;
   bio: string;
-  email: string;
+  email?: string;
   cover_image: string;
   category: string;
   affiliation?: string;

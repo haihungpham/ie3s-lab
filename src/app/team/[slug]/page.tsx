@@ -41,8 +41,12 @@ export default async function TeamMemberPage({ params }: { params: Promise<{ slu
               <p className="mt-6 max-w-[65ch] text-lead">{person.bio}</p>
 
               <dl className="mt-8 grid max-w-[44rem] grid-cols-[7rem_1fr] gap-x-6 gap-y-3 border-t border-border-subtle pt-6 sm:grid-cols-[9rem_1fr]">
-                <dt className="text-text-muted">Email</dt>
-                <dd><a href={`mailto:${person.email}`} className="text-link [overflow-wrap:anywhere]">{person.email}</a></dd>
+                {person.email && (
+                  <>
+                    <dt className="text-text-muted">Email</dt>
+                    <dd><a href={`mailto:${person.email}`} className="text-link [overflow-wrap:anywhere]">{person.email}</a></dd>
+                  </>
+                )}
                 {person.education && (
                   <>
                     <dt className="text-text-muted">Education</dt>
