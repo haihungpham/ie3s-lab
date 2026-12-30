@@ -32,8 +32,12 @@ export default async function TeamMemberModal({ params }: { params: Promise<{ sl
           <p className="mt-5">{person.bio}</p>
 
           <dl className="mt-6 grid grid-cols-[6rem_1fr] gap-x-4 gap-y-2 border-t border-border-subtle pt-5 text-small">
-            <dt className="text-text-muted">Email</dt>
-            <dd className="min-w-0"><a href={`mailto:${person.email}`} className="text-link [overflow-wrap:anywhere]">{person.email}</a></dd>
+            {person.email && (
+              <>
+                <dt className="text-text-muted">Email</dt>
+                <dd className="min-w-0"><a href={`mailto:${person.email}`} className="text-link [overflow-wrap:anywhere]">{person.email}</a></dd>
+              </>
+            )}
             {person.education && (
               <>
                 <dt className="text-text-muted">Education</dt>
