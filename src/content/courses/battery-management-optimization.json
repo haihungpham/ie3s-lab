@@ -1,0 +1,17 @@
+{
+  "show": true,
+  "order": 30,
+  "id": "workshop-1",
+  "title": "Industry Training: Battery Management Optimization",
+  "level": "Professional Cert",
+  "semester": "July 2026",
+  "instructor": "Sarah Chen",
+  "description": "A 3-day intensive workshop for industry partners on BESS health monitoring and SOC/SOH estimation.",
+  "image": "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?q=80&w=400",
+  "outcomes": [
+    "Calculate precise SOC/SOH",
+    "Optimize battery charge cycles",
+    "Diagnose cell-level health"
+  ],
+  "syllabusUrl": ""
+}

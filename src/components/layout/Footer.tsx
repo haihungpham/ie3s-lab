@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Text } from '@/components/ui/Editable';
 import LogoMark from '@/components/ui/LogoMark';
 
 const COLUMNS = [
@@ -29,7 +30,7 @@ const COLUMNS = [
   },
 ];
 
-export default function Footer() {
+export default function Footer({ text }: { text: string }) {
   return (
     <footer className="bg-brand text-white">
       <div className="container-page py-14 md:py-16">
@@ -41,8 +42,7 @@ export default function Footer() {
               <span>I&#x2011;E³S Lab</span>
             </Link>
             <p className="max-w-[44ch] text-small text-white/75">
-              Integrated engineering for energy &amp; environmental systems.
-              Bridging academic frontier with industrial implementation.
+              <Text at="website/site/footer">{text}</Text>
             </p>
           </div>
           {COLUMNS.map((column) => (

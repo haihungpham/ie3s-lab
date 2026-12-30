@@ -1,10 +1,10 @@
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { 
   getPeople, 
   getProjectsForPerson,
 } from "@/lib/data";
+import { Picture, Text } from "@/components/ui/Editable";
 import Modal from "@/components/team/Modal";
 
 export default async function TeamMemberModal({ params }: { params: Promise<{ slug: string }> }) {
@@ -16,32 +16,32 @@ export default async function TeamMemberModal({ params }: { params: Promise<{ sl
     notFound();
   }
 
-  const projects = await getProjectsForPerson(person.id);
+  const projects = await getProjectsForPerson(person);
 
   return (
     <Modal label={person.name}>
       <div className="grid md:grid-cols-[2fr_3fr]">
         <div className="group relative aspect-[4/3] bg-surface-subtle md:aspect-auto">
-          <Image src={person.cover_image} alt={person.name} fill sizes="(max-width: 768px) 100vw, 400px" className="photo" priority />
+          <Picture at={`people/${person.file}/cover_image`} src={person.cover_image} alt={person.name} sizes="(max-width: 768px) 100vw, 400px" priority />
         </div>
 
         <div className="p-6 sm:p-10">
-          <h2 className="pr-10 text-h2">{person.name}</h2>
-          <p className="mt-1 font-medium text-accent-dark">{person.role}</p>
-          <p className="text-small text-text-muted">{person.affiliation || 'VinUniversity'}</p>
-          <p className="mt-5">{person.bio}</p>
+          <h2 className="pr-10 text-h2"><Text at={`people/${person.file}/name`}>{person.name}</Text></h2>
+          <p className="mt-1 font-medium text-accent-dark"><Text at={`people/${person.file}/role`}>{person.role}</Text></p>
+          <p className="text-small text-text-muted"><Text at={`people/${person.file}/affiliation`}>{person.affiliation}</Text></p>
+          <p className="mt-5"><Text at={`people/${person.file}/bio`}>{person.bio}</Text></p>
 
           <dl className="mt-6 grid grid-cols-[6rem_1fr] gap-x-4 gap-y-2 border-t border-border-subtle pt-5 text-small">
             {person.email && (
               <>
                 <dt className="text-text-muted">Email</dt>
-                <dd className="min-w-0"><a href={`mailto:${person.email}`} className="text-link [overflow-wrap:anywhere]">{person.email}</a></dd>
+                <dd className="min-w-0"><a href={`mailto:${person.email}`} className="text-link [overflow-wrap:anywhere]"><Text at={`people/${person.file}/email`}>{person.email}</Text></a></dd>
               </>
             )}
             {person.education && (
               <>
                 <dt className="text-text-muted">Education</dt>
-                <dd className="font-medium text-brand">{person.education}</dd>
+                <dd className="font-medium text-brand"><Text at={`people/${person.file}/education`}>{person.education}</Text></dd>
               </>
             )}
             <dt className="text-text-muted">Group</dt>

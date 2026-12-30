@@ -1,0 +1,19 @@
+{
+  "show": false,
+  "order": 20,
+  "id": "pub-2",
+  "slug": "git-bo-high-dim-bayesian-opt",
+  "title": "GIT-BO: High-Dimensional Bayesian Optimization with Tabular Foundation Models",
+  "authors": "Yu, R. T.-Y., Picard, C., Ahmed, F.",
+  "venue": "In ICLR 2026",
+  "year": 2026,
+  "image": "https://images.unsplash.com/photo-1454165833767-131f72a6a9d8?q=80&w=400",
+  "doi": "https://doi.org/10.1145/3394486.3403272",
+  "code": "https://github.com/ie3s-lab/git-bo",
+  "abstract": "Bayesian Optimization (BO) is a powerful tool for global optimization of expensive black-box functions. However, standard BO methods often struggle in high-dimensional spaces. We introduce GIT-BO, which leverages pre-trained tabular foundation models to provide a more robust and scalable acquisition function for high-dimensional engineering design optimization.",
+  "tags": [
+    "Optimization",
+    "AI",
+    "Design Engineering"
+  ]
+}

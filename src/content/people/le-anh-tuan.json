@@ -1,0 +1,20 @@
+{
+  "show": true,
+  "order": 120,
+  "id": "person-12",
+  "name": "Le Anh Tuan",
+  "role": "Collaborator",
+  "bio": "Works on automotive e-drive systems, electrified powertrains, and related engineering applications.",
+  "email": "Leanhtuan10212@gmail.com",
+  "cover_image": "/images/people/le-anh-tuan.png",
+  "category": "Collaborator",
+  "affiliation": "Siemens DI SW",
+  "join_date": "2026-05-06",
+  "status": "Active",
+  "slug": "le-anh-tuan",
+  "education": "Master's Degree",
+  "collaborator_type": "Industry",
+  "projects": [
+    "bess-digital-twin"
+  ]
+}

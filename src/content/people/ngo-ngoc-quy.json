@@ -1,0 +1,19 @@
+{
+  "show": true,
+  "order": 90,
+  "id": "person-9",
+  "name": "Ngo Ngoc Quy",
+  "role": "Research Assistant",
+  "bio": "Focuses on experimental system development for cooling technologies and thermal-fluid testing.",
+  "email": "quy.nn@vinuni.edu.vn",
+  "cover_image": "/images/people/ngo-ngoc-quy.png",
+  "category": "Researcher",
+  "affiliation": "VinUniversity",
+  "join_date": "2026-05-05",
+  "status": "Active",
+  "slug": "ngo-ngoc-quy",
+  "education": "Bachelor's Degree",
+  "projects": [
+    "bess-server-dt"
+  ]
+}

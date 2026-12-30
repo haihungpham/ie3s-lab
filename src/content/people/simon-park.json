@@ -1,0 +1,20 @@
+{
+  "show": true,
+  "order": 140,
+  "id": "person-14",
+  "name": "Simon Park",
+  "role": "Collaborator",
+  "bio": "Works on sensing systems, ontology-based data modeling, digital twins, and mechanical system integration.",
+  "email": "simon.p@vinuni.edu.vn",
+  "cover_image": "/images/people/simon-park.png",
+  "category": "Collaborator",
+  "affiliation": "VinUniversity",
+  "join_date": "",
+  "status": "Active",
+  "slug": "simon-park",
+  "education": "Doctorate (PhD)",
+  "collaborator_type": "Academy (Internal)",
+  "projects": [
+    "bess-server-dt"
+  ]
+}

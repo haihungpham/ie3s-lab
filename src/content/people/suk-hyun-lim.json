@@ -1,0 +1,18 @@
+{
+  "show": true,
+  "order": 150,
+  "id": "person-15",
+  "name": "Suk Hyun Lim",
+  "role": "Collaborator",
+  "bio": "Works on Hydrotreatment (HDT), hydrocracking (HCK) reactor and process / Fixed bed, bubble column reactor design / Upgrading of unconventional oil, heavy oil, waste plastic pyrolysis oil.",
+  "email": "simon.p@vinuni.edu.vn",
+  "cover_image": "/images/people/suk-hyun-lim.png",
+  "category": "Collaborator",
+  "affiliation": "Korea Institute of Energy Research",
+  "join_date": "2026-01-01",
+  "status": "Active",
+  "slug": "suk-hyun-lim",
+  "education": "Doctorate (PhD)",
+  "collaborator_type": "Academy (External)",
+  "projects": []
+}

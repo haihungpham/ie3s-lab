@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import { Picture } from '@/components/ui/Editable';
 import { Partner } from '@/types/partner';
 
 interface PartnerCloudProps {
@@ -19,7 +19,7 @@ export default function PartnerCloud({ partners }: PartnerCloudProps) {
                 rel="noopener noreferrer"
                 className="relative block h-14"
               >
-                <Image src={partner.logo} alt={partner.name} fill sizes="180px" className="object-contain" />
+                <Picture at={`partners/${partner.file}/logo`} src={partner.logo} alt={partner.name} sizes="180px" className="object-contain" />
               </a>
             </li>
           ))}

@@ -1,0 +1,35 @@
+{
+  "show": true,
+  "order": 20,
+  "id": "person-2",
+  "name": "Pham Hai Hung",
+  "role": "Executive PI",
+  "bio": "Research focuses on multiphysics modeling, AI/ML, and Physics–AI digital twins for energy and environmental systems.",
+  "email": "hung.ph@vinuni.edu.vn",
+  "cover_image": "/images/people/pham-hai-hung.png",
+  "category": "Leadership",
+  "affiliation": "VinUniversity",
+  "join_date": "2026-01-01",
+  "status": "Active",
+  "slug": "pham-hai-hung",
+  "education": "Doctorate (PhD)",
+  "projects": [
+    "bess-digital-twin",
+    "bess-server-dt"
+  ],
+  "department": "Department of Computer Science & Electrical Engineering",
+  "office": "Building E, VinUniversity Campus, Hanoi, Vietnam",
+  "phone": "+84 123 456 789",
+  "experience": [
+    {
+      "period": "2024.01 – present",
+      "role": "Executive PI",
+      "place": "VinUniversity, Department of Electrical Engineering"
+    },
+    {
+      "period": "2022.09 – 2023.12",
+      "role": "Postdoctoral Researcher",
+      "place": "Stanford University, Energy Systems Lab"
+    }
+  ]
+}

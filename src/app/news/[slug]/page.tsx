@@ -4,11 +4,11 @@ import { notFound } from "next/navigation";
 import { 
   getNews, 
   getPeople,
-  getRelatedEntities,
   getProjects
 } from "@/lib/data";
 import { MDXRemote } from 'next-mdx-remote/rsc';
 import { formatDate } from '@/components/news/formatDate';
+import { Picture, Text } from '@/components/ui/Editable';
 import ProjectCard from '@/components/projects/ProjectCard';
 
 const slugify = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-');
@@ -40,6 +40,10 @@ const mdxComponents = {
 };
 /* eslint-enable @typescript-eslint/no-explicit-any */
 
+export async function generateStaticParams() {
+  return (await getNews()).map(({ slug }) => ({ slug }));
+}
+
 export default async function NewsDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const news = await getNews();
@@ -50,13 +54,14 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ slu
   }
 
   const people = await getPeople();
-  const author = people.find(p => p.id === item.authorId);
-  const relatedProjectIds = await getRelatedEntities(item.id, 'mentions');
+  const author = people.find(p => p.file === item.author);
   const allProjects = await getProjects();
-  const relatedProjects = allProjects.filter(p => relatedProjectIds.includes(p.id));
+  const relatedProjects = allProjects.filter(p => item.projects?.includes(p.file));
+
+  const tags = item.tags ?? [];
 
   // Extract headers for Navigation Menu
-  const headers = item.content
+  const headers = item.body
     .split('\n')
     .filter(line => line.startsWith('### '))
     .map(line => {
@@ -69,8 +74,8 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ slu
       <header className="bg-surface-subtle">
         <div className="container-page py-10 md:py-14">
           <Link href="/news" className="text-link text-small">All news</Link>
-          <h1 className="mt-6 max-w-[24ch] text-h1">{item.title}</h1>
-          <p className="mt-5 max-w-[62ch] text-lead text-text-muted">{item.summary}</p>
+          <h1 className="mt-6 max-w-[24ch] text-h1"><Text at={`news/${item.file}/title`}>{item.title}</Text></h1>
+          <p className="mt-5 max-w-[62ch] text-lead text-text-muted"><Text at={`news/${item.file}/summary`}>{item.summary}</Text></p>
           <p className="mt-6 text-small text-text-muted">
             <span className="font-medium text-accent-dark">{item.category || 'Research'}</span>, {formatDate(item.date)}
           </p>
@@ -80,10 +85,10 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ slu
       <div className="container-page grid gap-x-16 gap-y-12 py-10 md:py-14 lg:grid-cols-12">
         <div className="lg:col-span-8">
           <div className="group relative mb-10 aspect-[21/9] overflow-hidden rounded-md bg-surface-subtle">
-            <Image src={item.image} alt="" fill sizes="(max-width: 1024px) 100vw, 800px" className="photo" priority />
+            <Picture at={`news/${item.file}/image`} src={item.image} sizes="(max-width: 1024px) 100vw, 800px" priority />
           </div>
-          <div className="max-w-[70ch]">
-            <MDXRemote source={item.content} components={mdxComponents} />
+          <div key={item.file} data-e={`news/${item.file}/body`} className="max-w-[70ch]">
+            <MDXRemote source={item.body} components={mdxComponents} />
           </div>
         </div>
 
@@ -109,20 +114,20 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ slu
                 <h2 className="text-h3">Lead researcher</h2>
                 <div className="group mt-3 flex items-center gap-4">
                   <div className="relative size-14 shrink-0 overflow-hidden rounded-md bg-surface-subtle">
-                    <Image src={author.cover_image} alt="" fill sizes="56px" className="photo" />
+                    <Picture at={`people/${author.file}/cover_image`} src={author.cover_image} sizes="56px" />
                   </div>
                   <div>
-                    <p className="font-semibold leading-snug text-brand">{author.name}</p>
-                    <p className="text-meta text-text-muted">{author.role}</p>
+                    <p className="font-semibold leading-snug text-brand"><Text at={`people/${author.file}/name`}>{author.name}</Text></p>
+                    <p className="text-meta text-text-muted"><Text at={`people/${author.file}/role`}>{author.role}</Text></p>
                   </div>
                 </div>
               </section>
             )}
 
-            {item.tags.length > 0 && (
+            {tags.length > 0 && (
               <section>
                 <h2 className="text-h3">Topics</h2>
-                <p className="mt-2 text-small text-text-muted">{item.tags.join(', ')}</p>
+                <p className="mt-2 text-small text-text-muted">{tags.join(', ')}</p>
               </section>
             )}
           </div>

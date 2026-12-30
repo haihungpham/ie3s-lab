@@ -1,0 +1,19 @@
+{
+  "show": true,
+  "order": 30,
+  "id": "person-3",
+  "name": "Vu Van Hieu",
+  "role": "Research Assistant",
+  "bio": "Works on multiphysics modeling for HVAC, process and building energy systems.",
+  "email": "hieu.vv@vinuni.edu.vn",
+  "cover_image": "/images/people/vu-van-hieu.png",
+  "category": "Researcher",
+  "affiliation": "VinUniversity",
+  "join_date": "2025-12-01",
+  "status": "Active",
+  "slug": "vu-van-hieu",
+  "education": "Student",
+  "projects": [
+    "bess-server-dt"
+  ]
+}

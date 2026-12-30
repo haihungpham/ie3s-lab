@@ -1,0 +1,17 @@
+{
+  "show": true,
+  "order": 230,
+  "id": "person-23",
+  "name": "Mohamed Moussa El Idi",
+  "role": "Collaborator",
+  "bio": "Collaborates on modeling of thermal management of electronic systems and enhancement of phase change materials with numerical simulation.",
+  "cover_image": "/images/people/mohamed-moussa-el-idi.png",
+  "category": "Collaborator",
+  "affiliation": "IMT Nord Europe, France",
+  "join_date": "",
+  "status": "Active",
+  "slug": "mohamed-moussa-el-idi",
+  "education": "Doctorate",
+  "collaborator_type": "Academy (External)",
+  "projects": []
+}

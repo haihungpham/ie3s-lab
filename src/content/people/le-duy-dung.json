@@ -1,0 +1,18 @@
+{
+  "show": true,
+  "order": 190,
+  "id": "person-19",
+  "name": "Le Duy Dung",
+  "role": "Undergraduate Research Assistant",
+  "bio": "Works on AI-powered search and recommendation, data science, and AI-based simulation for smart indoor environments and sustainable intelligent systems.",
+  "email": "dung.ld@vinuni.edu.vn",
+  "cover_image": "/images/people/le-duy-dung.png",
+  "category": "Collaborator",
+  "affiliation": "CECS-VinUniversity",
+  "join_date": "2026-05-05",
+  "status": "Active",
+  "slug": "le-duy-dung",
+  "education": "Doctorate (PhD)",
+  "collaborator_type": "Academy (Internal)",
+  "projects": []
+}

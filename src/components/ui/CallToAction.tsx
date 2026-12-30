@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 interface CallToActionProps {
-  title: string;
+  title: ReactNode;
   text: ReactNode;
   children: ReactNode;
 }

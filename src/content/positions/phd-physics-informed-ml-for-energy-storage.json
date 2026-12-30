@@ -1,0 +1,15 @@
+{
+  "show": true,
+  "order": 10,
+  "id": "pos-1",
+  "title": "PhD Candidate: Physics-Informed ML for Energy Storage",
+  "type": "Full Funding Archive",
+  "deadline": "May 15, 2026",
+  "summary": "Develop state-of-the-art battery health monitoring systems using hybrid ML architectures within our BESS Sandbox.",
+  "requirements": [
+    "Strong background in Controls or ML",
+    "Knowledge of Electrochemical modeling",
+    "Excellent coding skills (Python/PyTorch)"
+  ],
+  "image": ""
+}

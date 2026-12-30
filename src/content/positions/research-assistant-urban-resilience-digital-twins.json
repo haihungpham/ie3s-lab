@@ -1,0 +1,15 @@
+{
+  "show": true,
+  "order": 20,
+  "id": "pos-2",
+  "title": "Research Assistant: Urban Resilience Digital Twins",
+  "type": "Rolling Recruitment",
+  "deadline": "Open",
+  "summary": "Support the development of high-fidelity 3D urban visualizations and telemetry integration for resilience monitoring.",
+  "requirements": [
+    "Experience with GIS or Game Engines",
+    "Node.js/React proficiency",
+    "Interest in Smart Cities"
+  ],
+  "image": ""
+}

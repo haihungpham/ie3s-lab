@@ -1,0 +1,127 @@
+{
+  "home": {
+    "title": "Engineering intelligence",
+    "lead": "Advancing simulation-driven engineering by bridging engineering fundamentals, multiscale modeling, and physical AI digital twins.",
+    "areas": [
+      {
+        "title": "Materials & Multiphysics",
+        "text": "Fundamental modeling where thermal, fluid, structural, and electrochemical phenomena interact across disparate scales."
+      },
+      {
+        "title": "Process & Systems",
+        "text": "Translating component-level physics into large-scale engineering models for system-wide performance and reliability."
+      },
+      {
+        "title": "Physical AI Digital Twins",
+        "text": "Physics AI digital twins that evolve from design tools into adaptive operational intelligence platforms."
+      }
+    ],
+    "cta_title": "Ready to pioneer the future of engineering?",
+    "cta_text": "Collaborate with I-E³S Lab to build resilient, intelligent systems for the modern world. Join 10+ industry partners in our active sandbox."
+  },
+  "about": {
+    "title": "About the lab",
+    "heading": "We build bridge systems between the digital and the physical world",
+    "story": [
+      "Established in 2024 at the VinUni Center for Environmental Intelligence, the IE³S Lab was born from a simple yet powerful realization: the engineering systems of the future must be as intelligent as they are robust.",
+      "Our “Living Engineering Sandbox” philosophy treats real-world infrastructure not as static assets, but as dynamic, breathing organisms that can be sensed, modeled, and optimized in real-time."
+    ],
+    "picture": "https://images.unsplash.com/photo-1581093588401-fbb62a02f120?q=80&w=800&auto=format&fit=crop",
+    "picture_text": "Lab facilities",
+    "capabilities": [
+      {
+        "title": "High-fidelity modeling",
+        "text": "Digital Twins of energy storage systems using physics-informed machine learning."
+      },
+      {
+        "title": "Resilient controls",
+        "text": "AI-driven control strategies for microgrids and urban infrastructure."
+      },
+      {
+        "title": "Data intelligence",
+        "text": "Large-scale sensor fusion and real-time telemetry analysis."
+      }
+    ],
+    "cta_title": "Find us at VinUni"
+  },
+  "team": {
+    "title": "Team",
+    "lead": "Specialists in energy systems, digital twins, and AI-driven intelligence.",
+    "within": "Academic synergies and joint research efforts within VinUniversity, connecting departments and clean energy centers.",
+    "universities": "Academic partnerships with leading national and international universities, collaborating on specialized energy research, thermofluid analysis, and engineering controls.",
+    "industry": "Aligning laboratory breakthroughs with global product standards, our industrial advisors bring decades of hardware, distribution, and commercial grid testing capabilities to the lab's technical spectrum."
+  },
+  "projects": {
+    "title": "Projects",
+    "lead": "Exploring the interaction between physical engineering and digital intelligence in industrial ecosystems.",
+    "cta_title": "Ready for an industrial pilot?",
+    "cta_text": "Join the I-E³S Sandbox to validate your critical infrastructure with our high-fidelity twin architectures."
+  },
+  "publications": {
+    "title": "Publications",
+    "lead": "Open-access repository of our theoretical breakthroughs and industrial implementations.",
+    "empty": "Our publication list is being updated. Please check back soon."
+  },
+  "news": {
+    "title": "News",
+    "lead": "Laboratory breakthroughs, academic achievements, and industrial milestones."
+  },
+  "courses": {
+    "title": "Courses",
+    "lead": "Bridging academic frontier with professional training in energy systems.",
+    "seminar_title": "Engineering Intelligence Seminar",
+    "seminar_text": "Join us every Friday at 4:30 PM for our internal sandbox briefings where researchers and global experts present current methodologies and findings.",
+    "speakers": [
+      {
+        "date": "03.04",
+        "name": "Prof. Elena Kostas (MIT)",
+        "topic": "Quantum Energy Systems"
+      },
+      {
+        "date": "10.04",
+        "name": "Marco Rossi (Enel X)",
+        "topic": "V2G Grid Integration"
+      }
+    ]
+  },
+  "positions": {
+    "title": "Open positions",
+    "lead": "Join a team that values intellectual rigor, industrial impact, and academic freedom.",
+    "cta_title": "Sandbox internships",
+    "cta_text": "Are you a motivated student looking for hands-on experience in digital twinning and energy engineering? We hire year-round."
+  },
+  "involved": {
+    "title": "Get involved",
+    "lead": "Located at the VinUniversity Campus in Hanoi, we welcome collaborations that push the boundaries of engineering intelligence.",
+    "options": [
+      {
+        "title": "Work with us",
+        "text": "Industry pilots, digital twins, joint R&D.",
+        "button": "Propose a collaboration",
+        "link": "#inquiry"
+      },
+      {
+        "title": "Join the lab",
+        "text": "PhD, Master, RA, UROP.",
+        "button": "Find positions",
+        "link": "/positions"
+      },
+      {
+        "title": "Connect",
+        "text": "Talks, visits, general inquiries.",
+        "button": "Contact us",
+        "link": "/connect"
+      }
+    ],
+    "inquiry_title": "Send an inquiry",
+    "inquiry_text": "Submit a Letter of Interest to the CEI team for an initial consultation or position application.",
+    "visit_title": "Visit the lab",
+    "visit_address": "Vinhomes Ocean Park,\nGia Lam District,\nHanoi, Vietnam"
+  },
+  "contact": {
+    "title": "Contact",
+    "lead": "Have a question? Interested in a pilot program? Get in touch with our team through the channels below or visit us in Hanoi.",
+    "cta_title": "Visit the Living Engineering Sandbox",
+    "cta_text": "We welcome industry partners and potential collaborators for site visits and lab tours."
+  }
+}

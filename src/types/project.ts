@@ -1,6 +1,6 @@
-export interface Project {
-  id: string;
-  slug: string;
+import { ContentItem } from './content';
+
+export interface Project extends ContentItem {
   title: string;
   shortTitle: string;
   status: string;
@@ -29,22 +29,22 @@ export interface Project {
   solutionNodes?: string[];
   objectives: string[];
   methodology: string[];
-  outputs: (string | {
+  outputs: {
     label: string;
     status: 'done' | 'ongoing' | 'planned';
-  })[];
+  }[];
   partners: string[];
   links: {
     dataset: string;
     publication: string;
     demo: string;
     github: string;
+    projectPage?: string;
   };
   gallery: string[];
   featured: boolean;
-  order: number;
+  funding?: string;
   metadata?: {
-    funding?: string;
     researchAreaIds?: string[];
     techStack?: string[];
   };

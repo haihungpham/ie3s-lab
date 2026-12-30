@@ -1,0 +1,157 @@
+{
+  "show": true,
+  "order": 40,
+  "id": "project-recycled-teng-energy-harvesting",
+  "title": "High-Performance Triboelectric Nanogenerator Based on Recycled Materials for Mechanical Energy Harvesting",
+  "shortTitle": "Recycled-Material TENG",
+  "status": "ongoing",
+  "year": "2024",
+  "activeSince": "2024",
+  "duration": "TBD",
+  "trl": 3,
+  "category": "Energy Harvesting",
+  "tags": [
+    "Triboelectric Nanogenerator",
+    "Mechanical Energy Harvesting",
+    "Recycled Materials",
+    "Graphene Oxide",
+    "PDMS",
+    "Sustainable Materials",
+    "Wearable Energy",
+    "Self-powered Devices",
+    "Circular Economy",
+    "Environmental Intelligence"
+  ],
+  "summary": "This project develops a high-performance triboelectric nanogenerator based on recycled-material-derived graphene oxide and PDMS for mechanical energy harvesting, targeting sustainable, reliable, and environmentally friendly self-powered electronic applications.",
+  "technicalNarrative": "The project designs and validates a GO/PDMS-based triboelectric nanogenerator using graphene oxide synthesized from graphite recovered from spent batteries through a cathodic fast plasma solution method. By modifying PDMS with recycled graphene oxide, the device aims to enhance charge density, output voltage, flexibility, and long-term stability while reducing waste and enabling mechanical energy harvesting from human motion and other artificial motion sources.",
+  "heroImage": "/images/projects/recycled-teng-energy-harvesting/hero.png",
+  "coverImage": "/images/projects/recycled-teng-energy-harvesting/cover.png",
+  "lead": {
+    "name": "Ahmad Hajjar",
+    "role": "Principal Investigator"
+  },
+  "team": [
+    {
+      "name": "Ahmad Hajjar",
+      "role": "Scientific PI",
+      "avatar": "/images/people/ahmad-hajjar.png"
+    }
+  ],
+  "problem": "Mechanical energy from human motion and artificial vibration sources is widely available but often wasted. Conventional small electronic and wearable devices still require external power sources, while material sustainability and device stability remain key barriers for practical energy-harvesting systems.",
+  "solution": "The project develops a membrane-based GO/PDMS triboelectric nanogenerator using graphene oxide derived from recycled battery graphite. The device converts mechanical motion such as walking, running, tapping, and jumping into electricity to power LEDs, charge capacitors, and support small electronic devices.",
+  "challengeLabels": [
+    {
+      "text": "Low Mechanical Energy Utilization",
+      "color": "orange"
+    },
+    {
+      "text": "Material Sustainability",
+      "color": "green"
+    },
+    {
+      "text": "Charge Density Stability",
+      "color": "blue"
+    },
+    {
+      "text": "Wearable Device Power Demand",
+      "color": "amber"
+    }
+  ],
+  "solutionNodes": [
+    "Recycled Graphite-derived Graphene Oxide",
+    "GO/PDMS Triboelectric Layer",
+    "Membrane-based TENG Device",
+    "Mechanical Energy Harvesting"
+  ],
+  "objectives": [
+    "Design a high-performance triboelectric nanogenerator using long-term stable anionic materials",
+    "Synthesize graphene oxide from graphite recovered from spent batteries",
+    "Modify PDMS using recycled graphene oxide to improve charge density and triboelectric output",
+    "Fabricate and characterize a GO/PDMS-based TENG device",
+    "Demonstrate mechanical energy harvesting from motions such as walking, running, tapping, and jumping",
+    "Evaluate pilot deployment potential for powering LEDs, charging capacitors, and driving small electronic devices"
+  ],
+  "methodology": [
+    "Recycled graphite recovery from spent batteries",
+    "Graphene oxide synthesis by cathodic fast plasma solution method",
+    "GO/PDMS composite material preparation",
+    "Triboelectric layer fabrication",
+    "Membrane-based TENG device design",
+    "Electrical output characterization",
+    "Mechanical motion energy-harvesting tests",
+    "Pilot deployment assessment"
+  ],
+  "outputs": [
+    {
+      "label": "Recycled graphene oxide synthesis protocol",
+      "status": "ongoing"
+    },
+    {
+      "label": "GO/PDMS triboelectric material formulation",
+      "status": "ongoing"
+    },
+    {
+      "label": "Membrane-based TENG prototype",
+      "status": "ongoing"
+    },
+    {
+      "label": "Mechanical energy-harvesting performance dataset",
+      "status": "ongoing"
+    },
+    {
+      "label": "Pilot deployment validation report",
+      "status": "planned"
+    }
+  ],
+  "workPackages": [
+    {
+      "wp": "Phase 1",
+      "title": "Fabrication of Materials and TENG Device",
+      "description": "Synthesize graphene oxide from recycled graphite, prepare GO/PDMS composite materials, fabricate the triboelectric layer, and assemble the membrane-based TENG device."
+    },
+    {
+      "wp": "Phase 2",
+      "title": "Pilot Deployment",
+      "description": "Validate the TENG under representative mechanical motions and assess its ability to power LEDs, charge commercial capacitors, and support small electronic devices."
+    }
+  ],
+  "partners": [
+    "Center for Environmental Intelligence, VinUniversity"
+  ],
+  "links": {
+    "dataset": "",
+    "publication": "",
+    "demo": "",
+    "github": "",
+    "projectPage": "https://cei.vinuni.edu.vn/project/high-performance-triboelectric-nanogenerator-based-on-recycled-materials-for-mechanical-energy-harvesting/"
+  },
+  "gallery": [
+    "/images/projects/recycled-teng-energy-harvesting/material-synthesis.png",
+    "/images/projects/recycled-teng-energy-harvesting/device-architecture.png",
+    "/images/projects/recycled-teng-energy-harvesting/mechanical-harvesting.png",
+    "/images/projects/recycled-teng-energy-harvesting/pilot-deployment.png"
+  ],
+  "featured": true,
+  "slug": "recycled-material-teng-energy-harvesting",
+  "funding": "CEI ENVISION Grant Program",
+  "metadata": {
+    "researchAreaIds": [
+      "energy-harvesting",
+      "sustainable-materials",
+      "smart-devices",
+      "circular-economy",
+      "environmental-intelligence"
+    ],
+    "techStack": [
+      "Triboelectric Nanogenerator",
+      "Graphene Oxide",
+      "PDMS",
+      "Recycled Battery Graphite",
+      "Cathodic Fast Plasma Solution Method",
+      "Composite Materials",
+      "Membrane Device Fabrication",
+      "Electrical Characterization",
+      "Wearable Energy Harvesting"
+    ]
+  }
+}

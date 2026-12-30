@@ -1,0 +1,18 @@
+{
+  "show": true,
+  "order": 60,
+  "id": "person-6",
+  "name": "Le Quang Thai",
+  "role": "Collaborator",
+  "bio": "Focuses on digital twin applications for engineering analysis, system monitoring, and decision support.",
+  "email": "thaile.gt@gmail.com",
+  "cover_image": "/images/people/le-quang-thai.png",
+  "category": "Collaborator",
+  "affiliation": "External Collaborator",
+  "join_date": "2026-01-01",
+  "status": "Active",
+  "slug": "le-quang-thai",
+  "education": "Bachelor's Degree",
+  "collaborator_type": "Industry",
+  "projects": []
+}

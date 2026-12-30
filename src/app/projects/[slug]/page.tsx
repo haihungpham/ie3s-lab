@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import fs from "fs";
 import path from "path";
 import { getProjects } from "@/lib/data";
+import { Picture, Text } from "@/components/ui/Editable";
 import ProjectCard from "@/components/projects/ProjectCard";
 
 const LINK_NAMES: Record<string, string> = {
@@ -18,6 +19,10 @@ const STATUS_NAMES: Record<string, string> = { done: "Completed", ongoing: "Ongo
 
 const initialsOf = (name: string) => name.split(' ').map(n => n[0]).join('').slice(0, 3);
 
+export async function generateStaticParams() {
+  return (await getProjects()).map(({ slug }) => ({ slug }));
+}
+
 export default async function ProjectDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const projects = await getProjects();
@@ -31,7 +36,8 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
     .filter(p => p.category === project.category && p.id !== project.id)
     .slice(0, 2);
 
-  const leadRoles = project.lead.role.split(',');
+  const team = project.team ?? [];
+  const leadRoles = (project.lead.role ?? '').split(',');
   const leads = project.lead.name.split(',').map((name, i) => ({
     name: name.trim(),
     role: (leadRoles[i] || leadRoles[0] || '').trim(),
@@ -43,19 +49,19 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
       return {
         name: lead.name,
         role: lead.role && lead.role !== 'Principal Investigator' ? `${position}, ${lead.role}` : position,
-        avatar: project.team.find(member => member.name === lead.name)?.avatar,
+        avatar: team.find(member => member.name === lead.name)?.avatar,
       };
     }),
-    ...project.team.filter(member => !leads.some(lead => lead.name === member.name)),
+    ...team.filter(member => !leads.some(lead => lead.name === member.name)),
   ];
-  const links = Object.entries(project.links).filter(([, url]) => url);
+  const links = Object.entries(project.links ?? {}).filter(([, url]) => url);
 
   const facts = [
-    { label: "Year", value: project.year },
-    { label: "Duration", value: project.duration || 'Ongoing' },
-    { label: "Domain", value: project.category },
-    { label: "Readiness level", value: `TRL ${project.trl} of 9` },
-    ...(project.metadata?.funding ? [{ label: "Funding", value: project.metadata.funding }] : []),
+    { label: "Year", value: project.year, at: "year" },
+    { label: "Duration", value: project.duration || 'Ongoing', at: "duration" },
+    { label: "Domain", value: project.category, at: "category" },
+    ...(project.trl ? [{ label: "Readiness level", value: `TRL ${project.trl} of 9`, at: "" }] : []),
+    ...(project.funding ? [{ label: "Funding", value: project.funding, at: "funding" }] : []),
   ];
 
   return (
@@ -64,14 +70,14 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
         <div className="container-page grid items-center gap-10 py-10 md:py-14 lg:grid-cols-12">
           <div className="lg:col-span-7 lg:pr-6">
             <Link href="/projects" className="text-link text-small">All projects</Link>
-            <h1 className={`mt-6 ${project.title.length > 70 ? "text-h2" : "text-h1"}`}>{project.title}</h1>
-            <p className="mt-5 max-w-[62ch] text-lead text-text-muted">{project.summary}</p>
+            <h1 className={`mt-6 ${project.title.length > 70 ? "text-h2" : "text-h1"}`}><Text at={`projects/${project.file}/title`}>{project.title}</Text></h1>
+            <p className="mt-5 max-w-[62ch] text-lead text-text-muted"><Text at={`projects/${project.file}/summary`}>{project.summary}</Text></p>
             <p className="mt-6 text-small">
               Status: <span className="font-semibold text-accent-dark">{project.status}</span>
             </p>
           </div>
           <div className="group relative aspect-[4/3] overflow-hidden rounded-md lg:col-span-5">
-            <Image src={project.heroImage} alt="" fill sizes="(max-width: 1024px) 100vw, 520px" className="photo" priority />
+            <Picture at={`projects/${project.file}/heroImage`} src={project.heroImage} sizes="(max-width: 1024px) 100vw, 520px" priority />
           </div>
         </div>
       </section>
@@ -81,7 +87,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
           {facts.map((fact) => (
             <div key={fact.label} className="lg:max-w-[15rem]">
               <dt className="text-meta text-text-muted">{fact.label}</dt>
-              <dd className="font-semibold leading-snug text-brand">{fact.value}</dd>
+              <dd className="font-semibold leading-snug text-brand">{fact.at ? <Text at={`projects/${project.file}/${fact.at}`}>{fact.value}</Text> : fact.value}</dd>
             </div>
           ))}
         </dl>
@@ -91,11 +97,11 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
         <div className="space-y-14 lg:col-span-8">
           <section id="challenge">
             <h2 className="text-h2">The challenge</h2>
-            <p className="mt-4 max-w-[68ch]">{project.problem}</p>
-            {project.challengeLabels && (
+            <p className="mt-4 max-w-[68ch]"><Text at={`projects/${project.file}/problem`}>{project.problem}</Text></p>
+            {project.challengeLabels && project.challengeLabels.length > 0 && (
               <ul className="mt-6 grid gap-x-8 sm:grid-cols-2">
-                {project.challengeLabels.map((label) => (
-                  <li key={label.text} className="border-t border-border-subtle py-3 font-medium text-brand">{label.text}</li>
+                {project.challengeLabels.map((label, i) => (
+                  <li key={i} className="border-t border-border-subtle py-3 font-medium text-brand"><Text at={`projects/${project.file}/challengeLabels/${i}/text`}>{label.text}</Text></li>
                 ))}
               </ul>
             )}
@@ -103,11 +109,11 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
 
           <section id="solution">
             <h2 className="text-h2">The solution</h2>
-            <p className="mt-4 max-w-[68ch]">{project.solution}</p>
-            {project.solutionNodes && (
+            <p className="mt-4 max-w-[68ch]"><Text at={`projects/${project.file}/solution`}>{project.solution}</Text></p>
+            {project.solutionNodes && project.solutionNodes.length > 0 && (
               <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-                {project.solutionNodes.map((node) => (
-                  <li key={node} className="rounded-md bg-accent-muted px-5 py-4 font-medium text-brand">{node}</li>
+                {project.solutionNodes.map((node, i) => (
+                  <li key={i} className="rounded-md bg-accent-muted px-5 py-4 font-medium text-brand"><Text at={`projects/${project.file}/solutionNodes/${i}`}>{node}</Text></li>
                 ))}
               </ul>
             )}
@@ -116,8 +122,8 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
           <section id="objectives">
             <h2 className="text-h2">Objectives</h2>
             <ol className="mt-5 grid list-decimal gap-x-12 gap-y-4 pl-5 marker:font-semibold marker:text-accent-dark md:grid-cols-2">
-              {project.objectives.map((objective) => (
-                <li key={objective} className="pl-2">{objective}</li>
+              {(project.objectives ?? []).map((objective, i) => (
+                <li key={i} className="pl-2"><Text at={`projects/${project.file}/objectives/${i}`}>{objective}</Text></li>
               ))}
             </ol>
           </section>
@@ -125,12 +131,10 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
           <section id="deliverables">
             <h2 className="text-h2">Key deliverables</h2>
             <ul className="mt-5 divide-y divide-border-subtle border-y border-border-subtle">
-              {project.outputs.map((output) => {
-                const label = typeof output === 'string' ? output : output.label;
-                const status = typeof output === 'string' ? 'ongoing' : output.status;
+              {(project.outputs ?? []).map(({ label, status }, i) => {
                 return (
-                  <li key={label} className="flex items-baseline justify-between gap-6 py-4">
-                    <span className="font-medium text-brand">{label}</span>
+                  <li key={i} className="flex items-baseline justify-between gap-6 py-4">
+                    <span className="font-medium text-brand"><Text at={`projects/${project.file}/outputs/${i}/label`}>{label}</Text></span>
                     <span className={`shrink-0 text-small ${status === 'done' ? 'font-semibold text-accent-dark' : 'text-text-muted'}`}>
                       {STATUS_NAMES[status] ?? status}
                     </span>
@@ -183,7 +187,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
           <section>
             <h2 className="text-h3">Partners</h2>
             <ul className="mt-4 grid grid-cols-2 gap-3">
-              {project.partners.map(p => {
+              {(project.partners ?? []).map(p => {
                 const filename = `${p.toLowerCase().replace(/[^a-z0-9]/g, '')}.png`;
                 const hasLogo = fs.existsSync(path.join(process.cwd(), 'public', 'images', 'partners', filename));
                 return (

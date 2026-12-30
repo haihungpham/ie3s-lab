@@ -1,0 +1,17 @@
+{
+  "show": true,
+  "order": 240,
+  "id": "person-24",
+  "name": "Atilla Atli",
+  "role": "Collaborator",
+  "bio": "Collaborates on numerical and experimental characterization of nano and micro-encapsulated phase change materials for thermal management systems.",
+  "cover_image": "/images/people/atilla-atli.png",
+  "category": "Collaborator",
+  "affiliation": "University of Lyon, ECAM LaSalle, France",
+  "join_date": "",
+  "status": "Active",
+  "slug": "atilla-atli",
+  "education": "Doctorate",
+  "collaborator_type": "Academy (External)",
+  "projects": []
+}

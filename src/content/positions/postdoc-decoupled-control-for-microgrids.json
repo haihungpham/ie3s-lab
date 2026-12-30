@@ -1,0 +1,15 @@
+{
+  "show": true,
+  "order": 30,
+  "id": "pos-3",
+  "title": "Postdoctoral Researcher: Decoupled Control for Microgrids",
+  "type": "2-Year Academic Appt",
+  "deadline": "June 01, 2026",
+  "summary": "Lead the theoretical development of new decentralized control strategies for inverter-heavy microgrids.",
+  "requirements": [
+    "PhD in Power Systems or Control Theory",
+    "Proven publication track record",
+    "Strong mathematical background"
+  ],
+  "image": "https://images.unsplash.com/photo-1507413245164-6160d8298b31?q=80&w=400"
+}

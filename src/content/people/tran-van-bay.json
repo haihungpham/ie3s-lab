@@ -1,0 +1,18 @@
+{
+  "show": true,
+  "order": 170,
+  "id": "person-17",
+  "name": "Tran Van Bay",
+  "role": "Collaborator",
+  "bio": "Works on CFD simulation, thermal–fluid modeling, and process optimization for energy and environmental systems.",
+  "email": "bay.tv@vinuni.edu.vn",
+  "cover_image": "/images/people/tran-van-bay.png",
+  "category": "Collaborator",
+  "affiliation": "CFDWAYS",
+  "join_date": "2026-05-05",
+  "status": "Active",
+  "slug": "tran-van-bay",
+  "education": "Master's Degree",
+  "collaborator_type": "Industry",
+  "projects": []
+}

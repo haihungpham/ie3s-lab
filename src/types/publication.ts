@@ -1,8 +1,6 @@
-export interface Publication {
-  id: string;
-  /** Drafts stay in the content files but are not shown on the site. */
-  draft?: boolean;
-  slug: string;
+import { ContentItem } from './content';
+
+export interface Publication extends ContentItem {
   title: string;
   authors: string;
   venue: string;
