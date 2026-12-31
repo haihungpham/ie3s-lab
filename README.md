@@ -36,6 +36,8 @@ A few fixed words, such as menu names and headings like "Research areas", are in
 
 Never write these values into a file. Optional: `CMS_NAME` is the name shown in the admin page.
 
+**Accounts in a database (optional).** Connect [Neon](https://vercel.com/marketplace/neon/neon) to the Vercel project, for Production only. Vercel then adds `DATABASE_URL` by itself; redeploy once. The accounts are kept in the table `cms_users`, and accounts made earlier move there the first time someone opens the admin page. The main account stays in `CMS_ID` and `CMS_PASSWORD`. Texts, pictures and drafts stay on GitHub. Without `DATABASE_URL`, accounts are kept in the encrypted drafts.
+
 **Keep a copy of `CMS_SECRET`.** This repository is public, so drafts, users and new pictures are encrypted with it before they are saved on the branch `cms-drafts`. Without it, unpublished drafts and the list of users are lost. Do not delete that branch. Everything published is public, also items with "Show on the website" switched off, because their files are in this repository.
 
 Six wrong sign-ins from one address block it for up to 15 minutes. The count is kept in the server's memory, so it is a brake, not a wall: use long passwords.
