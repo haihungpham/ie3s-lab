@@ -43,11 +43,11 @@ async function send(body, good) {
 const remember = on => { try { on ? localStorage.setItem("ie3s-edit", "1") : localStorage.removeItem("ie3s-edit"); } catch {} };   // tells the website to offer editing on the page
 function gate(message = "") {
   remember(false);
-  const id = h("input", { id: "cms-id", name: "username", autocomplete: "username", autocapitalize: "none", spellcheck: "false" }), pw = h("input", { id: "cms-password", name: "password", type: "password", autocomplete: "current-password" }), err = h("p", { class: "err", role: "alert" }, message), go = h("button", { class: "go", type: "submit" }, "Sign in");
+  const id = h("input", { id: "cms-id", name: "username", autocomplete: "username", autocapitalize: "none", spellcheck: "false" }), pw = h("input", { id: "cms-password", name: "password", type: "password", autocomplete: "current-password" }), err = h("p", { class: "err", role: "alert" }, message), go = h("button", { class: "go", type: "submit" }, "Sign in"), show = h("input", { type: "checkbox", onchange: () => { pw.type = show.checked ? "text" : "password"; } });
   app.replaceChildren(h("div", { class: "gate" }, h("div", { class: "pane" }, logo()), h("form", { onsubmit: async e => {
     e.preventDefault(); err.textContent = ""; go.disabled = true; const r = await server({ action: "login", id: id.value, password: pw.value }); go.disabled = false;
     if (r.user) { S = r; start(); } else { err.textContent = r.error; pw.value = ""; pw.focus(); }
-  } }, h("h1", {}, "Website admin"), h("div", { class: "f" }, h("label", { for: "cms-id" }, "ID"), id), h("div", { class: "f" }, h("label", { for: "cms-password" }, "Password"), pw), err, go)));
+  } }, h("h1", {}, "Website admin"), h("div", { class: "f" }, h("label", { for: "cms-id" }, "ID"), id), h("div", { class: "f" }, h("label", { for: "cms-password" }, "Password"), pw), h("div", { class: "f" }, h("label", { class: "tick" }, show, "Show password")), err, go)));
   id.focus();
 }
 function setup(r) {
