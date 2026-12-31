@@ -1,6 +1,7 @@
 /* Keeps the accounts of the admin page in the Neon database, one row each. Vercel adds DATABASE_URL when Neon is connected to the project.
    Without DATABASE_URL the accounts stay where they were: in the encrypted file cms/users.json on the branch "cms-drafts".
    The rest of the server still reads and writes cms/users.json. This store turns that one file into rows and back. */
+import { randomBytes } from "node:crypto";
 import { neon } from "@neondatabase/serverless";
 import { Stop } from "./core.mjs";
 
@@ -49,4 +50,22 @@ export function accounts(store, url) {
     },
     file: path => store.file(path),
   };
+}
+
+/* The website's own key, for drafts and sign-in. It is made once, on the server, and kept in the database, so nobody has to choose or paste one.
+   A long enough CMS_SECRET is used as long as the database holds no key. Once it holds one, that key stays in use: drafts are locked with it. */
+const LONG = 32;
+let own = null;
+export async function siteKey(env) {
+  const url = env.DATABASE_URL?.trim(), given = env.CMS_SECRET?.trim() ?? ""; if (!url) return given;
+  if (own?.url === url && own.given === given) return own.key;
+  try {
+    const sql = neon(url), read = async () => (await sql`select value from cms_keys where name = 'content'`)[0]?.value;
+    await sql`create table if not exists cms_keys (name text primary key, value text not null, since timestamptz not null default now())`;
+    let key = await read();
+    if (!key && given.length >= LONG) key = given;
+    if (!key) { await sql`insert into cms_keys (name, value) values ('content', ${randomBytes(48).toString("base64url")}) on conflict (name) do nothing`; key = await read(); }   // two servers at once: the first one wins, both read it back
+    if (!key || key.length < LONG) throw new Error("no usable key in cms_keys");
+    own = { url, given, key }; return key;
+  } catch (e) { console.error("Key database:", e?.message); throw new Stop(502, "The accounts database does not answer. Please try again in a minute."); }
 }
