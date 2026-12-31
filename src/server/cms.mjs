@@ -1,12 +1,13 @@
-/* The door of the admin page: sign-in, sessions and requests. Four settings at the web host: CMS_ID, CMS_PASSWORD, CMS_SECRET, GITHUB_TOKEN. */
+/* The door of the admin page: sign-in, sessions and requests. Four settings at the web host: CMS_ID, CMS_PASSWORD, CMS_SECRET, GITHUB_TOKEN. A fifth, DATABASE_URL, is optional. */
 import { createHash, createHmac, randomBytes, scrypt, timingSafeEqual } from "node:crypto";
 import { act, usersOf, view, Stop } from "./core.mjs";
 import { github } from "./github.mjs";
 import { vault } from "./vault.mjs";
+import { accounts } from "./accounts.mjs";
 import { storyProblem } from "./story.mjs";
 
 const repoOf = env => env.GITHUB_REPO || (env.VERCEL_GIT_REPO_OWNER && env.VERCEL_GIT_REPO_SLUG ? `${env.VERCEL_GIT_REPO_OWNER}/${env.VERCEL_GIT_REPO_SLUG}` : "");
-const storeOf = env => { const repo = repoOf(env); if (!env.GITHUB_TOKEN?.trim() || !/^[\w.-]+\/[\w.-]+$/.test(repo)) throw new Stop(503, "This website is not set up yet: GITHUB_TOKEN."); return vault(github({ token: env.GITHUB_TOKEN.trim(), repo, api: env.GITHUB_API }), env.CMS_SECRET.trim()); };
+const storeOf = env => { const repo = repoOf(env); if (!env.GITHUB_TOKEN?.trim() || !/^[\w.-]+\/[\w.-]+$/.test(repo)) throw new Stop(503, "This website is not set up yet: GITHUB_TOKEN."); return accounts(vault(github({ token: env.GITHUB_TOKEN.trim(), repo, api: env.GITHUB_API }), env.CMS_SECRET.trim()), env.DATABASE_URL); };
 
 const HOURS = 12, SHORTEST = 12, sha = s => createHash("sha256").update(s).digest(), b64 = s => Buffer.from(s).toString("base64url");
 const derive = (password, salt) => new Promise((ok, no) => scrypt(password, salt, 32, { N: 32768, r: 8, p: 1, maxmem: 64e6 }, (e, k) => e ? no(e) : ok(k)));
