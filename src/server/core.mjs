@@ -1,6 +1,7 @@
 /* The rules of the admin page: drafts, approval, publishing, checks. It knows nothing about passwords or GitHub.
    A "store" keeps two sets of files: live (the website) and drafts (never on the website). */
 import schema from "./schema.mjs";
+import { ROLES, RIGHTS, roleOf, can } from "./roles.mjs";
 
 export class Stop extends Error { constructor(status, message, extra) { super(message); this.status = status; this.extra = extra; } }
 const ID = /^[a-z0-9][a-z0-9-]{0,89}$/, PICTURE = /^\/images\/[A-Za-z0-9][A-Za-z0-9._/-]*\.(webp|png|jpe?g|svg)$|^https:\/\/images\.unsplash\.com\/[\w?=&%.,~+-]+$/, NEW_PICTURE = /-u[0-9a-f]{8}\.(webp|png|jpg)$/;
@@ -43,7 +44,7 @@ const nameOf = (c, id, d) => c.files ? c.files.find(f => f.id === id).label : d?
 
 
 /* ---------- What the browser gets ---------- */
-export function view(db, user) {
+export function view(db, user, main) {
   const log = parse(db.drafts["cms/log.json"]) ?? {}, items = {};
   for (const c of schema) {
     const ids = new Set(c.files ? c.files.map(f => f.id) : []), pre = `cms/drafts/${c.name}--`;
@@ -51,28 +52,32 @@ export function view(db, user) {
     for (const p in db.drafts) if (p.startsWith(pre)) ids.add(p.slice(pre.length, -5));
     items[c.name] = [...ids].filter(id => ID.test(id)).map(id => ({ id, live: parse(db.live[livePath(c, id)] ?? "null"), draft: (x => x && { ...x, base: undefined })(parse(db.drafts[draftPath(c, id)] ?? "null")), last: log[`${c.name}/${id}`] ?? null })).filter(x => x.live || x.draft);
   }
-  return { user: { id: user.id, name: user.name, role: user.role, main: !!user.main }, schema, items, ...(user.role === "admin" ? { users: usersOf(db).map(({ id, name, role, since }) => ({ id, name, role, since })) } : {}) };
+  return { user: { id: user.id, name: user.name, role: roleOf(user.role).id, label: roleOf(user.role).label, can: roleOf(user.role).can, main: !!user.main }, schema, items, ...(can(user, "users") ? { roles: ROLES, rights: RIGHTS, main: { id: main.id, name: main.name }, users: usersOf(db).map(({ id, name, role, since }) => ({ id, name, role, since })) } : {}) };
 }
-export const usersOf = db => parse(db.drafts["cms/users.json"]) ?? [];
+export const usersOf = db => (parse(db.drafts["cms/users.json"]) ?? []).map(u => ({ ...u, role: roleOf(u.role).id }));
 
 /* ---------- Actions ---------- */
 export async function act(store, db, user, b, kit) {
-  const admin = () => { if (user.role !== "admin") throw new Stop(403, "Only an administrator can do this."); }, now = new Date().toISOString();
+  const may = right => { if (!can(user, right)) throw new Stop(403, `Your role, ${roleOf(user.role).label}, does not include this.`); }, now = new Date().toISOString();
   const json = v => JSON.stringify(v, null, 2) + "\n";
   const save = async (where, change, message) => { await store.commit(where, change, message); for (const p in change.add ?? {}) if (typeof change.add[p] === "string") db[where][p] = change.add[p]; for (const p of change.del ?? []) delete db[where][p]; };
 
-  if (b.action === "user-add" || b.action === "user-reset" || b.action === "user-remove") {
-    admin(); const users = usersOf(db), id = String(b.id ?? "").trim().toLowerCase(), at = users.findIndex(u => u.id === id);
+  if (b.action === "user-add" || b.action === "user-role" || b.action === "user-reset" || b.action === "user-remove") {
+    may("users"); const users = usersOf(db), id = String(b.id ?? "").trim().toLowerCase(), at = users.findIndex(u => u.id === id);
     if (!/^[a-z0-9][a-z0-9._@-]{1,59}$/.test(id)) throw new Stop(400, "The ID needs 2 to 60 letters or digits, without spaces. An email address also works.");
+    if (b.action !== "user-add" && at < 0) throw new Stop(404, "There is no such account any more. Please reload the page.");
+    if (id === user.id && b.action !== "user-add") throw new Stop(400, "You cannot change your own account here. Another Admin can do it.");
+    if ((b.action === "user-add" || b.action === "user-role") && !ROLES.some(r => r.id === b.role)) throw new Stop(400, "Please choose a role.");
     let password;
-    if (b.action === "user-remove") { if (at < 0) throw new Stop(404, "No such user"); users.splice(at, 1); }
+    if (b.action === "user-remove") users.splice(at, 1);
+    else if (b.action === "user-role") users[at].role = b.role;
     else {
       password = kit.password(); const secret = await kit.hash(password);
       if (b.action === "user-add") {
         if (at >= 0 || id === kit.mainId) throw new Stop(409, "This ID is already in use.");
         const name = String(b.name ?? "").trim().slice(0, 80); if (!name) throw new Stop(400, "Please fill in the name.");
-        users.push({ id, name, role: b.role === "admin" ? "admin" : "editor", since: now, secret });
-      } else { if (at < 0) throw new Stop(404, "No such user"); users[at].secret = secret; }
+        users.push({ id, name, role: b.role, since: now, secret });
+      } else users[at].secret = secret;
     }
     await save("drafts", { add: { "cms/users.json": json(users) } }, `Admin page: ${b.action} ${id}`); return { password };
   }
@@ -108,10 +113,10 @@ export async function act(store, db, user, b, kit) {
     same(); const d = await checked(b.data, !!b.submit);
     await save("drafts", { add: { [dp]: json({ data: d, state: b.submit ? "review" : "draft", by: user.id, byName: user.name, at: now, base: draft ? draft.base : db.live[lp] ?? null, note: b.submit ? "" : draft?.note ?? "" }) } }, `Draft of ${c.name}: ${nameOf(c, id, d)}`); return { id };
   }
-  if (b.action === "return") { admin(); need(); same(); await save("drafts", { add: { [dp]: json({ ...draft, state: "draft", note: String(b.note ?? "").trim().slice(0, 1000), noteBy: user.name, at: now }) } }, `Sent back: ${nameOf(c, id, draft.data)}`); return { id }; }
-  if (b.action === "discard") { need(); same(); if (user.role !== "admin" && draft.by !== user.id) throw new Stop(403, "Only its writer or an administrator can discard this draft."); await save("drafts", { del: [dp] }, `Draft discarded: ${nameOf(c, id, draft.data)}`); return { id: live ? id : null }; }
+  if (b.action === "return") { may("publish"); need(); same(); await save("drafts", { add: { [dp]: json({ ...draft, state: "draft", note: String(b.note ?? "").trim().slice(0, 1000), noteBy: user.name, at: now }) } }, `Sent back: ${nameOf(c, id, draft.data)}`); return { id }; }
+  if (b.action === "discard") { need(); same(); if (draft.by !== user.id) may("publish"); await save("drafts", { del: [dp] }, `Draft discarded: ${nameOf(c, id, draft.data)}`); return { id: live ? id : null }; }
   if (b.action === "publish") {
-    admin(); need(); same(); const d = await checked(draft.data, true);
+    may("publish"); need(); same(); const d = await checked(draft.data, true);
     if ((draft.base ?? null) !== (db.live[lp] ?? null) && !b.force) throw new Stop(409, "The published version was changed after this draft was started.", { changed: true });
     const add = { [lp]: json(d) }, del = [dp];
     const there = pictures(Object.values(db.live).map(parse));   // pictures that the website already uses need no second look
@@ -121,7 +126,7 @@ export async function act(store, db, user, b, kit) {
     await save("drafts", { add: { "cms/log.json": json(log) }, del }, `Published: ${nameOf(c, id, d)}`); return { id, published: true };
   }
   if (b.action === "remove") {
-    admin(); if (c.files) throw new Stop(400, "This page cannot be deleted.");
+    may("remove"); if (c.files) throw new Stop(400, "This page cannot be deleted.");
     if (live) await save("live", { del: [lp] }, `Delete ${c.name}: ${nameOf(c, id, live)}`); if (draft) await save("drafts", { del: [dp] }, `Draft deleted: ${nameOf(c, id, draft.data)}`); return { id: null, published: !!live };
   }
   throw new Stop(400, "Unknown action");
