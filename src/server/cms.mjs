@@ -1,9 +1,9 @@
-/* The door of the admin page: sign-in, sessions and requests. Four settings at the web host: CMS_ID, CMS_PASSWORD, CMS_SECRET, GITHUB_TOKEN. A fifth, DATABASE_URL, is optional. */
+/* The door of the admin page: sign-in, sessions and requests. Settings at the web host: CMS_ID, CMS_PASSWORD, GITHUB_TOKEN, and DATABASE_URL (from Neon) or CMS_SECRET. */
 import { createHash, createHmac, randomBytes, scrypt, timingSafeEqual } from "node:crypto";
 import { act, usersOf, view, Stop } from "./core.mjs";
 import { github } from "./github.mjs";
 import { vault } from "./vault.mjs";
-import { accounts } from "./accounts.mjs";
+import { accounts, siteKey } from "./accounts.mjs";
 import { storyProblem } from "./story.mjs";
 
 const repoOf = env => env.GITHUB_REPO || (env.VERCEL_GIT_REPO_OWNER && env.VERCEL_GIT_REPO_SLUG ? `${env.VERCEL_GIT_REPO_OWNER}/${env.VERCEL_GIT_REPO_SLUG}` : "");
@@ -28,10 +28,11 @@ export async function handle(request, env, store) {
   try {
     const url = new URL(request.url), local = url.protocol === "http:" && /^(localhost|127\.0\.0\.1)$/.test(url.hostname);
     const repo = repoOf(env);
-    const missing = ["CMS_ID", "CMS_PASSWORD", ...(store ? [] : ["CMS_SECRET", "GITHUB_TOKEN"])].filter(k => !env[k]?.trim()); if (!store && !/^[\w.-]+\/[\w.-]+$/.test(repo)) missing.push("GITHUB_REPO");
+    const missing = ["CMS_ID", "CMS_PASSWORD", ...(store ? [] : [...(env.DATABASE_URL?.trim() ? [] : ["CMS_SECRET"]), "GITHUB_TOKEN"])].filter(k => !env[k]?.trim()); if (!store && !/^[\w.-]+\/[\w.-]+$/.test(repo)) missing.push("GITHUB_REPO");
     if (missing.length) return reply(503, { setup: missing, error: "This admin page is not set up yet." });
     if (env.CMS_PASSWORD.length < SHORTEST) return reply(503, { setup: ["CMS_PASSWORD"], error: `CMS_PASSWORD needs at least ${SHORTEST} characters.` });
-    if (!store && env.CMS_SECRET.trim().length < 32) return reply(503, { setup: ["CMS_SECRET"], error: "CMS_SECRET needs at least 32 characters." });
+    if (!store) env = { ...env, CMS_SECRET: await siteKey(env) };
+    if (!store && env.CMS_SECRET.length < 32) return reply(503, { setup: ["CMS_SECRET"], error: "CMS_SECRET needs at least 32 characters." });
     store ??= storeOf(env);
     const kit = kitFor(env), key = sha(`${env.CMS_PASSWORD}\0${env.CMS_SECRET ?? ""}\0${env.GITHUB_TOKEN ?? ""}`), sign = s => createHmac("sha256", key).update(s).digest("base64url");
     const main = { id: kit.mainId, name: env.CMS_NAME?.trim() || env.CMS_ID.trim(), role: "admin", main: true, secret: "main" }, everyone = users => [main, ...users], mark = u => b64(sha(u.secret)).slice(0, 16);

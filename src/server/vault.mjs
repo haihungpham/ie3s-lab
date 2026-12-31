@@ -1,5 +1,5 @@
 /* The repository of this website is public. So everything on the branch "cms-drafts" (drafts, users, new pictures) is encrypted
-   before it leaves the server, and its file names say nothing. The key comes from CMS_SECRET at the web host. */
+   before it leaves the server, and its file names say nothing. The key is the one in the database, or CMS_SECRET at the web host. */
 import { createCipheriv, createDecipheriv, createHmac, hkdfSync, randomBytes } from "node:crypto";
 import { Stop } from "./core.mjs";
 
@@ -15,7 +15,7 @@ export function vault(store, secret) {
     try {
       const b = Buffer.from(bytes), d = createDecipheriv("aes-256-gcm", key, b.subarray(0, 12)); d.setAAD(Buffer.from(name)); d.setAuthTag(b.subarray(12, 28));
       const all = Buffer.concat([d.update(b.subarray(28)), d.final()]), at = all.indexOf(10); return { path: all.subarray(0, at).toString("utf8"), bytes: all.subarray(at + 1) };
-    } catch { throw new Stop(503, "The saved drafts cannot be opened: CMS_SECRET is not the one they were saved with. Please put the earlier value back."); }
+    } catch { throw new Stop(503, "The saved drafts cannot be opened: the key is not the one they were saved with. Please bring back the earlier database or CMS_SECRET."); }
   };
   return {
     async load() {
