@@ -30,7 +30,7 @@ export default function NewsList({ items, authors }: NewsListProps) {
     });
   }, [items, activeCategory, searchQuery]);
 
-  const authorOf = (item: NewsItem) => authors.find(a => a.id === item.authorId);
+  const authorOf = (item: NewsItem) => authors.find(a => a.file === item.author);
 
   return (
     <div>

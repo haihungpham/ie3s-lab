@@ -1,19 +1,23 @@
 'use client';
 
 import { useState, type ReactNode } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
+import { Picture, Text } from '@/components/ui/Editable';
+import { PageTexts } from '@/types/pages';
 import { Person } from '@/types/person';
 
 interface TeamTabsProps {
+  text: PageTexts['team'];
   people: Person[];
 }
 
 const TAB_IDS = ['pi', 'member', 'collaborator', 'alumni'] as const;
 type TabId = (typeof TAB_IDS)[number];
 
-export default function TeamTabs({ people }: TeamTabsProps) {
+const isPi = (person: Person) => /\bpi\b/i.test(person.role);
+
+export default function TeamTabs({ text, people }: TeamTabsProps) {
   const searchParams = useSearchParams();
 
   // The URL holds the active tab, so a link to one tab works. A profile pop-up replaces
@@ -31,14 +35,14 @@ export default function TeamTabs({ people }: TeamTabsProps) {
 
   // Filter logic: PIs are Leadership or have "PI" in their role
   const pis = people.filter(
-    (p) => p.category === 'Leadership' || p.role.toLowerCase().includes('pi')
+    (p) => p.category === 'Leadership' || isPi(p)
   );
   
   // Members are Researchers, Research Assistants, and Students (excluding PIs to prevent duplication)
   const members = people.filter(
     (p) =>
       ['researcher', 'member', 'lab management', 'lab manager', 'researchers', 'research assistants', 'students'].includes(p.category.toLowerCase()) &&
-      !p.role.toLowerCase().includes('pi')
+      !isPi(p)
   ).sort((a, b) => {
     const aIsLabManager = a.role.toLowerCase() === 'lab manager' || a.category.toLowerCase() === 'lab management';
     const bIsLabManager = b.role.toLowerCase() === 'lab manager' || b.category.toLowerCase() === 'lab management';
@@ -83,17 +87,17 @@ export default function TeamTabs({ people }: TeamTabsProps) {
   const collaboratorGroups = [
     {
       title: 'Within VinUniversity',
-      text: 'Academic synergies and joint research efforts within VinUniversity, connecting departments and clean energy centers.',
+      at: 'within' as const,
       people: academicInternal,
     },
     {
       title: 'Other universities and institutes',
-      text: 'Academic partnerships with leading national and international universities, collaborating on specialized energy research, thermofluid analysis, and engineering controls.',
+      at: 'universities' as const,
       people: academicExternal,
     },
     {
       title: 'Industry',
-      text: "Aligning laboratory breakthroughs with global product standards, our industrial advisors bring decades of hardware, distribution, and commercial grid testing capabilities to the lab's technical spectrum.",
+      at: 'industry' as const,
       people: industryExperts,
     },
   ];
@@ -141,7 +145,7 @@ export default function TeamTabs({ people }: TeamTabsProps) {
             {collaboratorGroups.filter((group) => group.people.length > 0).map((group) => (
               <section key={group.title}>
                 <h2 className="text-h2">{group.title}</h2>
-                <p className="mt-3 max-w-[68ch] text-text-muted">{group.text}</p>
+                <p className="mt-3 max-w-[68ch] text-text-muted"><Text at={`website/pages/team/${group.at}`}>{text[group.at]}</Text></p>
                 <PeopleGrid>
                   {group.people.map((member) => <CollaboratorCard key={member.id} member={member} />)}
                 </PeopleGrid>
@@ -156,10 +160,10 @@ export default function TeamTabs({ people }: TeamTabsProps) {
               {alumni.map((member) => (
                 <li key={member.id} className="group flex items-center gap-4 py-4">
                   <div className="relative size-12 shrink-0 overflow-hidden rounded-md bg-surface-subtle">
-                    <Image src={member.cover_image} alt="" fill sizes="48px" className="photo" />
+                    <Picture at={`people/${member.file}/cover_image`} src={member.cover_image} sizes="48px" />
                   </div>
                   <div>
-                    <h3 className="text-body leading-snug">{member.name}</h3>
+                    <h3 className="text-body leading-snug"><Text at={`people/${member.file}/name`}>{member.name}</Text></h3>
                     <p className="text-meta text-text-muted">{[member.role, member.affiliation].filter(Boolean).join(', ')}</p>
                   </div>
                 </li>
@@ -181,7 +185,7 @@ function PeopleGrid({ children }: { children: ReactNode }) {
 function Portrait({ member }: { member: Person }) {
   return (
     <div className="relative aspect-[4/5] overflow-hidden rounded-md bg-surface-subtle">
-      <Image src={member.cover_image} alt="" fill sizes="(max-width: 768px) 50vw, 300px" className="photo mix-blend-multiply" />
+      <Picture at={`people/${member.file}/cover_image`} src={member.cover_image} sizes="(max-width: 768px) 50vw, 300px" className="photo mix-blend-multiply" />
     </div>
   );
 }
@@ -191,10 +195,10 @@ function LeaderCard({ member }: { member: Person }) {
     <Link href={`/team/${member.slug}`} className="group grid gap-6 sm:grid-cols-[14rem_1fr]">
       <Portrait member={member} />
       <div className="sm:py-2">
-        <h2 className="text-h2 decoration-accent decoration-2 underline-offset-4 group-hover:underline">{member.name}</h2>
-        <p className="mt-1 font-medium text-accent-dark">{member.role}</p>
-        <p className="text-small text-text-muted">{member.affiliation}</p>
-        <p className="mt-4">{member.bio}</p>
+        <h2 className="text-h2 decoration-accent decoration-2 underline-offset-4 group-hover:underline"><Text at={`people/${member.file}/name`}>{member.name}</Text></h2>
+        <p className="mt-1 font-medium text-accent-dark"><Text at={`people/${member.file}/role`}>{member.role}</Text></p>
+        <p className="text-small text-text-muted"><Text at={`people/${member.file}/affiliation`}>{member.affiliation}</Text></p>
+        <p className="mt-4"><Text at={`people/${member.file}/bio`}>{member.bio}</Text></p>
       </div>
     </Link>
   );
@@ -220,11 +224,11 @@ function MemberCard({ member }: { member: Person }) {
   return (
     <article className="group">
       <Portrait member={member} />
-      <h3 className="mt-4 text-h3">{member.name}</h3>
-      <p className="mt-0.5 text-small font-medium text-accent-dark">{member.role}</p>
+      <h3 className="mt-4 text-h3"><Text at={`people/${member.file}/name`}>{member.name}</Text></h3>
+      <p className="mt-0.5 text-small font-medium text-accent-dark"><Text at={`people/${member.file}/role`}>{member.role}</Text></p>
       <p className="mt-1 text-meta text-text-muted">{researchTrack(member)}</p>
       <p className="text-meta text-text-muted">{joinedText(member.join_date)}</p>
-      <p className="mt-3 text-small">{member.bio}</p>
+      <p className="mt-3 text-small"><Text at={`people/${member.file}/bio`}>{member.bio}</Text></p>
       <Projects names={member.participatedProjects} />
     </article>
   );
@@ -234,10 +238,10 @@ function CollaboratorCard({ member }: { member: Person }) {
   return (
     <Link href={`/team/${member.slug}`} className="group block">
       <Portrait member={member} />
-      <h3 className="mt-4 text-h3 decoration-accent decoration-2 underline-offset-4 group-hover:underline">{member.name}</h3>
-      <p className="mt-0.5 text-small font-medium text-accent-dark">{member.affiliation}</p>
-      {member.role !== 'Collaborator' && <p className="text-meta text-text-muted">{member.role}</p>}
-      <p className="mt-3 text-small">{member.bio}</p>
+      <h3 className="mt-4 text-h3 decoration-accent decoration-2 underline-offset-4 group-hover:underline"><Text at={`people/${member.file}/name`}>{member.name}</Text></h3>
+      <p className="mt-0.5 text-small font-medium text-accent-dark"><Text at={`people/${member.file}/affiliation`}>{member.affiliation}</Text></p>
+      {member.role !== 'Collaborator' && <p className="text-meta text-text-muted"><Text at={`people/${member.file}/role`}>{member.role}</Text></p>}
+      <p className="mt-3 text-small"><Text at={`people/${member.file}/bio`}>{member.bio}</Text></p>
       <Projects names={member.participatedProjects} />
     </Link>
   );

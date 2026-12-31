@@ -1,0 +1,19 @@
+{
+  "show": false,
+  "order": 10,
+  "id": "pub-1",
+  "slug": "physics-informed-ml-energy-storage",
+  "title": "Engineering Regression Without Real-Data Training: Domain Adaptation for Tabular Foundation Models Using Multi-Dataset Embeddings",
+  "authors": "Regenwetter, L., Yu, R., Picard, C., Ahmed, F.",
+  "venue": "Under Review",
+  "year": 2026,
+  "image": "https://images.unsplash.com/photo-1518152006812-edab29b069ac?q=80&w=400",
+  "doi": "https://doi.org/10.1109/TIE.2026.1234567",
+  "code": "https://github.com/ie3s-lab/tabular-foundation-models",
+  "abstract": "Foundational models for tabular data have shown significant promise, but their application to real-world engineering regression tasks is often limited by a lack of high-quality training data. We propose a domain adaptation strategy that utilizes multi-dataset embeddings to enable zero-shot or few-shot transfer to target engineering domains.",
+  "tags": [
+    "Machine Learning",
+    "Energy Storage",
+    "Digital Twins"
+  ]
+}

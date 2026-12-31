@@ -1,12 +1,12 @@
-import Image from "next/image";
 import Link from "next/link";
-import { getProjects, getResearchAreas, getPartners } from "@/lib/data";
+import { getPageTexts, getProjects, getPartners } from "@/lib/data";
 import PartnerCloud from "@/components/sections/PartnerCloud";
 import CallToAction from "@/components/ui/CallToAction";
+import { Picture, Text } from "@/components/ui/Editable";
 import FlowField from "@/components/ui/FlowField";
 
 export default async function Home() {
-  const [projects, areas, partners] = await Promise.all([getProjects(), getResearchAreas(), getPartners()]);
+  const [projects, { home }, partners] = await Promise.all([getProjects(), getPageTexts(), getPartners()]);
   const [leadProject, ...otherProjects] = projects;
 
   return (
@@ -14,10 +14,9 @@ export default async function Home() {
       <section className="relative overflow-hidden bg-brand text-white">
         <div className="container-page grid lg:min-h-[620px] lg:grid-cols-2 lg:items-center">
           <div className="relative z-10 py-14 md:py-20 lg:pr-12">
-            <h1 className="text-hero text-white">Engineering intelligence</h1>
+            <h1 className="text-hero text-white"><Text at="website/pages/home/title">{home.title}</Text></h1>
             <p className="mt-6 max-w-[46ch] text-lead text-white/85">
-              Advancing simulation-driven engineering by bridging engineering fundamentals,
-              multiscale modeling, and physical AI digital twins.
+              <Text at="website/pages/home/lead">{home.lead}</Text>
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Link href="/get-involved" className="btn-light">Join our lab</Link>
@@ -39,10 +38,10 @@ export default async function Home() {
         <div className="container-page">
           <h2 className="text-h2">Research areas</h2>
           <div className="mt-8 grid gap-x-10 gap-y-8 md:grid-cols-3">
-            {areas.map((area) => (
-              <div key={area.id} className="border-t-2 border-brand pt-5">
-                <h3 className="text-h3">{area.title}</h3>
-                <p className="mt-2 text-text-muted">{area.description}</p>
+            {home.areas.map((area, i) => (
+              <div key={i} className="border-t-2 border-brand pt-5">
+                <h3 className="text-h3"><Text at={`website/pages/home/areas/${i}/title`}>{area.title}</Text></h3>
+                <p className="mt-2 text-text-muted"><Text at={`website/pages/home/areas/${i}/text`}>{area.text}</Text></p>
               </div>
             ))}
           </div>
@@ -60,13 +59,13 @@ export default async function Home() {
             <div className="mt-8 grid gap-x-12 gap-y-10 lg:grid-cols-12">
               <Link href={`/projects/${leadProject.slug}`} className="group lg:col-span-7">
                 <div className="relative aspect-video overflow-hidden rounded-md">
-                  <Image src={leadProject.coverImage} alt="" fill sizes="(max-width: 1024px) 100vw, 720px" className="photo" />
+                  <Picture at={`projects/${leadProject.file}/coverImage`} src={leadProject.coverImage} sizes="(max-width: 1024px) 100vw, 720px" />
                 </div>
-                <p className="mt-5 text-meta text-text-muted">{leadProject.category}</p>
+                <p className="mt-5 text-meta text-text-muted"><Text at={`projects/${leadProject.file}/category`}>{leadProject.category}</Text></p>
                 <h3 className="mt-1 text-h2 decoration-accent decoration-2 underline-offset-4 group-hover:underline">
-                  {leadProject.title}
+                  <Text at={`projects/${leadProject.file}/title`}>{leadProject.title}</Text>
                 </h3>
-                <p className="mt-3 max-w-[62ch] text-text-muted">{leadProject.summary}</p>
+                <p className="mt-3 max-w-[62ch] text-text-muted"><Text at={`projects/${leadProject.file}/summary`}>{leadProject.summary}</Text></p>
               </Link>
 
               <ul className="divide-y divide-border-subtle border-y border-border-subtle lg:col-span-5 lg:self-start">
@@ -74,12 +73,12 @@ export default async function Home() {
                   <li key={project.id}>
                     <Link href={`/projects/${project.slug}`} className="group grid grid-cols-[6.5rem_1fr] gap-5 py-6 sm:grid-cols-[9rem_1fr]">
                       <div className="relative aspect-[4/3] self-start overflow-hidden rounded-md">
-                        <Image src={project.coverImage} alt="" fill sizes="150px" className="photo" />
+                        <Picture at={`projects/${project.file}/coverImage`} src={project.coverImage} sizes="150px" />
                       </div>
                       <div>
-                        <p className="text-meta text-text-muted">{project.category}</p>
+                        <p className="text-meta text-text-muted"><Text at={`projects/${project.file}/category`}>{project.category}</Text></p>
                         <h3 className="mt-1 text-body font-semibold leading-snug decoration-accent decoration-2 underline-offset-4 group-hover:underline">
-                          {project.title}
+                          <Text at={`projects/${project.file}/title`}>{project.title}</Text>
                         </h3>
                       </div>
                     </Link>
@@ -92,8 +91,8 @@ export default async function Home() {
       )}
 
       <CallToAction
-        title="Ready to pioneer the future of engineering?"
-        text="Collaborate with I-E³S Lab to build resilient, intelligent systems for the modern world. Join 10+ industry partners in our active sandbox."
+        title={<Text at="website/pages/home/cta_title">{home.cta_title}</Text>}
+        text={<Text at="website/pages/home/cta_text">{home.cta_text}</Text>}
       >
         <Link href="/get-involved" className="btn-light">Get involved</Link>
         <Link href="/connect" className="btn-outline-light">Contact us</Link>

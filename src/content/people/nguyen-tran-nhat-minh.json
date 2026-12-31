@@ -1,0 +1,19 @@
+{
+  "show": true,
+  "order": 100,
+  "id": "person-10",
+  "name": "Nguyen Tran Nhat Minh",
+  "role": "Undergraduate Research Assistant",
+  "bio": "Research focuses on physics-informed neural networks, digital twins, and virtual sensing for engineering systems.",
+  "email": "24minh.ntn@vinuni.edu.vn",
+  "cover_image": "/images/people/nguyen-tran-nhat-minh.png",
+  "category": "Researcher",
+  "affiliation": "VinUniversity",
+  "join_date": "2026-05-05",
+  "status": "Active",
+  "slug": "nguyen-tran-nhat-minh",
+  "education": "Bachelor's Degree",
+  "projects": [
+    "bess-digital-twin"
+  ]
+}

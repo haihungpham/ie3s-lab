@@ -1,0 +1,17 @@
+{
+  "show": true,
+  "order": 180,
+  "id": "person-18",
+  "name": "Pham Trung Hieu",
+  "role": "Undergraduate Research Assistant",
+  "bio": "Works on multiphysics simulation for product design and optimization.",
+  "email": "hieu.pt3@vinuni.edu.vn",
+  "cover_image": "/images/people/pham-trung-hieu.png",
+  "category": "Researcher",
+  "affiliation": "CEI",
+  "join_date": "2026-05-05",
+  "status": "Active",
+  "slug": "pham-trung-hieu",
+  "education": "Student",
+  "projects": []
+}

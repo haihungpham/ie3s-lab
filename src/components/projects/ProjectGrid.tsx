@@ -14,11 +14,11 @@ export default function ProjectGrid({ initialProjects }: ProjectGridProps) {
   // A tag used by a single project isn't a useful filter, so only shared ones are offered.
   const sharedTags = useMemo(() => {
     const counts = new Map<string, number>();
-    initialProjects.forEach(p => p.tags.forEach(t => counts.set(t, (counts.get(t) ?? 0) + 1)));
+    initialProjects.forEach(p => p.tags?.forEach(t => counts.set(t, (counts.get(t) ?? 0) + 1)));
     return [...counts].filter(([, count]) => count > 1).map(([tag]) => tag).sort();
   }, [initialProjects]);
 
-  const filteredProjects = filter === "All" ? initialProjects : initialProjects.filter(p => p.tags.includes(filter));
+  const filteredProjects = filter === "All" ? initialProjects : initialProjects.filter(p => p.tags?.includes(filter));
 
   return (
     <div>

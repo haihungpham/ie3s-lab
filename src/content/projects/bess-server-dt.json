@@ -1,0 +1,153 @@
+{
+  "show": true,
+  "order": 20,
+  "id": "project-2",
+  "title": "Integrated Optimization of BESS–Server Thermal Management",
+  "shortTitle": "BESS–Server Cooling DT",
+  "status": "planned",
+  "year": "2026",
+  "activeSince": "2026",
+  "duration": "36 Months",
+  "trl": 4,
+  "category": "Energy Systems",
+  "tags": [
+    "BESS",
+    "Data Center",
+    "Server Cooling",
+    "Digital Twin",
+    "AI",
+    "Optimization",
+    "Liquid Cooling",
+    "Thermal Management",
+    "Forecasting",
+    "Energy Efficiency"
+  ],
+  "summary": "A joint SK Innovation–VinUniversity project to develop AI-enabled, forecast-driven thermal and energy management methods for integrated BESS and server cooling systems.",
+  "technicalNarrative": "The project combines experimental testing, CFD analysis, physics-based modeling, AI forecasting, BESS scheduling, and digital twin technologies to jointly optimize server cooling and BESS operation under dynamic IT, cooling, electrical, and ambient loads.",
+  "heroImage": "/images/projects/bess-server-DT/hero.png",
+  "coverImage": "/images/projects/bess-server-DT/cover.png",
+  "lead": {
+    "name": "Ahmad Hajjar, Pham Hai Hung",
+    "role": "Scientific PI, Executive PI"
+  },
+  "team": [
+    {
+      "name": "VinUniversity CEI Team",
+      "role": "Research Lead",
+      "avatar": "/images/partners/cei.png"
+    },
+    {
+      "name": "SK Innovation Team",
+      "role": "Industrial Partner",
+      "avatar": ""
+    }
+  ],
+  "problem": "Server cooling and BESS thermal control are often designed and operated separately, causing suboptimal energy use, limited operational flexibility, and higher reliability risks under dynamic electrical, thermal, and ambient conditions.",
+  "solution": "Develop an integrated physics–AI digital twin framework that coordinates BESS operation and server cooling using AI-based load forecasting, CFD-supported thermal modeling, forecast-driven optimization, and real-time telemetry.",
+  "challengeLabels": [
+    {
+      "text": "Dynamic IT & Cooling Loads",
+      "color": "accent"
+    },
+    {
+      "text": "Suboptimal Energy Use",
+      "color": "amber"
+    },
+    {
+      "text": "Thermal Complexity",
+      "color": "orange"
+    },
+    {
+      "text": "Reliability Risks",
+      "color": "red"
+    }
+  ],
+  "solutionNodes": [
+    "AI Forecasting & Optimization",
+    "CFD & Physics Modeling",
+    "BESS Operation Optimization",
+    "Real-time Telemetry"
+  ],
+  "objectives": [
+    "Coordinate BESS and server cooling using AI and digital twin technologies",
+    "Develop forecast-driven models for server cooling and BESS thermal-energy management",
+    "Design and validate cooling systems through experiments and CFD analyses",
+    "Build AI-based load forecasting and BESS scheduling algorithms",
+    "Develop a digital twin prototype for integrated cooling and energy management",
+    "Prepare integrated testbed design packages for validation and scale-up"
+  ],
+  "methodology": [
+    "CFD-based thermal analysis",
+    "AI-based cooling load prediction",
+    "IT-load and cooling-load forecasting",
+    "BESS scheduling optimization",
+    "Physics-based thermal modeling",
+    "Digital twin platform development",
+    "Liquid cooling lab-scale testing",
+    "Real-time data integration",
+    "System-level validation"
+  ],
+  "outputs": [
+    {
+      "label": "Validated AI-based thermal and cooling energy prediction models",
+      "status": "planned"
+    },
+    {
+      "label": "Integrated BESS–server thermal sizing and scheduling methodology",
+      "status": "planned"
+    },
+    {
+      "label": "Laboratory-scale digital twin prototype",
+      "status": "planned"
+    },
+    {
+      "label": "Testbed design package including sensors, data architecture, and BOM",
+      "status": "planned"
+    },
+    {
+      "label": "Year-1 technical report and Year-2 implementation roadmap",
+      "status": "planned"
+    }
+  ],
+  "partners": [
+    "SK Innovation",
+    "DMS",
+    "CEI"
+  ],
+  "links": {
+    "dataset": "",
+    "publication": "",
+    "demo": "",
+    "github": "",
+    "projectPage": "https://research.vinuni.edu.vn/vinuni-and-sk-innovation-establish-joint-research-collaboration-on-energy-systems-and-digital-infrastructure/"
+  },
+  "gallery": [
+    "/images/projects/bess-server-DT/roadmap.png",
+    "/images/projects/bess-server-DT/system-architecture.png",
+    "/images/projects/bess-server-DT/testbed-design.png",
+    "/images/projects/bess-server-DT/digital-twin-platform.png"
+  ],
+  "featured": true,
+  "slug": "bess-server-DT",
+  "funding": "SK Innovation",
+  "metadata": {
+    "researchAreaIds": [
+      "battery-systems",
+      "data-center-cooling",
+      "digital-twins",
+      "ai-engineering",
+      "energy-systems"
+    ],
+    "techStack": [
+      "CFD",
+      "AI Forecasting",
+      "Physics-based Modeling",
+      "Digital Twin",
+      "Optimization",
+      "Liquid Cooling",
+      "BESS Scheduling",
+      "Telemetry",
+      "Cloud-Edge Architecture"
+    ]
+  }
+}

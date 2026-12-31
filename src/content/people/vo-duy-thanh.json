@@ -1,0 +1,19 @@
+{
+  "show": true,
+  "order": 110,
+  "id": "person-11",
+  "name": "Vo Duy Thanh",
+  "role": "Research Assistant",
+  "bio": "Research focuses on battery modeling, electrochemical–thermal behavior, and performance prediction.",
+  "email": "thanh.vd@vinuni.edu.vn",
+  "cover_image": "/images/people/vo-duy-thanh.png",
+  "category": "Researcher",
+  "affiliation": "VinUniversity",
+  "join_date": "2026-05-06",
+  "status": "Active",
+  "slug": "vo-duy-thanh",
+  "education": "Bachelor's Degree",
+  "projects": [
+    "bess-digital-twin"
+  ]
+}

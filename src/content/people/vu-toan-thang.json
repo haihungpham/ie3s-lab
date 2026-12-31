@@ -1,0 +1,18 @@
+{
+  "show": true,
+  "order": 160,
+  "id": "person-16",
+  "name": "Vu Toan Thang",
+  "role": "Collaborator",
+  "bio": "Works on Process design, techno-economic analysis, Life cycle assessment, battery recycling, bio-fuel, CO2 capture.",
+  "email": "thangvt@viettel.com.vn",
+  "cover_image": "/images/people/vu-toan-thang.png",
+  "category": "Collaborator",
+  "affiliation": "Viettel Semi Conductor",
+  "join_date": "2026-05-05",
+  "status": "Active",
+  "slug": "vu-toan-thang",
+  "education": "Doctorate (PhD)",
+  "collaborator_type": "Industry",
+  "projects": []
+}

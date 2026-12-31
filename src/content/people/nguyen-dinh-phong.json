@@ -1,0 +1,19 @@
+{
+  "show": true,
+  "order": 40,
+  "id": "person-4",
+  "name": "Nguyen Dinh Phong",
+  "role": "Undergraduate Research Assistant",
+  "bio": "Research focuses on computational engineering, multiphysics simulation, and AI-driven optimization.",
+  "email": "23phong.nd@vinuni.edu.vn",
+  "cover_image": "/images/people/nguyen-dinh-phong.png",
+  "category": "Researcher",
+  "affiliation": "VinUniversity",
+  "join_date": "2025-12-15",
+  "status": "Active",
+  "slug": "nguyen-dinh-phong",
+  "education": "Student",
+  "projects": [
+    "bess-digital-twin"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "show": true,
+  "order": 20,
+  "id": "course-2",
+  "title": "IE3S-502: Advanced Digital Twins for Infrastructure",
+  "level": "Graduate / Doctoral",
+  "semester": "Spring 2026",
+  "instructor": "Dr. Alex Rivera & James Wilson",
+  "description": "Graduate-level seminar on physics-informed neural networks and real-time telemetry systems.",
+  "image": "",
+  "outcomes": [
+    "Master PINN architectures",
+    "Implement real-time data pipelines",
+    "Design infrastructure digital twins"
+  ],
+  "syllabusUrl": ""
+}

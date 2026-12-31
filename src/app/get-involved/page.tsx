@@ -1,39 +1,35 @@
 import Link from "next/link";
 import InquiryForm from "@/components/forms/InquiryForm";
+import { Text } from "@/components/ui/Editable";
 import PageHeader from "@/components/ui/PageHeader";
-import { getSiteConfig } from "@/lib/data";
-
-const OPPORTUNITIES = [
-  { title: "Work with us", desc: "Industry pilots, digital twins, joint R&D.", cta: "Propose a collaboration", link: "#inquiry" },
-  { title: "Join the lab", desc: "PhD, Master, RA, UROP.", cta: "Find positions", link: "/positions" },
-  { title: "Connect", desc: "Talks, visits, general inquiries.", cta: "Contact us", link: "/connect" },
-];
+import { getPageTexts, getSiteConfig } from "@/lib/data";
 
 export default async function GetInvolvedPage() {
   const site = await getSiteConfig();
+  const { involved: text } = await getPageTexts();
 
   return (
     <>
-      <PageHeader title="Get involved">
-        Located at the VinUniversity Campus in Hanoi, we welcome collaborations that push the boundaries of engineering intelligence.
+      <PageHeader title={<Text at="website/pages/involved/title">{text.title}</Text>}>
+        <Text at="website/pages/involved/lead">{text.lead}</Text>
       </PageHeader>
 
       <section className="section">
         <div className="container-page grid gap-x-16 gap-y-14 lg:grid-cols-12">
           <div className="space-y-8 lg:col-span-5">
-            {OPPORTUNITIES.map((item) => (
-              <div key={item.title} className="border-t-2 border-brand pt-5">
-                <h2 className="text-h3">{item.title}</h2>
-                <p className="mt-1">{item.desc}</p>
-                <Link href={item.link} className="text-link mt-3 inline-block text-small">{item.cta}</Link>
+            {text.options.map((item, i) => (
+              <div key={i} className="border-t-2 border-brand pt-5">
+                <h2 className="text-h3"><Text at={`website/pages/involved/options/${i}/title`}>{item.title}</Text></h2>
+                <p className="mt-1"><Text at={`website/pages/involved/options/${i}/text`}>{item.text}</Text></p>
+                <Link href={item.link} className="text-link mt-3 inline-block text-small"><Text at={`website/pages/involved/options/${i}/button`}>{item.button}</Text></Link>
               </div>
             ))}
           </div>
 
           <div id="inquiry" className="rounded-md bg-surface-subtle p-6 sm:p-10 lg:col-span-7">
-            <h2 className="text-h2">Send an inquiry</h2>
+            <h2 className="text-h2"><Text at="website/pages/involved/inquiry_title">{text.inquiry_title}</Text></h2>
             <p className="mb-8 mt-3 max-w-[56ch] text-text-muted">
-              Submit a Letter of Interest to the CEI team for an initial consultation or position application.
+              <Text at="website/pages/involved/inquiry_text">{text.inquiry_text}</Text>
             </p>
             <InquiryForm recipient={site.contact.email} />
           </div>
@@ -43,11 +39,9 @@ export default async function GetInvolvedPage() {
       <section className="section border-t border-border-subtle">
         <div className="container-page grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <h2 className="text-h2">Visit the lab</h2>
-            <p className="mt-4">
-              Vinhomes Ocean Park,<br />
-              Gia Lam District,<br />
-              Hanoi, Vietnam
+            <h2 className="text-h2"><Text at="website/pages/involved/visit_title">{text.visit_title}</Text></h2>
+            <p className="mt-4 whitespace-pre-line">
+              <Text at="website/pages/involved/visit_address">{text.visit_address}</Text>
             </p>
             <a
               href="https://www.google.com/maps/search/?api=1&query=Vinhomes+Ocean+Park+Gia+Lam+Hanoi"

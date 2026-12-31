@@ -1,0 +1,186 @@
+{
+  "show": true,
+  "order": 30,
+  "id": "project-v-indoorcare",
+  "title": "V-IndoorCARE: An Advanced AI-Enabled Environmental Simulation and HVAC Control System for Greener and Healthier Indoor Facilities in Vietnam",
+  "shortTitle": "V-IndoorCARE",
+  "status": "ongoing",
+  "year": "2024",
+  "activeSince": "2025",
+  "duration": "2025–2027",
+  "trl": 4,
+  "category": "Smart Buildings",
+  "tags": [
+    "HVAC",
+    "Indoor Air Quality",
+    "Digital Twin",
+    "Energy Efficiency",
+    "CFD",
+    "Physics-Informed AI",
+    "Virtual Sensing",
+    "LiDAR",
+    "Reinforcement Learning",
+    "Environmental Intelligence"
+  ],
+  "summary": "V-IndoorCARE is an AI-enabled indoor environmental management platform integrating 3D modeling, real-time sensing, airflow simulation, virtual sensing, and intelligent HVAC control to improve energy efficiency, thermal comfort, and indoor air quality.",
+  "technicalNarrative": "The project combines mobile LiDAR-based 3D reconstruction, indoor environmental sensing, CFD and physics-informed AI for spatial condition prediction, and reinforcement learning for HVAC optimization. The integrated system is validated in laboratory and operational indoor environments.",
+  "heroImage": "/images/projects/ai-hvac-control/cover.png",
+  "coverImage": "/images/projects/ai-hvac-control/cover.png",
+  "lead": {
+    "name": "Le Duy Dung",
+    "role": "Principal Investigator"
+  },
+  "team": [
+    {
+      "name": "Le Duy Dung",
+      "role": "Principal Investigator",
+      "avatar": "/images/people/le-duy-dung.png"
+    },
+    {
+      "name": "Pham Hai Hung",
+      "role": "Executive PI",
+      "avatar": "/images/people/pham-hai-hung.png"
+    },
+    {
+      "name": "Vu Van Hieu",
+      "role": "Research Assistant",
+      "avatar": "/images/people/vu-van-hieu.png"
+    },
+    {
+      "name": "Nguyen Tran Nhat Minh",
+      "role": "Undergraduate Research Assistant",
+      "avatar": "/images/people/nguyen-tran-nhat-minh.png"
+    }
+  ],
+  "problem": "Conventional HVAC systems consume significant energy and rely on sparse sensors that cannot capture spatial variations in airflow, temperature, occupancy, and pollutant levels.",
+  "solution": "V-IndoorCARE integrates real-time sensing, 3D indoor digital twins, physics-based simulation, virtual sensing, and AI-based control to optimize HVAC operation for energy efficiency, comfort, and indoor air quality.",
+  "challengeLabels": [
+    {
+      "text": "High HVAC Energy Demand",
+      "color": "orange"
+    },
+    {
+      "text": "Sparse Indoor Sensing",
+      "color": "blue"
+    },
+    {
+      "text": "Indoor Air Quality",
+      "color": "green"
+    },
+    {
+      "text": "Complex Airflow",
+      "color": "amber"
+    }
+  ],
+  "solutionNodes": [
+    "LiDAR-based 3D Modeling",
+    "Environmental Sensing",
+    "CFD and Virtual Sensing",
+    "AI-based HVAC Optimization"
+  ],
+  "objectives": [
+    "Develop 3D models of multi-user indoor spaces using mobile LiDAR",
+    "Monitor indoor environmental and HVAC energy parameters",
+    "Predict spatial airflow, temperature, and pollutant distributions using CFD and physics-informed AI",
+    "Develop virtual sensors for unmonitored indoor locations",
+    "Optimize HVAC operation using real-time data and reinforcement learning",
+    "Validate the system in laboratory and operational indoor facilities"
+  ],
+  "methodology": [
+    "Mobile LiDAR scanning and 3D reconstruction",
+    "Indoor environmental and energy sensing",
+    "CFD airflow and heat-transfer modeling",
+    "Physics-informed AI and virtual sensing",
+    "Cloud data and digital-twin integration",
+    "Reinforcement-learning-based HVAC optimization",
+    "Laboratory and onsite validation"
+  ],
+  "outputs": [
+    {
+      "label": "Indoor sensing and data infrastructure",
+      "status": "ongoing"
+    },
+    {
+      "label": "3D indoor digital-twin workflow",
+      "status": "ongoing"
+    },
+    {
+      "label": "CFD and virtual-sensing models",
+      "status": "ongoing"
+    },
+    {
+      "label": "AI-based HVAC management system",
+      "status": "ongoing"
+    },
+    {
+      "label": "V-IndoorCARE validation and open dataset",
+      "status": "planned"
+    }
+  ],
+  "workPackages": [
+    {
+      "wp": "WP1",
+      "title": "Sensing and Data Infrastructure",
+      "description": "Install environmental and energy sensors and establish the data repository, APIs, and user interface."
+    },
+    {
+      "wp": "WP2",
+      "title": "Indoor Digital Twin and Virtual Sensing",
+      "description": "Develop LiDAR-based 3D models, CFD simulations, and physics-informed virtual sensors for spatial indoor conditions."
+    },
+    {
+      "wp": "WP3",
+      "title": "AI-Based HVAC Management",
+      "description": "Develop predictive optimization and reinforcement-learning methods for energy-efficient HVAC operation."
+    },
+    {
+      "wp": "WP4",
+      "title": "Integrated System Validation",
+      "description": "Validate the platform in laboratory and operational facilities and evaluate energy, comfort, and air-quality performance."
+    }
+  ],
+  "partners": [
+    "CEI",
+    "CECS",
+    "Hanoi University of Civil Engineering",
+    "Vinmec International Hospital"
+  ],
+  "links": {
+    "dataset": "",
+    "publication": "",
+    "demo": "",
+    "github": "",
+    "projectPage": "https://vinif.org/en/annual/vinif-2024-da113-v-indoorcare-an-advanced-ai-enabled-environmental-simulation-and-hvac-control-system-for-greener-and-healthier-multi-user-indoor-facilities-in-vietnam/"
+  },
+  "gallery": [
+    "/images/projects/v-indoorcare/system-architecture.png",
+    "/images/projects/v-indoorcare/lidar-indoor-modeling.png",
+    "/images/projects/v-indoorcare/virtual-sensing.png",
+    "/images/projects/v-indoorcare/hvac-control-framework.png"
+  ],
+  "featured": true,
+  "slug": "v-indoorcare",
+  "funding": "Vingroup Innovation Foundation – VinIF.2024.DA113",
+  "metadata": {
+    "researchAreaIds": [
+      "smart-buildings",
+      "indoor-air-quality",
+      "digital-twins",
+      "ai-engineering",
+      "energy-efficiency",
+      "environmental-intelligence"
+    ],
+    "techStack": [
+      "Mobile LiDAR",
+      "3D Indoor Modeling",
+      "Indoor Environmental Sensors",
+      "CFD",
+      "Physics-Informed AI",
+      "Virtual Sensing",
+      "Reinforcement Learning",
+      "Cloud Data Platform",
+      "API Integration",
+      "Digital Twin"
+    ]
+  }
+}

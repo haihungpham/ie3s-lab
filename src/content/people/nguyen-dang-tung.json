@@ -1,0 +1,17 @@
+{
+  "show": true,
+  "order": 210,
+  "id": "person-21",
+  "name": "Nguyen Dang Tung",
+  "role": "Director of IntOrLab",
+  "bio": "Collaborates on AI-modeling of the mechanical behavior of materials and simulation of electroplating process.",
+  "cover_image": "/images/people/nguyen-dang-tung.jpg",
+  "category": "Collaborator",
+  "affiliation": "VinUniversity",
+  "join_date": "",
+  "status": "Active",
+  "slug": "nguyen-dang-tung",
+  "education": "Doctorate",
+  "collaborator_type": "Academy (Internal)",
+  "projects": []
+}

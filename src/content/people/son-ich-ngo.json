@@ -1,0 +1,20 @@
+{
+  "show": true,
+  "order": 130,
+  "id": "person-13",
+  "name": "Son Ich Ngo",
+  "role": "Collaborator",
+  "bio": "Research interests include modeling and simulation, computational fluid dynamics, digital twins, and physics-informed methods.",
+  "email": "ngoichson@hknu.ac.kr",
+  "cover_image": "/images/people/ngo-ich-son.png",
+  "category": "Collaborator",
+  "affiliation": "Hankyong National University",
+  "join_date": "2026-05-06",
+  "status": "Active",
+  "slug": "son-ich-ngo",
+  "education": "Doctorate (PhD)",
+  "collaborator_type": "Academy (External)",
+  "projects": [
+    "bess-digital-twin"
+  ]
+}

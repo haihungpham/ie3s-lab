@@ -1,0 +1,19 @@
+{
+  "show": true,
+  "order": 80,
+  "id": "person-8",
+  "name": "Vu Nguyen Hoang Anh",
+  "role": "Research Assistant",
+  "bio": "Research focuses on battery thermal runaway, safety analysis, and risk mitigation for energy storage systems.",
+  "email": "anh.vnh@vinuni.edu.vn",
+  "cover_image": "/images/people/vu-nguyen-hoang-anh.png",
+  "category": "Researcher",
+  "affiliation": "VinUniversity",
+  "join_date": "2026-04-13",
+  "status": "Active",
+  "slug": "vu-nguyen-hoang-anh",
+  "education": "Bachelor's Degree",
+  "projects": [
+    "bess-digital-twin"
+  ]
+}

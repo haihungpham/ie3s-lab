@@ -1,0 +1,17 @@
+{
+  "show": true,
+  "order": 200,
+  "id": "person-20",
+  "name": "Thai Mai Thanh",
+  "role": "Director of the VinUni BioRobotics Lab",
+  "bio": "Collaborates on modeling of soft robotics and artificial muscles.",
+  "cover_image": "/images/people/thai-mai-thanh.jpg",
+  "category": "Collaborator",
+  "affiliation": "VinUniversity",
+  "join_date": "",
+  "status": "Active",
+  "slug": "thai-mai-thanh",
+  "education": "Doctorate",
+  "collaborator_type": "Academy (Internal)",
+  "projects": []
+}

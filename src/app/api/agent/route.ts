@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import {
-  getNews, getPartners, getPeople, getProjects, getPublications, getResearchAreas, getSiteConfig,
+  getNews, getPageTexts, getPartners, getPeople, getProjects, getPublications, getSiteConfig,
 } from '@/lib/data';
 
 export async function POST(req: Request) {
@@ -9,8 +9,8 @@ export async function POST(req: Request) {
     const query = message.toLowerCase();
 
     // 1. Load the same data the pages show, so drafts stay hidden here too
-    const [projects, people, news, publications, researchAreas, partners, site] = await Promise.all([
-      getProjects(), getPeople(), getNews(), getPublications(), getResearchAreas(), getPartners(), getSiteConfig(),
+    const [projects, people, news, publications, { home }, partners, site] = await Promise.all([
+      getProjects(), getPeople(), getNews(), getPublications(), getPageTexts(), getPartners(), getSiteConfig(),
     ]);
 
     // 3. Agent Logic
@@ -42,7 +42,7 @@ export async function POST(req: Request) {
       response = `I-E³S Lab collaborates with several key industrial and academic partners including: ${uniquePartners.slice(0, 5).join(', ')}.`;
     }
     else if (query.includes('area') || query.includes('domain') || query.includes('expertise')) {
-      const areas = researchAreas?.map((a) => a.title).join(', ');
+      const areas = home.areas.map((a) => a.title).join(', ');
       response = `Our core research areas are: ${areas}. We focus on bridging engineering fundamentals with AI and digital twins.`;
     }
     else if (query.includes('project') || query.includes('work')) {

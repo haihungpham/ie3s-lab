@@ -1,0 +1,19 @@
+{
+  "show": true,
+  "order": 70,
+  "id": "person-7",
+  "name": "Nguyen Thi Minh Chau",
+  "role": "Lab Manager",
+  "bio": "Supports lab coordination and research activities.",
+  "email": "24chau.ntm@vinuni.edu.vn",
+  "cover_image": "/images/people/nguyen-thi-minh-chau.png",
+  "category": "Lab Management",
+  "affiliation": "VinUniversity",
+  "join_date": "2026-04-10",
+  "status": "Active",
+  "slug": "nguyen-thi-minh-chau",
+  "education": "Student",
+  "projects": [
+    "bess-server-dt"
+  ]
+}

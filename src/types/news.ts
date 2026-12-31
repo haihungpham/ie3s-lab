@@ -1,14 +1,16 @@
-export interface NewsItem {
-  id: string;
+import { ContentItem } from './content';
+
+export interface NewsItem extends ContentItem {
   title: string;
   summary: string;
-  content: string;
+  /** The full story, as Markdown */
+  body: string;
   date: string;
-  slug: string;
   image: string;
   tags: string[];
   category?: string;
-  authorId?: string;
-  approach_image?: string;
-  results_image?: string;
+  /** File name of a person */
+  author?: string;
+  /** File names of projects */
+  projects?: string[];
 }

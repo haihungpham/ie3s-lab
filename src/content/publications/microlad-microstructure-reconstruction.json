@@ -1,0 +1,18 @@
+{
+  "show": false,
+  "order": 40,
+  "id": "pub-4",
+  "slug": "microlad-microstructure-reconstruction",
+  "title": "MicroLad: 2D-to-3D Microstructure Reconstruction and Generation via Latent Diffusion and Score Distillation",
+  "authors": "Lee, K.-H., Ahmed, F.",
+  "venue": "In Computer Methods in Applied Mechanics and Engineering 2026",
+  "year": 2026,
+  "image": "https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?q=80&w=400",
+  "doi": "https://doi.org/10.1016/j.cma.2026.118001",
+  "abstract": "Reconstructing 3D microstructures from 2D images is a critical task in materials science and energy system safety. MicroLad provides a novel reconstruction framework that combines latent diffusion models with score distillation sampling, enabling high-fidelity 3D volume synthesis from limited 2D cross-sectional data.",
+  "tags": [
+    "Materials Science",
+    "3D Reconstruction",
+    "Diffusion Models"
+  ]
+}

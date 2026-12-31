@@ -3,6 +3,8 @@ export interface SiteConfig {
   fullName: string;
   vision: string;
   mission: string;
+  footer: string;
+  search: { title: string; description: string };
   socials: {
     linkedin: string;
     twitter: string;

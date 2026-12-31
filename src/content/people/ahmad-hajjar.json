@@ -1,0 +1,34 @@
+{
+  "show": true,
+  "order": 10,
+  "id": "person-1",
+  "name": "Ahmad Hajjar",
+  "role": "Scientific PI",
+  "bio": "Research focuses on multiphysics modeling and simulation of thermal, mechanical, and coupled engineering systems.",
+  "email": "ahmad.h@vinuni.edu.vn",
+  "cover_image": "/images/people/ahmad-hajjar.png",
+  "category": "Leadership",
+  "affiliation": "VinUniversity",
+  "join_date": "2026-01-01",
+  "status": "Active",
+  "slug": "ahmad-hajjar",
+  "education": "Doctorate (PhD)",
+  "projects": [
+    "bess-digital-twin"
+  ],
+  "department": "Department of Computer Science & Electrical Engineering",
+  "office": "Building E, VinUniversity Campus, Hanoi, Vietnam",
+  "phone": "+84 123 456 789",
+  "experience": [
+    {
+      "period": "2024.01 – present",
+      "role": "Scientific PI",
+      "place": "VinUniversity, Department of Electrical Engineering"
+    },
+    {
+      "period": "2022.09 – 2023.12",
+      "role": "Postdoctoral Researcher",
+      "place": "Stanford University, Energy Systems Lab"
+    }
+  ]
+}

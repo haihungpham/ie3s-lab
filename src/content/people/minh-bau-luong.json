@@ -1,0 +1,20 @@
+{
+  "show": true,
+  "order": 50,
+  "id": "person-5",
+  "name": "Minh Bau Luong",
+  "role": "Collaborator",
+  "bio": "Works on computational engineering, reacting thermofluids, energy systems, and renewable energy technologies.",
+  "email": "bau.luongminh@hust.edu.vn",
+  "cover_image": "/images/people/luong-minh-bau.png",
+  "category": "Collaborator",
+  "affiliation": "Hanoi University of Science and Technology",
+  "join_date": "2026-01-01",
+  "status": "Active",
+  "slug": "minh-bau-luong",
+  "education": "Doctorate (PhD)",
+  "collaborator_type": "Academy (External)",
+  "projects": [
+    "bess-digital-twin"
+  ]
+}

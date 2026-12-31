@@ -1,16 +1,18 @@
 import Link from "next/link";
-import { getProjects } from "@/lib/data";
+import { getPageTexts, getProjects } from "@/lib/data";
 import ProjectGrid from "@/components/projects/ProjectGrid";
 import CallToAction from "@/components/ui/CallToAction";
+import { Text } from "@/components/ui/Editable";
 import PageHeader from "@/components/ui/PageHeader";
 
 export default async function ProjectsPage() {
   const projects = await getProjects();
+  const { projects: text } = await getPageTexts();
 
   return (
     <>
-      <PageHeader title="Projects">
-        Exploring the interaction between physical engineering and digital intelligence in industrial ecosystems.
+      <PageHeader title={<Text at="website/pages/projects/title">{text.title}</Text>}>
+        <Text at="website/pages/projects/lead">{text.lead}</Text>
       </PageHeader>
 
       <section className="py-12 md:py-16">
@@ -20,8 +22,8 @@ export default async function ProjectsPage() {
       </section>
 
       <CallToAction
-        title="Ready for an industrial pilot?"
-        text="Join the I-E³S Sandbox to validate your critical infrastructure with our high-fidelity twin architectures."
+        title={<Text at="website/pages/projects/cta_title">{text.cta_title}</Text>}
+        text={<Text at="website/pages/projects/cta_text">{text.cta_text}</Text>}
       >
         <Link href="/get-involved" className="btn-light">Ask about sandbox access</Link>
       </CallToAction>

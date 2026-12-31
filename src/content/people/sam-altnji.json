@@ -1,0 +1,17 @@
+{
+  "show": true,
+  "order": 220,
+  "id": "person-22",
+  "name": "Sam Altnji",
+  "role": "Collaborator",
+  "bio": "Collaborates on modeling of sustainable energy systems, digital twins for smart manufacturing, and biorobotics.",
+  "cover_image": "/images/people/sam-altnji.png",
+  "category": "Collaborator",
+  "affiliation": "University of Twente, Netherlands",
+  "join_date": "",
+  "status": "Active",
+  "slug": "sam-altnji",
+  "education": "Doctorate",
+  "collaborator_type": "Academy (External)",
+  "projects": []
+}

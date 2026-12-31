@@ -1,0 +1,19 @@
+{
+  "show": false,
+  "order": 50,
+  "id": "pub-5",
+  "slug": "float-floating-offshore-wind-turbine",
+  "title": "FLOAT: Fatigue-Aware Design Optimization of Floating Offshore Wind Turbine Towers",
+  "authors": "Ribeiro, J. A., Pimenta, F., Ribeiro, B. A., Tavares, S. M. O., Ahmed, F.",
+  "venue": "Under Review",
+  "year": 2026,
+  "image": "https://images.unsplash.com/photo-1466611653911-954ff21caaf1?q=80&w=400",
+  "doi": "https://doi.org/10.1016/j.renene.2026.118002",
+  "code": "https://github.com/ie3s-lab/float-optimization",
+  "abstract": "Floating offshore wind turbine (FOWT) towers are subject to complex aerodynamic and hydrodynamic loads that can lead to significant fatigue. FLOAT integrates fatigue life prediction directly into the multi-objective design optimization loop, resulting in lighter, more durable tower structures for the next generation of offshore wind farms.",
+  "tags": [
+    "Offshore Wind",
+    "Renewable Energy",
+    "Fatigue Analysis"
+  ]
+}

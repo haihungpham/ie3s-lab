@@ -1,0 +1,171 @@
+{
+  "show": true,
+  "order": 10,
+  "id": "project-1",
+  "title": "Hybrid Physics–AI Digital Twin for BESS",
+  "shortTitle": "BESS Digital Twin",
+  "status": "ongoing",
+  "year": "2025",
+  "activeSince": "2025",
+  "duration": "18 Months",
+  "trl": 3,
+  "category": "Battery Systems",
+  "tags": [
+    "Battery Systems",
+    "Digital Twin",
+    "AI",
+    "Storage",
+    "Sensors",
+    "Virtual Sensing",
+    "Physics-AI",
+    "Thermal Safety",
+    "Energy Systems",
+    "Cloud-Edge Deployment"
+  ],
+  "summary": "Vietnam’s first Hybrid Physics–AI Digital Twin platform for Battery Energy Storage Systems, integrating electrochemical aging models, CFD-derived thermal prediction, and AI diagnostics to improve safety, battery lifetime, and renewable-energy deployment.",
+  "technicalNarrative": "This project integrates electrochemical degradation models, electro-thermal CFD, reduced-order thermal prediction, DeepONet/PINN virtual sensing, and cloud-edge telemetry deployment to create a scalable manufacturer-agnostic digital twin platform for BESS monitoring, predictive maintenance, and operational optimization under tropical conditions.",
+  "heroImage": "/images/projects/bess-digital-twin/hero.png",
+  "coverImage": "/images/projects/bess-digital-twin/cover.png",
+  "lead": {
+    "name": "Pham Hai Hung",
+    "role": "Executive PI"
+  },
+  "team": [
+    {
+      "name": "Ahmad Hajjar",
+      "role": "Scientific PI",
+      "avatar": "/images/people/ahmad-hajjar.png"
+    },
+    {
+      "name": "Pham Hai Hung",
+      "role": "Executive PI",
+      "avatar": "/images/people/pham-hai-hung.png"
+    },
+    {
+      "name": "Vo Duy Thanh",
+      "role": "Research Member",
+      "avatar": "/images/people/vo-duy-thanh.png"
+    },
+    {
+      "name": "Nguyen Dinh Phong",
+      "role": "Research Member",
+      "avatar": "/images/people/nguyen-dinh-phong.png"
+    },
+    {
+      "name": "Nguyen Tran Nhat Minh",
+      "role": "Research Member",
+      "avatar": "/images/people/nguyen-tran-nhat-minh.png"
+    },
+    {
+      "name": "Le Duy Dung",
+      "role": "Collaborator",
+      "avatar": "/images/people/le-duy-dung.png"
+    }
+  ],
+  "problem": "Battery Energy Storage Systems in Vietnam require early detection of degradation, thermal runaway risks, uneven module aging, and operational anomalies, particularly under tropical climate conditions, renewable intermittency, and EV charging stress.",
+  "solution": "The project develops a hybrid physics–AI digital twin platform that combines real-time BESS telemetry, electrochemical aging models, electro-thermal CFD, reduced-order thermal prediction, virtual sensing, and uncertainty-aware anomaly detection to improve battery health monitoring, thermal safety, and deployment readiness.",
+  "challengeLabels": [
+    {
+      "text": "Thermal Runaway Risk",
+      "color": "orange"
+    },
+    {
+      "text": "Battery Degradation",
+      "color": "red"
+    },
+    {
+      "text": "Uneven Module Aging",
+      "color": "amber"
+    },
+    {
+      "text": "Tropical Climate Stress",
+      "color": "blue"
+    }
+  ],
+  "solutionNodes": [
+    "Physics-AI Hybrid Models",
+    "Real-time Telemetry",
+    "Predictive Analytics",
+    "Digital Twin Platform"
+  ],
+  "objectives": [
+    "Develop hybrid physics–AI digital twin for BESS under tropical operating conditions",
+    "Establish manufacturer-agnostic BESS–EVCS design basis and operational datasets",
+    "Integrate telemetry with electrochemical degradation, thermal, and safety models",
+    "Build reduced-order and physics-informed AI predictive models for SoH/RUL and temperature",
+    "Provide early anomaly warning and thermal safety diagnostics",
+    "Deploy cloud-edge digital twin platform for real-time operational support"
+  ],
+  "methodology": [
+    "Electrochemical aging and degradation modeling",
+    "Multiphysics modeling",
+    "Physics-informed neural networks (PINN)",
+    "AI-based virtual sensing",
+    "Real-time telemetry ingestion",
+    "Physics-guided anomaly detection",
+    "Uncertainty quantification",
+    "Cloud-edge deployment architecture"
+  ],
+  "outputs": [
+    {
+      "label": "Thermal prediction and safety model",
+      "status": "ongoing"
+    },
+    {
+      "label": "Battery SoH/RUL predictive engine",
+      "status": "ongoing"
+    },
+    {
+      "label": "BESS ontology and telemetry schema",
+      "status": "ongoing"
+    },
+    {
+      "label": "Hybrid physics–AI digital twin prototype",
+      "status": "ongoing"
+    },
+    {
+      "label": "Technical report and scientific publication",
+      "status": "ongoing"
+    }
+  ],
+  "partners": [
+    "Volterra",
+    "VinFast",
+    "CMIT"
+  ],
+  "links": {
+    "dataset": "",
+    "publication": "",
+    "demo": "",
+    "github": "",
+    "projectPage": "https://cmit.vinuni.edu.vn/project/multiferroic-materials-for-next-generation-spintronic-applications/"
+  },
+  "gallery": [
+    "/images/projects/bess-digital-twin/diagram-architecture.png",
+    "/images/projects/bess-digital-twin/system-architecture.png",
+    "/images/projects/bess-digital-twin/dashboard-preview.png",
+    "/images/projects/bess-digital-twin/validation-framework.png"
+  ],
+  "featured": true,
+  "slug": "bess-digital-twin",
+  "funding": "CMIT",
+  "metadata": {
+    "researchAreaIds": [
+      "battery-systems",
+      "digital-twins",
+      "ai-engineering",
+      "energy-systems"
+    ],
+    "techStack": [
+      "Physics-based Modeling",
+      "Electrochemical Modeling",
+      "CFD",
+      "Reduced-Order Modeling",
+      "DeepONet",
+      "PINN",
+      "Telemetry",
+      "Virtual Sensing",
+      "Cloud-Edge Deployment"
+    ]
+  }
+}
