@@ -14,6 +14,7 @@ const derive = (password, salt) => new Promise((ok, no) => scrypt(password, salt
 const hash = async p => { const salt = randomBytes(16); return `${b64(salt)}.${b64(await derive(p, salt))}`; };
 const check = async (p, secret) => { const [salt, key] = String(secret).split(".").map(x => Buffer.from(x ?? "", "base64url")); return key?.length === 32 && timingSafeEqual(await derive(p, salt), key); };
 const LETTERS = "abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789", password = () => { let s = ""; while (s.length < 16) { const x = randomBytes(1)[0]; if (x < 220) s += LETTERS[x % 55]; } return s.replace(/(.{4})(?=.)/g, "$1-"); };
+const plain = s => s.normalize("NFC").trim();   // a space or line break pasted along with the main password does not count, and accented letters are the same however they were typed
 const DUMMY = `${b64(randomBytes(16))}.${b64(randomBytes(32))}`;
 const kitFor = env => ({ hash, check, password, storyProblem, code: () => randomBytes(4).toString("hex"), mainId: env.CMS_ID.trim().toLowerCase() });
 
@@ -30,6 +31,7 @@ export async function handle(request, env, store) {
     const repo = repoOf(env);
     const missing = ["CMS_ID", "CMS_PASSWORD", ...(store ? [] : [...(env.DATABASE_URL?.trim() ? [] : ["CMS_SECRET"]), "GITHUB_TOKEN"])].filter(k => !env[k]?.trim()); if (!store && !/^[\w.-]+\/[\w.-]+$/.test(repo)) missing.push("GITHUB_REPO");
     if (missing.length) return reply(503, { setup: missing, error: "This admin page is not set up yet." });
+    env = { ...env, CMS_PASSWORD: plain(env.CMS_PASSWORD) };
     if (env.CMS_PASSWORD.length < SHORTEST) return reply(503, { setup: ["CMS_PASSWORD"], error: `CMS_PASSWORD needs at least ${SHORTEST} characters.` });
     if (!store) env = { ...env, CMS_SECRET: await siteKey(env) };
     if (!store && env.CMS_SECRET.length < 32) return reply(503, { setup: ["CMS_SECRET"], error: "CMS_SECRET needs at least 32 characters." });
@@ -62,7 +64,7 @@ export async function handle(request, env, store) {
     if (b.action === "login") {
       const ip = request.headers.get("x-real-ip") ?? request.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "local"; if (blocked(ip)) return reply(429, { error: "Too many attempts. Please wait 15 minutes." });
       const id = String(b.id ?? "").trim().toLowerCase(), pass = String(b.password ?? "").slice(0, 200), db = await store.load(); let u;
-      if (id === main.id) { await check(pass, DUMMY); u = timingSafeEqual(sha(pass), sha(env.CMS_PASSWORD)) ? main : null; } else { const x = usersOf(db).find(x => x.id === id); u = await check(pass, x?.secret ?? DUMMY) && x ? x : null; }
+      if (id === main.id) { await check(pass, DUMMY); u = timingSafeEqual(sha(plain(pass)), sha(env.CMS_PASSWORD)) ? main : null; } else { const x = usersOf(db).find(x => x.id === id); u = await check(pass, x?.secret ?? DUMMY) && x ? x : null; }
       if (!u) { failed(ip); return reply(401, { error: "The ID or the password is not right." }); } tries.delete(ip);
       const body = b64(JSON.stringify({ u: u.id, m: mark(u), e: Date.now() + HOURS * 3600e3 })); return reply(200, view(db, u, main), { "Set-Cookie": cookie(`${body}.${sign(body)}`, HOURS * 3600) });
     }
