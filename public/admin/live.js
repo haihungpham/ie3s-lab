@@ -11,7 +11,7 @@ let S = await server(), on = false, busy = false, chip = null;
 if (S.user) begin(); else if (!S.error) try { localStorage.removeItem("ie3s-edit"); } catch {}
 
 function begin() {
-  const items = new Map(), changed = new Set(), dirty = new Set(), admin = S.user.role === "admin";
+  const items = new Map(), changed = new Set(), dirty = new Set(), publisher = S.user.can.includes("publish");
   const h = (tag, at = {}, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(at)) k.startsWith("on") ? e.addEventListener(k.slice(2), v) : v !== false && v != null && e.setAttribute(k, v === true ? "" : v); e.append(...kids.filter(x => x || x === 0)); return e; };
 
   /* ---------- The bar and the questions, apart from the styles of the page ---------- */
@@ -150,7 +150,7 @@ dialog div{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}dialog 
     if (busy) return; const n = changed.size;
     if (!on) return void bar.replaceChildren(h("button", { class: "go", onclick: open }, "Edit this page"), h("a", { href: HOME }, "Admin"));
     bar.replaceChildren(h("span", { class: "say", role: "status" }, message ?? (n ? `${n} ${n === 1 ? "item" : "items"} changed, not saved` : "Click a text or picture to change it")),
-      n ? h("button", { onclick: () => store("draft") }, "Save draft") : "", n ? h("button", { class: "go", onclick: () => store(admin ? "publish" : "review") }, admin ? "Publish" : "Send for approval") : "", h("a", { href: HOME, target: "_blank" }, "Admin"), h("button", { onclick: close }, "Stop editing"));
+      n ? h("button", { onclick: () => store("draft") }, "Save draft") : "", n ? h("button", { class: "go", onclick: () => store(publisher ? "publish" : "review") }, publisher ? "Publish" : "Send for approval") : "", h("a", { href: HOME, target: "_blank" }, "Admin"), h("button", { onclick: close }, "Stop editing"));
   }
   const wants = new URLSearchParams(location.search).has("edit"); if (wants) history.replaceState(null, "", location.pathname + location.hash);
   let was = false; try { was = !!sessionStorage.getItem("ie3s-editing"); } catch {}

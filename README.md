@@ -9,7 +9,16 @@ Open [i-e3s-lab.com/admin](https://i-e3s-lab.com/admin) and sign in.
 - **On the page itself:** press **Edit on the website**, or **Edit this page** at the bottom of any page. Click a text or picture, change it, then press **Save draft** or **Publish**.
 - **In the admin page:** add, delete, hide and order items, and change dates, links and choices from a list.
 
-Visitors see a change only after it is published, about a minute later. Under **Users** you can add lab members. **Editors** write and send for approval; **administrators** also publish, delete and manage users.
+Visitors see a change only after it is published, about a minute later. Under **Accounts** an Admin sees everyone who can sign in, adds people and changes roles:
+
+| | Admin | Manager | RA |
+| --- | --- | --- | --- |
+| Write drafts, add pictures, send for approval | yes | yes | yes |
+| Publish, send back or discard anyone's work | yes | yes | no |
+| Delete items for good | yes | no | no |
+| Add and remove accounts, change roles | yes | no | no |
+
+The account from `CMS_ID` is always an Admin. To change what a role can do, edit the lists in `src/server/roles.mjs`.
 
 A few fixed words, such as menu names and headings like "Research areas", are in the code. News stories are Markdown; the signs `<` and `{` have a special meaning there.
 
@@ -45,7 +54,7 @@ The admin page works here too, at `http://localhost:3000/admin`; the ID and a pa
 | Folder | What it holds |
 | --- | --- |
 | `src/content/` | All texts and lists, one JSON file per item. The admin page writes these. `ontology.json` is not used by the pages. |
-| `src/server/` | The server part of the admin page: sign-in, rules, encryption, saving to GitHub. `schema.mjs` lists what can be edited. |
+| `src/server/` | The server part of the admin page: sign-in, rules, encryption, saving to GitHub. `schema.mjs` lists what can be edited, `roles.mjs` who may do what. |
 | `public/admin/` | The admin page (`admin.js`) and the editing on the pages (`live.js`), in plain JavaScript |
 | `src/components/ui/Editable.tsx` | `<Text at="...">` and `<Picture at="...">` mark what can be edited on a page |
 | `src/app/`, `src/components/` | The pages |

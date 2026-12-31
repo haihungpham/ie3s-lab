@@ -49,7 +49,7 @@ export async function handle(request, env, store) {
         const bytes = await store.file(`cms/files${file}`); if (!bytes) return reply(404, { error: "No such file" });
         return new Response(bytes, { headers: { "Content-Type": { webp: "image/webp", png: "image/png", jpg: "image/jpeg" }[file.split(".").pop()], "X-Content-Type-Options": "nosniff", "Content-Security-Policy": "default-src 'none'", "Cache-Control": /-u[0-9a-f]{8}\.\w+$/.test(file) ? "private, max-age=86400, immutable" : "private, max-age=3600" } });
       }
-      const db = await store.load(), u = who(s, usersOf(db)); return u ? reply(200, view(db, u)) : reply(200, { user: null }, { "Set-Cookie": cookie("", 0) });
+      const db = await store.load(), u = who(s, usersOf(db)); return u ? reply(200, view(db, u, main)) : reply(200, { user: null }, { "Set-Cookie": cookie("", 0) });
     }
     if (request.method !== "POST") return reply(405, { error: "Not allowed" });
     /* Only this website's own pages may send changes */
@@ -62,11 +62,11 @@ export async function handle(request, env, store) {
       const id = String(b.id ?? "").trim().toLowerCase(), pass = String(b.password ?? "").slice(0, 200), db = await store.load(); let u;
       if (id === main.id) { await check(pass, DUMMY); u = timingSafeEqual(sha(pass), sha(env.CMS_PASSWORD)) ? main : null; } else { const x = usersOf(db).find(x => x.id === id); u = await check(pass, x?.secret ?? DUMMY) && x ? x : null; }
       if (!u) { failed(ip); return reply(401, { error: "The ID or the password is not right." }); } tries.delete(ip);
-      const body = b64(JSON.stringify({ u: u.id, m: mark(u), e: Date.now() + HOURS * 3600e3 })); return reply(200, view(db, u), { "Set-Cookie": cookie(`${body}.${sign(body)}`, HOURS * 3600) });
+      const body = b64(JSON.stringify({ u: u.id, m: mark(u), e: Date.now() + HOURS * 3600e3 })); return reply(200, view(db, u, main), { "Set-Cookie": cookie(`${body}.${sign(body)}`, HOURS * 3600) });
     }
     if (!s) return out(); const db = await store.load(), u = who(s, usersOf(db)); if (!u) return out();
     const done = await act(store, db, u, b, kit); if (/^user-|^password$/.test(b.action)) known.at = 0;
-    return done.signOut ? reply(200, { user: null, done }, { "Set-Cookie": cookie("", 0) }) : reply(200, { ...view(db, u), done });
+    return done.signOut ? reply(200, { user: null, done }, { "Set-Cookie": cookie("", 0) }) : reply(200, { ...view(db, u, main), done });
   } catch (e) {
     if (e instanceof Stop) return reply(e.status, { error: e.message, ...e.extra }); console.error(e); return reply(500, { error: "Something went wrong on the server. Please try again." });
   }

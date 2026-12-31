@@ -19,7 +19,7 @@ const logo = () => h("span", { class: "logo" }, h("img", { src: "/ie3s-logo.svg"
 let S = null, tab = "", E = null, count = 0, find = "", state = "", timer;
 const toast = m => { const t = $("#toast"); t.textContent = m; clearTimeout(timer); timer = setTimeout(() => t.textContent = "", 6000); };
 const when = s => s ? new Date(s).toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
-const admin = () => S.user.role === "admin", col = n => S.schema.find(c => c.name === n), fieldsOf = (c, id) => c.files ? c.files.find(f => f.id === id).fields : c.fields;
+const can = right => S.user.can.includes(right), col = n => S.schema.find(c => c.name === n), fieldsOf = (c, id) => c.files ? c.files.find(f => f.id === id).fields : c.fields;
 const img = (p, at) => { const e = h("img", { alt: "", loading: "lazy", ...at, src: p }); e.addEventListener("error", () => { if (e.dataset.again || !/-u[0-9a-f]{8}\.\w+$/.test(p)) { e.style.visibility = "hidden"; return; } e.dataset.again = 1; e.src = "/api/cms?file=" + encodeURIComponent(p); }); return e; };
 
 /* A question in the page. Gives back the button's value, or the text that was typed. */
@@ -57,15 +57,15 @@ function setup(r) {
 
 /* ---------- Frame ---------- */
 const waiting = () => S.schema.flatMap(c => S.items[c.name].filter(x => x.draft).map(x => ({ c, x })));
-const tabs = () => [["overview", "Overview"], ...S.schema.map(c => [c.name, c.label]), ...(admin() ? [["users", "Users"]] : [])];
+const tabs = () => [["overview", "Overview"], ...S.schema.map(c => [c.name, c.label]), ...(can("users") ? [["users", "Accounts"]] : [])];
 function start() { remember(true); const t = location.hash.slice(1); tab = tabs().some(x => x[0] === t) ? t : "overview"; draw(); }
 async function leave() { if (!E?.dirty) return true; if (await ask({ title: "Leave without saving?", text: "Your last changes to this item are lost.", yes: "Leave", no: "Stay here", danger: true })) { E = null; return true; } return false; }
 async function open(t) { if (!await leave()) return; E = null; find = state = ""; tab = t; if (location.hash !== "#" + t) history.replaceState(null, "", "#" + t); draw(); scrollTo(0, 0); }
 addEventListener("hashchange", () => { const t = location.hash.slice(1); if (S && t !== tab && tabs().some(x => x[0] === t)) open(t); });
 addEventListener("beforeunload", e => { if (E?.dirty) e.preventDefault(); });
 function draw() {
-  const n = waiting().filter(({ x }) => admin() ? x.draft.state === "review" : x.draft.by === S.user.id && x.draft.note).length, page = E ? form() : tab === "overview" ? overview() : tab === "users" ? users() : list(col(tab));
-  app.replaceChildren(h("header", { class: "top" }, h("div", { class: "in" }, logo(), h("span", { class: "tag" }, "Admin"), h("div", { class: "me" }, h("a", { class: "btn", href: "/?edit", target: "_blank", rel: "noopener" }, "Edit on the website"), h("div", {}, h("b", {}, S.user.name), h("span", { class: "small mute" }, admin() ? "Administrator" : "Editor")), !S.user.main && h("button", { onclick: password }, "Password"), h("button", { onclick: async () => { if (await leave()) { await server({ action: "logout" }); S = E = null; gate(); } } }, "Sign out")))),
+  const n = waiting().filter(({ x }) => can("publish") ? x.draft.state === "review" : x.draft.by === S.user.id && x.draft.note).length, page = E ? form() : tab === "overview" ? overview() : tab === "users" ? users() : list(col(tab));
+  app.replaceChildren(h("header", { class: "top" }, h("div", { class: "in" }, logo(), h("span", { class: "tag" }, "Admin"), h("div", { class: "me" }, h("a", { class: "btn", href: "/?edit", target: "_blank", rel: "noopener" }, "Edit on the website"), h("div", {}, h("b", {}, S.user.name), h("span", { class: "small mute" }, S.user.label)), !S.user.main && h("button", { onclick: password }, "Password"), h("button", { onclick: async () => { if (await leave()) { await server({ action: "logout" }); S = E = null; gate(); } } }, "Sign out")))),
     h("nav", { "aria-label": "Sections" }, h("div", { class: "in" }, tabs().map(([k, l]) => h("a", { href: "#" + k, "aria-current": k === tab ? "page" : null, onclick: e => { e.preventDefault(); open(k); } }, l, k === "overview" && n ? h("i", { "aria-label": n + " waiting" }, String(n)) : null)))), h("main", { class: "in" }, page));
   $("nav [aria-current]")?.scrollIntoView({ block: "nearest", inline: "nearest" });
 }
@@ -84,7 +84,7 @@ const remove = async (c, x) => { if (!await ask({ title: "Delete for good?", tex
 const rows = (all, section) => h("table", { class: "list" }, h("thead", {}, h("tr", {}, ["Title", section && "Section", "Status", "Last change", h("span", { class: "small" }, "Actions")].filter(Boolean).map(t => h("th", {}, t)))), h("tbody", {}, all.map(({ c, x }) => {
   const d = x.draft?.data ?? x.live, t = !section && !c.files ? thumb(d) : "";
   return h("tr", {}, h("td", {}, h("div", { class: "who" }, t ? img(t, { class: "th" }) : null, h("div", {}, h("button", { class: "title", onclick: () => edit(c, x) }, nameOf(c, x)), h("span", { class: "sub" }, SUB[c.name]?.(d) ?? "")))), section && h("td", {}, c.label), h("td", {}, marks(x)), h("td", {}, last(x)),
-    h("td", {}, h("div", { class: "acts" }, act("pencil", "Edit", () => edit(c, x)), x.draft && admin() ? act("up", "Publish", () => publish(c, x)) : null, x.draft && (admin() || x.draft.by === S.user.id) ? act("undo", "Discard the draft", () => discard(c, x)) : null, admin() && !c.files && !section ? act("bin", "Delete", () => remove(c, x), "no") : null)));
+    h("td", {}, h("div", { class: "acts" }, act("pencil", "Edit", () => edit(c, x)), x.draft && can("publish") ? act("up", "Publish", () => publish(c, x)) : null, x.draft && (can("publish") || x.draft.by === S.user.id) ? act("undo", "Discard the draft", () => discard(c, x)) : null, can("remove") && !c.files && !section ? act("bin", "Delete", () => remove(c, x), "no") : null)));
 })));
 const sort = (c, a, b) => { const k = x => x.draft?.data ?? x.live, A = k(a), B = k(b); return c.name === "news" ? String(B.date).localeCompare(String(A.date)) : c.name === "publications" ? B.year - A.year || (A.order ?? 0) - (B.order ?? 0) : (A.order ?? 0) - (B.order ?? 0); };
 function list(c) {
@@ -97,19 +97,24 @@ function list(c) {
 function overview() {
   const w = waiting().sort((a, b) => (b.x.draft.state === "review") - (a.x.draft.state === "review") || b.x.draft.at.localeCompare(a.x.draft.at));
   return h("section", {}, h("div", { class: "bar" }, h("h1", {}, w.length ? "Not on the website yet" : "Everything is published"), ["news", "publications"].map(n => h("button", { onclick: async () => { tab = n; edit(col(n), null); } }, icon("plus"), col(n).one))),
-    h("p", { class: "note" }, admin() ? "Visitors see a change only after you publish it. Editors send their drafts here for your approval." : "Save your work as a draft, then send it for approval. An administrator publishes it."), w.length ? rows(w, true) : h("p", { class: "wait" }, "There are no drafts. Choose a section above to edit the website."));
+    h("p", { class: "note" }, can("publish") ? "Visitors see a change only after it is published. RAs send their drafts here for approval." : "Save your work as a draft, then send it for approval. A Manager or an Admin publishes it."), w.length ? rows(w, true) : h("p", { class: "wait" }, "There are no drafts. Choose a section above to edit the website."));
 }
 
-/* ---------- Users ---------- */
+/* ---------- Accounts ---------- */
 const secret = (id, p) => ask({ title: "Password for " + id, body: h("div", {}, h("p", { class: "secret" }, p), h("p", {}, "Give it to this person in a safe way. It is shown only now. They can change it after signing in.")), yes: "Done", no: "" });
 function users() {
-  const id = h("input", { id: "new-id", autocomplete: "off", autocapitalize: "none" }), name = h("input", { id: "new-name", autocomplete: "off" }), role = h("select", { id: "new-role" }, h("option", { value: "editor" }, "Editor"), h("option", { value: "admin" }, "Administrator"));
+  const label = r => S.roles.find(x => x.id === r).label, roles = v => S.roles.map(r => h("option", { value: r.id, selected: r.id === v }, r.label));
+  const id = h("input", { id: "new-id", autocomplete: "off", autocapitalize: "none" }), name = h("input", { id: "new-name", autocomplete: "off" }), role = h("select", { id: "new-role" }, roles("ra"));
   const add = async () => { const r = await send({ action: "user-add", id: id.value, name: name.value, role: role.value }); if (r) { draw(); secret(id.value.trim().toLowerCase(), r.done.password); } };
-  return h("section", {}, h("div", { class: "bar" }, h("h1", {}, "Users")), h("p", { class: "note" }, "Editors write and send for approval. Administrators also publish, delete and manage users. Nobody but you needs a GitHub account."),
-    h("table", { class: "list" }, h("thead", {}, h("tr", {}, ["Name", "ID", "Role", "Actions"].map(t => h("th", {}, t)))), h("tbody", {}, S.users.length ? S.users.map(u => h("tr", {}, h("td", {}, h("b", {}, u.name)), h("td", {}, u.id), h("td", {}, u.role === "admin" ? "Administrator" : "Editor"), h("td", {}, h("div", { class: "acts" },
-      h("button", { onclick: async () => { if (await ask({ title: "New password?", text: `${u.name} is signed out, and the old password stops working.`, yes: "Make a new one" })) { const r = await send({ action: "user-reset", id: u.id }); if (r) { draw(); secret(u.id, r.done.password); } } } }, "New password"),
-      h("button", { class: "no", onclick: async () => { if (await ask({ title: "Remove " + u.name + "?", text: "This person can no longer sign in. Their work stays.", yes: "Remove", danger: true }) && await send({ action: "user-remove", id: u.id }, "Removed.")) draw(); } }, "Remove"))))) : h("tr", {}, h("td", { colspan: "4" }, h("span", { class: "mute" }, "Only you can sign in so far."))))),
-    h("h2", { style: "margin:36px 0 14px" }, "Add a user"), h("div", { style: "max-width:420px" }, [["new-name", "Name", name], ["new-id", "ID or email address", id], ["new-role", "Role", role]].map(([i, l, e]) => h("div", { class: "f" }, h("label", { for: i }, l), e)), h("button", { class: "go", onclick: add }, "Add user")));
+  const change = async (u, to) => { const now = S.roles.find(r => r.id === to), list = S.rights.filter(([k]) => now.can.includes(k)).map(([, t]) => t[0].toLowerCase() + t.slice(1)); if (await ask({ title: `Make ${u.name} ${to === "manager" ? "a Manager" : "an " + now.label}?`, text: list.length ? "This role can also: " + list.join("; ") + "." : "This role writes drafts and sends them for approval.", yes: "Change role" })) await send({ action: "user-role", id: u.id, role: to }, `${u.name}: ${now.label}.`); if (S) draw(); };
+  const row = (u, mine) => h("tr", {}, h("td", {}, h("b", {}, u.name), u.id === S.user.id && h("span", { class: "mute" }, " (you)")), h("td", {}, u.id), h("td", {}, mine ? label(u.role) : h("select", { class: "role", "aria-label": "Role of " + u.name, onchange: e => change(u, e.target.value) }, roles(u.role))), h("td", {}, h("span", { class: "small mute" }, u.since ? when(u.since) : "Main account")), h("td", {}, mine ? null : h("div", { class: "acts" },
+    h("button", { onclick: async () => { if (await ask({ title: "New password?", text: `${u.name} is signed out, and the old password stops working.`, yes: "Make a new one" })) { const r = await send({ action: "user-reset", id: u.id }); if (r) { draw(); secret(u.id, r.done.password); } } } }, "New password"),
+    h("button", { class: "no", onclick: async () => { if (await ask({ title: "Remove " + u.name + "?", text: "This person can no longer sign in. Their work stays.", yes: "Remove", danger: true }) && await send({ action: "user-remove", id: u.id }, "Removed.")) draw(); } }, "Remove"))));
+  const head = names => h("thead", {}, h("tr", {}, names.map(t => h("th", { scope: "col" }, t))));
+  return h("section", {}, h("div", { class: "bar" }, h("h1", {}, "Accounts")), h("p", { class: "note" }, "Everyone who can sign in to this admin page. A new role counts from the person's next click. Nobody but you needs a GitHub account."),
+    h("table", { class: "list" }, head(["Name", "ID", "Role", "Added", "Actions"]), h("tbody", {}, row({ ...S.main, role: "admin" }, true), S.users.map(u => row(u, u.id === S.user.id)))),
+    h("h2", { style: "margin:36px 0 14px" }, "Add an account"), h("div", { style: "max-width:420px" }, [["new-name", "Name", name], ["new-id", "ID or email address", id], ["new-role", "Role", role]].map(([i, l, e]) => h("div", { class: "f" }, h("label", { for: i }, l), e)), h("button", { class: "go", onclick: add }, "Add account")),
+    h("h2", { style: "margin:36px 0 14px" }, "What each role can do"), h("table", { class: "rights" }, head(["", ...S.roles.map(r => r.label)]), h("tbody", {}, [[null, "Write drafts, add pictures, send for approval"], ...S.rights].map(([k, t]) => h("tr", {}, h("th", { scope: "row" }, t), S.roles.map(r => h("td", {}, !k || r.can.includes(k) ? "Yes" : h("span", { class: "mute" }, "No"))))))));
 }
 async function password() {
   const old = h("input", { id: "pw-old", type: "password", autocomplete: "current-password" }), neu = h("input", { id: "pw-new", type: "password", autocomplete: "new-password" });
@@ -136,12 +141,12 @@ function form() {
   const back = async () => { if (await leave()) { E = null; draw(); } }, mine = x?.draft;
   show();
   const buttons = () => [
-    mine && (admin() || mine.by === S.user.id) && h("button", { class: "no", onclick: () => discard(c, x) }, "Discard draft"),
-    admin() && mine?.state === "review" && h("button", { onclick: async () => { const note = await ask({ title: "Send back to " + mine.byName, text: "What should be changed?", field: "What should be changed?", yes: "Send back" }); if (note !== null && await send({ action: "return", collection: c.name, id: x.id, seen: E.seen, note }, "Sent back.")) { E = null; draw(); } } }, "Send back"),
+    mine && (can("publish") || mine.by === S.user.id) && h("button", { class: "no", onclick: () => discard(c, x) }, "Discard draft"),
+    can("publish") && mine?.state === "review" && h("button", { onclick: async () => { const note = await ask({ title: "Send back to " + mine.byName, text: "What should be changed?", field: "What should be changed?", yes: "Send back" }); if (note !== null && await send({ action: "return", collection: c.name, id: x.id, seen: E.seen, note }, "Sent back.")) { E = null; draw(); } } }, "Send back"),
     h("button", { onclick: async () => { if (await store(false)) draw(); } }, "Save draft"),
-    admin() ? h("button", { class: "go", onclick: async () => { let y = x; if (E.dirty || !y?.draft) y = await store(false); if (y) { draw(); publish(c, y); } } }, "Publish") : h("button", { class: "go", onclick: async () => { if (await store(true)) { E = null; draw(); } } }, "Send for approval")];
+    can("publish") ? h("button", { class: "go", onclick: async () => { let y = x; if (E.dirty || !y?.draft) y = await store(false); if (y) { draw(); publish(c, y); } } }, "Publish") : h("button", { class: "go", onclick: async () => { if (await store(true)) { E = null; draw(); } } }, "Send for approval")];
   return h("section", {}, h("button", { class: "link", onclick: back }, "‹ Back to the list"), h("div", { class: "bar stick" }, h("h1", {}, x ? nameOf(c, x) : "New: " + c.one.toLowerCase()), x && h("div", {}, marks(x)), buttons()),
-    mine?.note && h("div", { class: "note warn" }, h("p", {}, h("b", {}, (mine.noteBy ?? "Administrator") + " asks: "), mine.note)), mine?.state === "review" && h("p", { class: "note" }, `${mine.byName} sent this for approval, ${when(mine.at)}.`), c.about && h("p", { class: "note" }, c.about),
+    mine?.note && h("div", { class: "note warn" }, h("p", {}, h("b", {}, (mine.noteBy ?? "A Manager") + " asks: "), mine.note)), mine?.state === "review" && h("p", { class: "note" }, `${mine.byName} sent this for approval, ${when(mine.at)}.`), c.about && h("p", { class: "note" }, c.about),
     h("div", { class: "edit" + (P ? "" : " one") }, h("div", {}, E.fields.map(f => field(f, data, touch, c)), h("div", { class: "end" }, buttons())), P && h("aside", {}, h("p", { class: "lab" }, "Preview"), card)));
 }
 const choices = n => [...S.items[n]].sort((a, b) => nameOf(col(n), a).localeCompare(nameOf(col(n), b)));
