@@ -1,0 +1,17 @@
+{
+  "show": true,
+  "order": 125,
+  "id": "person-25",
+  "name": "Nguyen Nam Quang Huy",
+  "role": "Master Student Research Assistant",
+  "bio": "Works on liquid cooling for high-power chips, micro heat pipe arrays, and thermal-hydraulic modeling.",
+  "email": "",
+  "cover_image": "",
+  "category": "Researcher",
+  "affiliation": "VinUniversity",
+  "join_date": "2026-09-21",
+  "status": "Active",
+  "slug": "nguyen-nam-quang-huy",
+  "education": "Bachelor's Degree",
+  "projects": []
+}
